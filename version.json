@@ -1,6 +1,6 @@
 {
- "version": "0.6.9.dev",
- "package_version": "0.6.9+dev",
+ "version": "0.6.10.dev",
+ "package_version": "0.6.10+dev",
  "date": "2026-10-14",
  "min_python": "3.9",
  "pythons": [
@@ -13,34 +13,34 @@
  ],
  "wheels": [
   {
-   "file": "toutpanel-0.6.9+dev-cp39-none-any.whl",
+   "file": "toutpanel-0.6.10+dev-cp39-none-any.whl",
    "python": "3.9",
-   "sha256": "890bd67a561fa1beeb5ba71a6aed990b956808809b085c2879b4bbd2403736a3"
+   "sha256": "f2ba8fe45d4a0ae1a61c519fce7a0110e7124a7039904464a71afafbaa7c9c90"
   },
   {
-   "file": "toutpanel-0.6.9+dev-cp310-none-any.whl",
+   "file": "toutpanel-0.6.10+dev-cp310-none-any.whl",
    "python": "3.10",
-   "sha256": "7adc329a752503faa3e719d5338623905c619b983b834f389697fe148581ee31"
+   "sha256": "605d734630ff7d0d658e811018b9ec2fabc62ea63b364a36e0e8645c39f6d5d2"
   },
   {
-   "file": "toutpanel-0.6.9+dev-cp311-none-any.whl",
+   "file": "toutpanel-0.6.10+dev-cp311-none-any.whl",
    "python": "3.11",
-   "sha256": "04190253b7a280182f170d2aaa08bcbc2aa4d8e3b504f5026cc983b5db6bff31"
+   "sha256": "f2e69149bc32eb08d855263c8c5931eeffd6767522eceee89eba5716a1e61924"
   },
   {
-   "file": "toutpanel-0.6.9+dev-cp312-none-any.whl",
+   "file": "toutpanel-0.6.10+dev-cp312-none-any.whl",
    "python": "3.12",
-   "sha256": "c71ce5bb3edc056247dfe31ffe155cd978b6ff5fbb39a6e7ab2525ff54164f3f"
+   "sha256": "b0b51a96a6577d835093188aaa2aca61e223dfa00b68e11ddbab4a903ccb2dd7"
   },
   {
-   "file": "toutpanel-0.6.9+dev-cp313-none-any.whl",
+   "file": "toutpanel-0.6.10+dev-cp313-none-any.whl",
    "python": "3.13",
-   "sha256": "2ddb014fa677c2dd7da2d858576efa0afe40481d621018991df417c63ca52c07"
+   "sha256": "e7ac98238d9780d606978c66d1489f53e3dfe8f518e3a450a838560e60ae6bd3"
   },
   {
-   "file": "toutpanel-0.6.9+dev-cp314-none-any.whl",
+   "file": "toutpanel-0.6.10+dev-cp314-none-any.whl",
    "python": "3.14",
-   "sha256": "3be1d156951e1258aac762304bc9a739face0d39a842e9a329b3a5e0bce753fc"
+   "sha256": "02dfdddc5b4697a53d3f441dd1ae9fac55b09e99f3cdf3b652ae17691cdff378"
   }
  ]
 }
