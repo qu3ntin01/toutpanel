@@ -1,6 +1,6 @@
 {
- "version": "0.7.0.dev2",
- "package_version": "0.7.0.dev2",
+ "version": "0.7.1.dev",
+ "package_version": "0.7.1+dev",
  "date": "2026-10-17",
  "min_python": "3.9",
  "pythons": [
@@ -13,34 +13,34 @@
  ],
  "wheels": [
   {
-   "file": "toutpanel-0.7.0.dev2-cp39-none-any.whl",
+   "file": "toutpanel-0.7.1+dev-cp39-none-any.whl",
    "python": "3.9",
-   "sha256": "a0050c38dee4c787ab11aaa19992865ecfd8109277ca58ec0a4165d7abc206d3"
+   "sha256": "ba63d47481d6d3e27af11d1f5c236cd4680b9be8cabc60cf77ea84a2d5ad9fa9"
   },
   {
-   "file": "toutpanel-0.7.0.dev2-cp310-none-any.whl",
+   "file": "toutpanel-0.7.1+dev-cp310-none-any.whl",
    "python": "3.10",
-   "sha256": "4ff60a0ab5770320bca559d5259c07e7879b6675b1c37704a67ec431fbd73f99"
+   "sha256": "deeed7b60aa70fe7037f1ef31b05d52dc00517cd4bc52226bc6f9b400ed48a08"
   },
   {
-   "file": "toutpanel-0.7.0.dev2-cp311-none-any.whl",
+   "file": "toutpanel-0.7.1+dev-cp311-none-any.whl",
    "python": "3.11",
-   "sha256": "f415a01ee0379776ce9141fe71dd33ab274d823f810c5fc2c1949701640b9768"
+   "sha256": "d4c7a83f49ce147534fe1fc5ba5fbef43ee5f1c19d357715e64587c583376f97"
   },
   {
-   "file": "toutpanel-0.7.0.dev2-cp312-none-any.whl",
+   "file": "toutpanel-0.7.1+dev-cp312-none-any.whl",
    "python": "3.12",
-   "sha256": "458957b0172b7c4818f092306cfed33e25421177f0e5bd802cc2ec3f35eafb56"
+   "sha256": "630010e89c308600421dfd11c28b4616079d77b9911f5101512065766ef1ee6f"
   },
   {
-   "file": "toutpanel-0.7.0.dev2-cp313-none-any.whl",
+   "file": "toutpanel-0.7.1+dev-cp313-none-any.whl",
    "python": "3.13",
-   "sha256": "6c0eeb04a0bb60967f73f46842f48eed7df1e2b54fe03ec504b7615dabb4a700"
+   "sha256": "85c33daa2dbbbe415ffde79069e01680191cc332e4c423b51cbaeb623926131d"
   },
   {
-   "file": "toutpanel-0.7.0.dev2-cp314-none-any.whl",
+   "file": "toutpanel-0.7.1+dev-cp314-none-any.whl",
    "python": "3.14",
-   "sha256": "deb1577cd498aa62fd8c4815173e446c581522ca974de83082a7d22a70ed25df"
+   "sha256": "dc1348312cbdde28d5fd795b9589ac84d04d8c6cb7e8d32133ffe380fca163de"
   }
  ]
 }
