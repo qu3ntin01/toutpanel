@@ -15,12 +15,12 @@
   {
    "file": "toutpanel-0.7.0+dev-cp39-none-any.whl",
    "python": "3.9",
-   "sha256": "e045a885173f03ca521251d8cb632770d5111f6ab78f9c14840d3480e06b3dd8"
+   "sha256": "5788979ad8179d9da085f90a5257b441f5634b83e3ede995a4165fb9be425298"
   },
   {
    "file": "toutpanel-0.7.0+dev-cp310-none-any.whl",
    "python": "3.10",
-   "sha256": "cb9026b6057fc690dd7a4f24ba4afc27c2a8692db4995ad1a8abbcd15c719c63"
+   "sha256": "c964b68f6f93fc8cfc36f48a5bdb3cb57fe5141ccdbfdaa8a9fec05e04bf9944"
   },
   {
    "file": "toutpanel-0.7.0+dev-cp311-none-any.whl",
