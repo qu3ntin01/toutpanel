@@ -1,6 +1,6 @@
 {
- "version": "0.7.0.dev",
- "package_version": "0.7.0+dev",
+ "version": "0.7.0.dev2",
+ "package_version": "0.7.0.dev2",
  "date": "2026-10-17",
  "min_python": "3.9",
  "pythons": [
@@ -13,34 +13,34 @@
  ],
  "wheels": [
   {
-   "file": "toutpanel-0.7.0+dev-cp39-none-any.whl",
+   "file": "toutpanel-0.7.0.dev2-cp39-none-any.whl",
    "python": "3.9",
-   "sha256": "fca6c96d1d0bedcca0a378388650f3cee61a8c1add68138183fa08ce5906746c"
+   "sha256": "a0050c38dee4c787ab11aaa19992865ecfd8109277ca58ec0a4165d7abc206d3"
   },
   {
-   "file": "toutpanel-0.7.0+dev-cp310-none-any.whl",
+   "file": "toutpanel-0.7.0.dev2-cp310-none-any.whl",
    "python": "3.10",
-   "sha256": "c65d25137904076fa762e6e9f0dd155993246f28bf4175f3be39bef8cb37cfb8"
+   "sha256": "4ff60a0ab5770320bca559d5259c07e7879b6675b1c37704a67ec431fbd73f99"
   },
   {
-   "file": "toutpanel-0.7.0+dev-cp311-none-any.whl",
+   "file": "toutpanel-0.7.0.dev2-cp311-none-any.whl",
    "python": "3.11",
-   "sha256": "34b26f58c3682dbbbe67e85b73a8b85e940d884f61ccca8ec029dfa9329eb693"
+   "sha256": "f415a01ee0379776ce9141fe71dd33ab274d823f810c5fc2c1949701640b9768"
   },
   {
-   "file": "toutpanel-0.7.0+dev-cp312-none-any.whl",
+   "file": "toutpanel-0.7.0.dev2-cp312-none-any.whl",
    "python": "3.12",
-   "sha256": "3c48b538f4d3e78180d7e1d94163899b9777a65eb9b3a7b396ff62a22c8ac7e4"
+   "sha256": "458957b0172b7c4818f092306cfed33e25421177f0e5bd802cc2ec3f35eafb56"
   },
   {
-   "file": "toutpanel-0.7.0+dev-cp313-none-any.whl",
+   "file": "toutpanel-0.7.0.dev2-cp313-none-any.whl",
    "python": "3.13",
-   "sha256": "e587117817ecdb6e66fda5f8bfaa628d199295290a4bb90ef03ea53b8f40a0d4"
+   "sha256": "6c0eeb04a0bb60967f73f46842f48eed7df1e2b54fe03ec504b7615dabb4a700"
   },
   {
-   "file": "toutpanel-0.7.0+dev-cp314-none-any.whl",
+   "file": "toutpanel-0.7.0.dev2-cp314-none-any.whl",
    "python": "3.14",
-   "sha256": "860bc269915c3c46322c3bf0aad97ab364a8b850be59c3f7a153e708f162781f"
+   "sha256": "deb1577cd498aa62fd8c4815173e446c581522ca974de83082a7d22a70ed25df"
   }
  ]
 }

@@ -15,7 +15,7 @@ Nginx · Apache · Caddy *(developer channel)* · OpenLiteSpeed · LiteSpeed Ent
 
 [Install](#full-installation) · [What's new in 0.5](#whats-new-in-05) · [Features](#features) · [What is tested](#what-is-tested-for-real-simulated-or-untested) · [CMS](#cms) · [Screenshots](#screenshots) · [Themes](#themes) · [Editions](#editions) · [Architecture](#architecture) · [First start](#first-start) · [Troubleshooting](#troubleshooting) · [Known limitations](#known-limitations) · [Français](README.md)
 
-**Version 0.7.0.dev** · **developer (beta)** channel · 2026-10-17
+**Version 0.7.0.dev2** · **developer (beta)** channel · 2026-10-17
 
 </div>
 
