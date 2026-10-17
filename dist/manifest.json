@@ -1,7 +1,7 @@
 {
- "version": "0.6.10.dev",
- "package_version": "0.6.10+dev",
- "built_at": "2026-10-14T20:11:43+00:00",
+ "version": "0.7.0.dev",
+ "package_version": "0.7.0+dev",
+ "built_at": "2026-10-17T17:21:46+00:00",
  "min_python": "3.9",
  "pythons": [
   "3.9",
@@ -13,40 +13,106 @@
  ],
  "wheels": [
   {
-   "file": "toutpanel-0.6.10+dev-cp39-none-any.whl",
+   "file": "toutpanel-0.7.0+dev-cp39-none-any.whl",
    "python": "3.9",
-   "sha256": "f2ba8fe45d4a0ae1a61c519fce7a0110e7124a7039904464a71afafbaa7c9c90",
-   "size": 13256505
+   "sha256": "e045a885173f03ca521251d8cb632770d5111f6ab78f9c14840d3480e06b3dd8",
+   "size": 14662810
   },
   {
-   "file": "toutpanel-0.6.10+dev-cp310-none-any.whl",
+   "file": "toutpanel-0.7.0+dev-cp310-none-any.whl",
    "python": "3.10",
-   "sha256": "605d734630ff7d0d658e811018b9ec2fabc62ea63b364a36e0e8645c39f6d5d2",
-   "size": 13317835
+   "sha256": "cb9026b6057fc690dd7a4f24ba4afc27c2a8692db4995ad1a8abbcd15c719c63",
+   "size": 14732459
   },
   {
-   "file": "toutpanel-0.6.10+dev-cp311-none-any.whl",
+   "file": "toutpanel-0.7.0+dev-cp311-none-any.whl",
    "python": "3.11",
-   "sha256": "f2e69149bc32eb08d855263c8c5931eeffd6767522eceee89eba5716a1e61924",
-   "size": 16464974
+   "sha256": "34b26f58c3682dbbbe67e85b73a8b85e940d884f61ccca8ec029dfa9329eb693",
+   "size": 18302937
   },
   {
-   "file": "toutpanel-0.6.10+dev-cp312-none-any.whl",
+   "file": "toutpanel-0.7.0+dev-cp312-none-any.whl",
    "python": "3.12",
-   "sha256": "b0b51a96a6577d835093188aaa2aca61e223dfa00b68e11ddbab4a903ccb2dd7",
-   "size": 15970857
+   "sha256": "3c48b538f4d3e78180d7e1d94163899b9777a65eb9b3a7b396ff62a22c8ac7e4",
+   "size": 17733431
   },
   {
-   "file": "toutpanel-0.6.10+dev-cp313-none-any.whl",
+   "file": "toutpanel-0.7.0+dev-cp313-none-any.whl",
    "python": "3.13",
-   "sha256": "e7ac98238d9780d606978c66d1489f53e3dfe8f518e3a450a838560e60ae6bd3",
-   "size": 16028977
+   "sha256": "e587117817ecdb6e66fda5f8bfaa628d199295290a4bb90ef03ea53b8f40a0d4",
+   "size": 17800173
   },
   {
-   "file": "toutpanel-0.6.10+dev-cp314-none-any.whl",
+   "file": "toutpanel-0.7.0+dev-cp314-none-any.whl",
    "python": "3.14",
-   "sha256": "02dfdddc5b4697a53d3f441dd1ae9fac55b09e99f3cdf3b652ae17691cdff378",
-   "size": 16550432
+   "sha256": "860bc269915c3c46322c3bf0aad97ab364a8b850be59c3f7a153e708f162781f",
+   "size": 18407674
   }
- ]
+ ],
+ "docs": [
+  {
+   "file": "toutpanel-docs-0.7.0+dev-fr.zip",
+   "lang": "fr",
+   "sha256": "04cbdb4ab90b83e4b94130e040e0e920a407b1366c0156f02dd3751b2ece6f71",
+   "size": 7279131
+  },
+  {
+   "file": "toutpanel-docs-0.7.0+dev-en.zip",
+   "lang": "en",
+   "sha256": "3b2a7d07ba626b07b258f0dbd5eceb085a5ad12141c025f39c84e1fb7e50150c",
+   "size": 7067463
+  },
+  {
+   "file": "toutpanel-docs-0.7.0+dev-de.zip",
+   "lang": "de",
+   "sha256": "9a2f22b37116996a8ac02471ae8beb8bda666912bb636e6cc0912b07bf18dfc1",
+   "size": 7398636
+  },
+  {
+   "file": "toutpanel-docs-0.7.0+dev-es.zip",
+   "lang": "es",
+   "sha256": "3db22d774c778bed7d7566c45baf753df0709945b7c37a150a1d8fe7b4d83bb4",
+   "size": 7274636
+  },
+  {
+   "file": "toutpanel-docs-0.7.0+dev-it.zip",
+   "lang": "it",
+   "sha256": "241cba9ffc424572d69a66f360d73603114f0254b30b9b70fe29a7180d9fc31f",
+   "size": 7223907
+  },
+  {
+   "file": "toutpanel-docs-0.7.0+dev-nl.zip",
+   "lang": "nl",
+   "sha256": "bf4c6d914dca8bdd7c51821389132166e3ab14b2624eda2fb098a113364789d1",
+   "size": 7275076
+  },
+  {
+   "file": "toutpanel-docs-0.7.0+dev-pt.zip",
+   "lang": "pt",
+   "sha256": "6eb33e5818004e9e0550f920106b27fcc164835e05cebe8a7dcede63a51368f9",
+   "size": 7305067
+  },
+  {
+   "file": "toutpanel-docs-0.7.0+dev-ru.zip",
+   "lang": "ru",
+   "sha256": "a0cf476da06f4595cd8ad59621e0a22ed6ab76fb2abd9924570f20a077738688",
+   "size": 8156484
+  },
+  {
+   "file": "toutpanel-docs-0.7.0+dev-zh.zip",
+   "lang": "zh",
+   "sha256": "24180a9b22080394ecdc976650e00b208190797a66df83dd1c69313cc8eecc7a",
+   "size": 7539728
+  },
+  {
+   "file": "toutpanel-docs-0.7.0+dev-ar.zip",
+   "lang": "ar",
+   "sha256": "94d0b06dee43bf949b2deb8d97359c3d8961f0a34ed06f5b2788ff2e6714f842",
+   "size": 7805670
+  }
+ ],
+ "docs_builder": {
+  "mkdocs": "1.6.1",
+  "mkdocs-material": "9.7.7"
+ }
 }
