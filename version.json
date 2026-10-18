@@ -1,7 +1,7 @@
 {
- "version": "0.7.1.dev",
- "package_version": "0.7.1+dev",
- "date": "2026-10-17",
+ "version": "0.7.2.dev",
+ "package_version": "0.7.2+dev",
+ "date": "2026-10-18",
  "min_python": "3.9",
  "pythons": [
   "3.9",
@@ -13,34 +13,34 @@
  ],
  "wheels": [
   {
-   "file": "toutpanel-0.7.1+dev-cp39-none-any.whl",
+   "file": "toutpanel-0.7.2+dev-cp39-none-any.whl",
    "python": "3.9",
-   "sha256": "ba63d47481d6d3e27af11d1f5c236cd4680b9be8cabc60cf77ea84a2d5ad9fa9"
+   "sha256": "d961e7102fb2f6a004a33ffd94371f80beb68608254b7cff3b98289f6ae4eced"
   },
   {
-   "file": "toutpanel-0.7.1+dev-cp310-none-any.whl",
+   "file": "toutpanel-0.7.2+dev-cp310-none-any.whl",
    "python": "3.10",
-   "sha256": "deeed7b60aa70fe7037f1ef31b05d52dc00517cd4bc52226bc6f9b400ed48a08"
+   "sha256": "cee26f49ef1efa0055adef6d6baf438af1d9b8c1f2e1f9ed5c034b8930eec669"
   },
   {
-   "file": "toutpanel-0.7.1+dev-cp311-none-any.whl",
+   "file": "toutpanel-0.7.2+dev-cp311-none-any.whl",
    "python": "3.11",
-   "sha256": "d4c7a83f49ce147534fe1fc5ba5fbef43ee5f1c19d357715e64587c583376f97"
+   "sha256": "34ad56f57c98a8bde5d3442ac91393714a6b5efd57488f10ab66955792d9c0f9"
   },
   {
-   "file": "toutpanel-0.7.1+dev-cp312-none-any.whl",
+   "file": "toutpanel-0.7.2+dev-cp312-none-any.whl",
    "python": "3.12",
-   "sha256": "630010e89c308600421dfd11c28b4616079d77b9911f5101512065766ef1ee6f"
+   "sha256": "c11b9ad432ced381182318ac373117d2ecdb94b8d52db37fc328a6e7a003d48d"
   },
   {
-   "file": "toutpanel-0.7.1+dev-cp313-none-any.whl",
+   "file": "toutpanel-0.7.2+dev-cp313-none-any.whl",
    "python": "3.13",
-   "sha256": "85c33daa2dbbbe415ffde79069e01680191cc332e4c423b51cbaeb623926131d"
+   "sha256": "36738005e9954e39276cf35f396f7ff1ef6260671c52984a5399372dc595f0a7"
   },
   {
-   "file": "toutpanel-0.7.1+dev-cp314-none-any.whl",
+   "file": "toutpanel-0.7.2+dev-cp314-none-any.whl",
    "python": "3.14",
-   "sha256": "dc1348312cbdde28d5fd795b9589ac84d04d8c6cb7e8d32133ffe380fca163de"
+   "sha256": "9d398c99928c515f03405744817fd10982f76f2e28659dc574beba79dad0cfc8"
   }
  ]
 }
