@@ -1,6 +1,6 @@
 {
- "version": "0.7.2.dev",
- "package_version": "0.7.2+dev",
+ "version": "0.7.3.dev",
+ "package_version": "0.7.3+dev",
  "date": "2026-10-18",
  "min_python": "3.9",
  "pythons": [
@@ -13,34 +13,34 @@
  ],
  "wheels": [
   {
-   "file": "toutpanel-0.7.2+dev-cp39-none-any.whl",
+   "file": "toutpanel-0.7.3+dev-cp39-none-any.whl",
    "python": "3.9",
-   "sha256": "d961e7102fb2f6a004a33ffd94371f80beb68608254b7cff3b98289f6ae4eced"
+   "sha256": "c4f76084daf2c2c53ac0d9a494441ad5badbe9d14a30ec880d6a5c3c94c444b4"
   },
   {
-   "file": "toutpanel-0.7.2+dev-cp310-none-any.whl",
+   "file": "toutpanel-0.7.3+dev-cp310-none-any.whl",
    "python": "3.10",
-   "sha256": "cee26f49ef1efa0055adef6d6baf438af1d9b8c1f2e1f9ed5c034b8930eec669"
+   "sha256": "dd1f2bf863e8c9d0df08a8aea326eafdef90ad28372d2e133faa505fbeae47ec"
   },
   {
-   "file": "toutpanel-0.7.2+dev-cp311-none-any.whl",
+   "file": "toutpanel-0.7.3+dev-cp311-none-any.whl",
    "python": "3.11",
-   "sha256": "34ad56f57c98a8bde5d3442ac91393714a6b5efd57488f10ab66955792d9c0f9"
+   "sha256": "d9c661552dff36c0f80786668a461d5ec3903554f243b540b41723c5b445dd09"
   },
   {
-   "file": "toutpanel-0.7.2+dev-cp312-none-any.whl",
+   "file": "toutpanel-0.7.3+dev-cp312-none-any.whl",
    "python": "3.12",
-   "sha256": "c11b9ad432ced381182318ac373117d2ecdb94b8d52db37fc328a6e7a003d48d"
+   "sha256": "ae83869ebd167ed3ecb3f1da0ec1c9afcae4e2874ee1149544e61a73264d9a9c"
   },
   {
-   "file": "toutpanel-0.7.2+dev-cp313-none-any.whl",
+   "file": "toutpanel-0.7.3+dev-cp313-none-any.whl",
    "python": "3.13",
-   "sha256": "36738005e9954e39276cf35f396f7ff1ef6260671c52984a5399372dc595f0a7"
+   "sha256": "fb7c979ec658d3f58d3908ff04821870c24d282ed5cce957afd0d65abf2ead4f"
   },
   {
-   "file": "toutpanel-0.7.2+dev-cp314-none-any.whl",
+   "file": "toutpanel-0.7.3+dev-cp314-none-any.whl",
    "python": "3.14",
-   "sha256": "9d398c99928c515f03405744817fd10982f76f2e28659dc574beba79dad0cfc8"
+   "sha256": "30054ec2734f2575bd9548c3729308ac05eb26306ef6e7be6fa5a7ec6fb250a7"
   }
  ]
 }
