@@ -5,6 +5,29 @@ Toutes les évolutions notables de ToutPanel sont consignées dans ce fichier. L
 (étiquettes Git `vX.Y.Z` sur le dépôt public). Le panel lit ce fichier pour afficher les notes de version
 avant une mise à jour (page **Mises à jour → Panel**).
 
+## [0.7.5] - 2026-10-24
+
+### Ajouté
+
+- **Courrier ToutWAF (contrat 2)** : `POST /api/mail/apply` à portée `mail:write`, `GET /api/ping`, date et adresse du dernier appel reçu de ToutWAF (`last_contact_from`), portées du jeton et leur intersection avec les droits du compte dans `GET /api/capabilities`, `mail.security`, `mail.password_audit`. La garde du courrier sortant accepte `reject`, `hold` (message mis en attente dans la file Postfix) et `alert` (message parti, alerte journalisée), essayées avec Postfix et rspamd. `mail.mailbox_options` n'est pas annoncée (« TLS seulement » par boîte n'est pas vérifiable avec Dovecot).
+- **Synchronisation du pare-feu avec ToutWAF** (contrat fwsync v1) et assistant « Relier à ToutWAF ».
+- **Composants passés en stable après un essai réel** (AlmaLinux 9 et Debian 12, rapports dans `scripts/lab/reports/`) : Caddy, Varnish, MySQL, Percona, Gitea, LiteSpeed Enterprise (essai officiel de 15 jours ; licence Starter ou payante non essayée) et SOGo. Le composant ToutWAF reste expérimental : il n'a jamais été essayé contre un vrai ToutWAF.
+- Textes traduits en 10 langues pour toutes ces nouveautés ; documentation à jour.
+
+### Corrigé
+
+- **Dépôt de paquets signé (RHEL, Rocky, Alma)** : les paquets des éditeurs étaient refusés (« GPG check FAILED ») ; la clé de l'éditeur est maintenant listée avec la clé ToutPanel, chacune vérifiée par empreinte épinglée. Un paquet modifié est refusé.
+- **Clé de signature du dépôt** : le panel épingle la nouvelle clé de production (AC335FE7…) ; les panels 0.7.2 à 0.7.4 épinglent l'ancienne et n'utilisent donc pas le dépôt ToutPanel tant qu'ils ne sont pas mis à jour.
+- **Debian 11 (fin de vie)** : l'installateur et le panel réessaient `apt-get update`, nettoient le cache et basculent sur `archive.debian.org` quand le dépôt de sécurité renvoie des 404.
+- **Alpine, Amazon Linux 2023, openSUSE Leap 15.6, Fedora 44** : MariaDB non initialisée, nom du paquet MariaDB, `php8-cli` manquant, bundle de certificats du dépôt Passenger ; le module Brotli de nginx dynamique mais non chargé n'active plus `brotli on`.
+- **Diagnostic PHP** : la commande de correction « dépôt Remi absent » passe par la clé épinglée au lieu d'installer une URL `.rpm` sans vérification.
+- **Désinstallation** : le journal de mise à jour du système et la clé du dépôt ToutPanel ne restent plus.
+- **OpenLiteSpeed / LiteSpeed sous RHEL** : unité systemd posée par le panel quand le RPM n'en fournit pas, sockets LSPHP périmés, retour vers Nginx (pools PHP-FPM, accès de nginx aux sockets).
+
+### Limites connues
+
+- Non essayés : Debian 13, Ubuntu 22.04, CentOS Stream, openSUSE Leap 16 et Tumbleweed ; SELinux réel (conteneurs seulement) ; Windows ; ToutWAF réel.
+
 ## [0.7.4] - 2026-10-23
 
 ### Ajouté

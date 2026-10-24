@@ -1,7 +1,7 @@
 {
- "version": "0.7.4.dev",
- "package_version": "0.7.4+dev",
- "date": "2026-10-23",
+ "version": "0.7.5.dev",
+ "package_version": "0.7.5+dev",
+ "date": "2026-10-24",
  "min_python": "3.9",
  "pythons": [
   "3.9",
@@ -13,34 +13,34 @@
  ],
  "wheels": [
   {
-   "file": "toutpanel-0.7.4+dev-cp39-none-any.whl",
+   "file": "toutpanel-0.7.5+dev-cp39-none-any.whl",
    "python": "3.9",
-   "sha256": "d949b464427b8f64f6761b07d6f8bcbc2722c25ee3009e4e65f7dcafd758bd74"
+   "sha256": "aaf6eeafd2ec0ef98a5c8eae4f97e023e685361f6a2ff39464ded1b62a6e5896"
   },
   {
-   "file": "toutpanel-0.7.4+dev-cp310-none-any.whl",
+   "file": "toutpanel-0.7.5+dev-cp310-none-any.whl",
    "python": "3.10",
-   "sha256": "0556a046fb2b32d72ba04b4380a328eb7fd1f772f08350f49062940841c1e33b"
+   "sha256": "f382a619aaf5af6e7746136051febf6a2df44b8289dbfd8408b62ea109913d63"
   },
   {
-   "file": "toutpanel-0.7.4+dev-cp311-none-any.whl",
+   "file": "toutpanel-0.7.5+dev-cp311-none-any.whl",
    "python": "3.11",
-   "sha256": "850cb778969f01446a0e3020d53df13675866218edcd650aeaaacd3f7f74a6cc"
+   "sha256": "22500344f981c48b1e65258faaed11af09a7bdf72c1ade0b855d04ce243cc030"
   },
   {
-   "file": "toutpanel-0.7.4+dev-cp312-none-any.whl",
+   "file": "toutpanel-0.7.5+dev-cp312-none-any.whl",
    "python": "3.12",
-   "sha256": "d8f54488f4f32f0bc7b56d483dcbd827e52f1728f130d60f69e0d1fbd423beb3"
+   "sha256": "2457c66b3aa28509a6d191cff7a27c17c2edb17fef89d550ceb414d461bd7711"
   },
   {
-   "file": "toutpanel-0.7.4+dev-cp313-none-any.whl",
+   "file": "toutpanel-0.7.5+dev-cp313-none-any.whl",
    "python": "3.13",
-   "sha256": "fbbf0584202f9cadb578f6a01b6fe2b3645196483b69ab57f2c298d436b2fa08"
+   "sha256": "110b838613afa3448d95342bbc5af062e880c57c3a162ec92aaffe91ca61b1f3"
   },
   {
-   "file": "toutpanel-0.7.4+dev-cp314-none-any.whl",
+   "file": "toutpanel-0.7.5+dev-cp314-none-any.whl",
    "python": "3.14",
-   "sha256": "d6ba92491f433b345dfe05ca092a6fac95b5ee8fd1a9bbb93a63ad78cf82e84a"
+   "sha256": "ebacabb382f5a050373ac7c4a33243ba0f190553a76494dc1b4c5e84f6bcb90a"
   }
  ]
 }
