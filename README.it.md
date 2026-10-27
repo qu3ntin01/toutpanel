@@ -440,11 +440,11 @@ La suite conta 8 716 test raccolti al momento della stesura; alcuni dipendono da
 
 ## Schermate
 
-Le 14 schermate chiave disponibili in italiano (`screenshots/it/`) sono mostrate nella lingua dell'interfaccia italiana; **tutte le altre schermate sono in francese** (`screenshots/`). Il [README inglese](README.en.md) usa quelle di `screenshots/en/` per le schermate disponibili in quella lingua.
+Le 13 schermate chiave disponibili in italiano (`screenshots/it/`) sono mostrate nella lingua dell'interfaccia italiana; **tutte le altre schermate sono in francese** (`screenshots/`). Il [README inglese](README.en.md) usa quelle di `screenshots/en/` per le schermate disponibili in quella lingua.
 
 | | |
 |---|---|
-| ![Home in modalità scura](screenshots/it/dashboard-dark.webp)<br>**Home, modalità scura**: indicatori, contatori, punti di attenzione, licenza | ![Siti web](screenshots/it/sites.webp)<br>**Siti web**: domini, tipo, root, traffico, SSL e azioni |
+| ![Home](screenshots/it/dashboard.webp)<br>**Home**: indicatori, contatori, punti di attenzione, licenza | ![Siti web](screenshots/it/sites.webp)<br>**Siti web**: domini, tipo, root, traffico, SSL e azioni |
 | ![PHP](screenshots/php.webp)<br>**PHP**: versioni 5.6 → 8.5 affiancate, stato del supporto, pool FPM | ![Deploy Git](screenshots/git.webp)<br>**Impostazioni del sito**: deploy Git, SSL, reindirizzamenti, sicurezza |
 | ![DNS](screenshots/dns.webp)<br>**DNS**: zone BIND o provider, template, DNSSEC, cluster | ![Certificati SSL](screenshots/certs.webp)<br>**Certificati**: validità, emittente, rinnovo, certificato del pannello |
 | ![Server di posta](screenshots/it/mail.webp)<br>**Server di posta**: Postfix, Dovecot, OpenDKIM, porte e schede | ![Webmail](screenshots/webmail.webp)<br>**Webmail**: Roundcube o SnappyMail installato con un clic |
@@ -456,7 +456,7 @@ Le 14 schermate chiave disponibili in italiano (`screenshots/it/`) sono mostrate
 | ![WAF](screenshots/it/waf.webp)<br>**WAF**: protezioni, soglie, motori, GeoIP, registro degli attacchi | ![Monitoraggio](screenshots/monitor.webp)<br>**Monitoraggio**: CPU, memoria, rete, carico e disco da 1 h a 7 g |
 | ![Account](screenshots/accounts.webp)<br>**Account**: rivenditori, clienti, piani, profili di accesso | ![Server](screenshots/nodes.webp)<br>**Server**: pannello master, nodi, instradamento, migrazione |
 | ![Aggiornamenti](screenshots/updates.webp)<br>**Aggiornamenti**: pacchetti del sistema (sicurezza) e del pannello | ![Impostazioni](screenshots/settings.webp)<br>**Impostazioni**: accesso, porta, ingresso segreto, HTTPS, interfaccia |
-| ![Procedura guidata di configurazione](screenshots/it/setup.webp)<br>**Procedura guidata di configurazione**: tema, colore principale, densità, anteprima immediata | ![Horizon chiaro e scuro](screenshots/horizon.webp)<br>**Horizon**, tema predefinito: la stessa schermata in chiaro e in scuro |
+| ![Procedura guidata di configurazione](screenshots/it/setup.webp)<br>**Procedura guidata di configurazione**: tema, colore principale, densità, anteprima immediata | ![Horizon](screenshots/horizon.webp)<br>**Horizon**, tema predefinito |
 
 **Novità della 0.4** — schermate di un server di dimostrazione (indirizzi di documentazione):
 
@@ -464,10 +464,10 @@ Le 14 schermate chiave disponibili in italiano (`screenshots/it/`) sono mostrate
 |---|---|
 | ![Procedura guidata: profilo del server](screenshots/setup-profil.webp)<br>**Procedura guidata di configurazione, passaggio Profilo**: profili di partenza, memoria rilevata, profilo consigliato | ![Procedura guidata: composizione dello stack](screenshots/it/setup-pile.webp)<br>**Composizione dello stack**: scelta per categoria, schema di architettura, convalida e risorse stimate |
 | ![Installazione dello stack](screenshots/pile-progression.webp)<br>**Installazione dello stack**: avanzamento, passaggi, ripresa dopo un errore | ![Procedura guidata: firewall](screenshots/setup-pare-feu.webp)<br>**Procedura guidata, passaggio Firewall**: gestito da ToutPanel o a monte, porte che verranno aperte |
-| ![Stack software](screenshots/pile-etat.webp)<br>**Impostazioni › Stack software**: stato reale, versioni installate, schema di questo server | ![Stack software, modalità scura](screenshots/pile-etat-dark.webp)<br>**Stack software**, modalità scura |
+| ![Stack software](screenshots/pile-etat.webp)<br>**Impostazioni › Stack software**: stato reale, versioni installate, schema di questo server | |
 | ![Acceleratori](screenshots/accelerators.webp)<br>**Acceleratori**: OPcache, JIT, APCu, Redis, Memcached, FastCGI, Varnish… con stato, memoria e limiti | ![OpenLiteSpeed](screenshots/openlitespeed.webp)<br>**OpenLiteSpeed**: installazione, LSPHP, passaggio del server web, WebAdmin |
 | ![Firewall](screenshots/it/firewall.webp)<br>**Sicurezza › Firewall**: motore, modalità di gestione, salvaguardia, regole | ![Porte esposte](screenshots/firewall-ports.webp)<br>**Porte in ascolto ed esposizione**: esposta, limitata, protetta |
-| ![Firewall a monte](screenshots/firewall-amont.webp)<br>**Firewall a monte**: porte da aprire presso il provider, da copiare o scaricare | ![Firewall, modalità scura](screenshots/firewall-dark.webp)<br>**Firewall**, modalità scura |
+| ![Firewall a monte](screenshots/firewall-amont.webp)<br>**Firewall a monte**: porte da aprire presso il provider, da copiare o scaricare | |
 | ![Motori DNS](screenshots/dns-engines.webp)<br>**DNS › Motore**: BIND, PowerDNS, Knot DNS, provider esterno | ![Motori di posta](screenshots/mail-engines.webp)<br>**Server di posta › Motore**: Postfix, Exim, relay esterno |
 | ![Motori FTP](screenshots/ftp-engines.webp)<br>**FTP › Motore**: integrato, Pure-FTPd, ProFTPD, vsftpd, SFTP | ![ToutWAF remoto](screenshots/waf-remote.webp)<br>**ToutWAF remoto**: pannello collegato a un ToutWAF di un altro server |
 | ![Banner della distribuzione](screenshots/compat.webp)<br>**Home**: banner «distribuzione in stack ridotto» in base al livello di supporto | |

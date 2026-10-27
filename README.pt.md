@@ -442,11 +442,11 @@ A suite conta 8 716 testes recolhidos no momento da redação; alguns dependem d
 
 ## Capturas de ecrã
 
-As 14 capturas principais (painel de controlo, sites, correio, bases de dados, assistente de configuração, firewall, WAF, Diagnóstico, assistentes guiados, cópias de segurança, segurança, temas…) estão em português de Portugal (`screenshots/pt/`); **todas as outras capturas estão em francês**. O [README em inglês](README.en.md) utiliza as de `screenshots/en/` para os ecrãs disponíveis nesse idioma (14); os README traduzidos (`README.<idioma>.md`, quando publicados) utilizam as capturas do seu idioma (`screenshots/<código>/`).
+As 14 capturas principais (painel de controlo, sites, correio, bases de dados, assistente de configuração, firewall, WAF, Diagnóstico, assistentes guiados, cópias de segurança, segurança, temas…) estão em português de Portugal (`screenshots/pt/`); **todas as outras capturas estão em francês**. O [README em inglês](README.en.md) utiliza as de `screenshots/en/` para os ecrãs disponíveis nesse idioma (13); os README traduzidos (`README.<idioma>.md`, quando publicados) utilizam as capturas do seu idioma (`screenshots/<código>/`).
 
 | | |
 |---|---|
-| ![Início em modo escuro](screenshots/pt/dashboard-dark.webp)<br>**Início, modo escuro**: indicadores, contadores, pontos de atenção, licença | ![Sites web](screenshots/pt/sites.webp)<br>**Sites web**: domínios, tipo, raiz, tráfego, SSL e ações |
+| ![Início](screenshots/pt/dashboard.webp)<br>**Início**: indicadores, contadores, pontos de atenção, licença | ![Sites web](screenshots/pt/sites.webp)<br>**Sites web**: domínios, tipo, raiz, tráfego, SSL e ações |
 | ![PHP](screenshots/php.webp)<br>**PHP**: versões 5.6 → 8.5 lado a lado, estado do suporte, pools FPM | ![Implementação Git](screenshots/git.webp)<br>**Definições do site**: implementação Git, SSL, redirecionamentos, segurança |
 | ![DNS](screenshots/dns.webp)<br>**DNS**: zonas BIND ou fornecedores, modelos, DNSSEC, cluster | ![Certificados SSL](screenshots/certs.webp)<br>**Certificados**: validade, emissor, renovação, certificado do painel |
 | ![Servidor de correio](screenshots/pt/mail.webp)<br>**Servidor de correio**: Postfix, Dovecot, OpenDKIM, portas e separadores | ![Webmail](screenshots/webmail.webp)<br>**Webmail**: Roundcube ou SnappyMail instalado com um clique |
@@ -458,7 +458,7 @@ As 14 capturas principais (painel de controlo, sites, correio, bases de dados, a
 | ![WAF](screenshots/pt/waf.webp)<br>**WAF**: proteções, limiares, motores, GeoIP, registo de ataques | ![Monitorização](screenshots/monitor.webp)<br>**Monitorização**: CPU, memória, rede, carga e disco de 1 h → 7 d |
 | ![Contas](screenshots/accounts.webp)<br>**Contas**: revendedores, clientes, planos, perfis de acesso | ![Servidores](screenshots/nodes.webp)<br>**Servidores**: painel mestre, nós, encaminhamento, migração |
 | ![Atualizações](screenshots/updates.webp)<br>**Atualizações**: pacotes do sistema (segurança) e do painel | ![Definições](screenshots/settings.webp)<br>**Definições**: acesso, porta, entrada secreta, HTTPS, interface |
-| ![Assistente de configuração](screenshots/pt/setup.webp)<br>**Assistente de configuração**: tema, cor principal, densidade, pré-visualização imediata | ![Horizon claro e escuro](screenshots/horizon.webp)<br>**Horizon**, tema predefinido: o mesmo ecrã em claro e em escuro |
+| ![Assistente de configuração](screenshots/pt/setup.webp)<br>**Assistente de configuração**: tema, cor principal, densidade, pré-visualização imediata | ![Horizon](screenshots/horizon.webp)<br>**Horizon**, tema predefinido |
 
 **Novidades da 0.4** — capturas de um servidor de demonstração (endereços de documentação):
 
@@ -466,10 +466,10 @@ As 14 capturas principais (painel de controlo, sites, correio, bases de dados, a
 |---|---|
 | ![Assistente: perfil do servidor](screenshots/setup-profil.webp)<br>**Assistente de configuração, passo Perfil**: perfis de partida, memória detetada, perfil recomendado | ![Assistente: composição da pilha](screenshots/pt/setup-pile.webp)<br>**Composição da pilha**: escolha por categoria, esquema de arquitetura, validação e recursos estimados |
 | ![Instalação da pilha](screenshots/pile-progression.webp)<br>**Instalação da pilha**: progresso, passos, retoma após erro | ![Assistente: firewall](screenshots/setup-pare-feu.webp)<br>**Assistente, passo Firewall**: gerida pelo ToutPanel ou a montante, portas que serão abertas |
-| ![Pilha de software](screenshots/pile-etat.webp)<br>**Definições › Pilha de software**: estado real, versões instaladas, esquema deste servidor | ![Pilha de software, modo escuro](screenshots/pile-etat-dark.webp)<br>**Pilha de software**, modo escuro |
+| ![Pilha de software](screenshots/pile-etat.webp)<br>**Definições › Pilha de software**: estado real, versões instaladas, esquema deste servidor | |
 | ![Aceleradores](screenshots/accelerators.webp)<br>**Aceleradores**: OPcache, JIT, APCu, Redis, Memcached, FastCGI, Varnish… com estado, memória e limitações | ![OpenLiteSpeed](screenshots/openlitespeed.webp)<br>**OpenLiteSpeed**: instalação, LSPHP, mudança do servidor web, WebAdmin |
 | ![Firewall](screenshots/pt/firewall.webp)<br>**Segurança › Firewall**: motor, modo de gestão, salvaguarda, regras | ![Portas expostas](screenshots/firewall-ports.webp)<br>**Portas em escuta e exposição**: exposta, restrita, protegida |
-| ![Firewall a montante](screenshots/firewall-amont.webp)<br>**Firewall a montante**: portas a abrir no fornecedor de alojamento, a copiar ou transferir | ![Firewall, modo escuro](screenshots/firewall-dark.webp)<br>**Firewall**, modo escuro |
+| ![Firewall a montante](screenshots/firewall-amont.webp)<br>**Firewall a montante**: portas a abrir no fornecedor de alojamento, a copiar ou transferir | |
 | ![Motores DNS](screenshots/dns-engines.webp)<br>**DNS › Motor**: BIND, PowerDNS, Knot DNS, fornecedor externo | ![Motores de correio](screenshots/mail-engines.webp)<br>**Servidor de correio › Motor**: Postfix, Exim, relay externo |
 | ![Motores FTP](screenshots/ftp-engines.webp)<br>**FTP › Motor**: integrado, Pure-FTPd, ProFTPD, vsftpd, SFTP | ![ToutWAF remoto](screenshots/waf-remote.webp)<br>**ToutWAF remoto**: painel ligado a um ToutWAF de outro servidor |
 | ![Faixa de distribuição](screenshots/compat.webp)<br>**Início**: faixa «distribuição em pilha reduzida» consoante o nível de suporte | |

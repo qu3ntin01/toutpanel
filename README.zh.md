@@ -447,11 +447,11 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 ## 截图
 
-本 README 对已有中文版本的界面（14 张）使用 `screenshots/zh/` 中的截图；**其余截图仍为法语界面**（`screenshots/` 中的原图）。[法语 README](README.md) 使用法语截图，[英语 README](README.en.md) 对其 14 个界面使用 `screenshots/en/`。
+本 README 对已有中文版本的界面（13 张）使用 `screenshots/zh/` 中的截图；**其余截图仍为法语界面**（`screenshots/` 中的原图）。[法语 README](README.md) 使用法语截图，[英语 README](README.en.md) 对其 14 个界面使用 `screenshots/en/`。
 
 | | |
 |---|---|
-| ![深色模式的首页](screenshots/zh/dashboard-dark.webp)<br>**首页，深色模式**：仪表、计数器、注意事项、许可证 | ![网站](screenshots/zh/sites.webp)<br>**网站**：域名、类型、根目录、流量、SSL 和操作 |
+| ![首页](screenshots/zh/dashboard.webp)<br>**首页**：仪表、计数器、注意事项、许可证 | ![网站](screenshots/zh/sites.webp)<br>**网站**：域名、类型、根目录、流量、SSL 和操作 |
 | ![PHP](screenshots/php.webp)<br>**PHP**：5.6 → 8.5 并存、支持状态、FPM 池 | ![Git 部署](screenshots/git.webp)<br>**网站设置**：Git 部署、SSL、重定向、安全 |
 | ![DNS](screenshots/dns.webp)<br>**DNS**：BIND 区域或提供商、模板、DNSSEC、集群 | ![SSL 证书](screenshots/certs.webp)<br>**证书**：有效期、颁发者、续期、面板证书 |
 | ![邮件服务器](screenshots/zh/mail.webp)<br>**邮件服务器**：Postfix、Dovecot、OpenDKIM、端口和标签页 | ![网页邮箱](screenshots/webmail.webp)<br>**网页邮箱**：一键安装 Roundcube 或 SnappyMail |
@@ -463,7 +463,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | ![WAF](screenshots/zh/waf.webp)<br>**WAF**：防护、阈值、引擎、GeoIP、攻击日志 | ![监控](screenshots/monitor.webp)<br>**监控**：CPU、内存、网络、负载和磁盘，时间范围 1 小时 → 7 天 |
 | ![账户](screenshots/accounts.webp)<br>**账户**：经销商、客户、套餐、访问配置档 | ![服务器](screenshots/nodes.webp)<br>**服务器**：主面板、节点、路由、迁移 |
 | ![更新](screenshots/updates.webp)<br>**更新**：系统软件包（安全）和面板 | ![设置](screenshots/settings.webp)<br>**设置**：访问、端口、秘密入口、HTTPS、界面 |
-| ![配置向导](screenshots/zh/setup.webp)<br>**配置向导**：主题、主色、密度、即时预览 | ![Horizon 亮色和深色](screenshots/horizon.webp)<br>**Horizon**，默认主题：同一界面的亮色和深色版本 |
+| ![配置向导](screenshots/zh/setup.webp)<br>**配置向导**：主题、主色、密度、即时预览 | ![Horizon](screenshots/horizon.webp)<br>**Horizon**，默认主题 |
 
 **0.4 新特性** — 演示服务器的截图（使用文档专用地址）：
 
@@ -471,10 +471,10 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 |---|---|
 | ![向导：服务器配置档](screenshots/setup-profil.webp)<br>**配置向导，配置档步骤**：初始配置档、检测到的内存、推荐配置档 | ![向导：软件栈组成](screenshots/zh/setup-pile.webp)<br>**软件栈组成**：按类别选择、架构图、验证和估算的资源 |
 | ![软件栈安装](screenshots/pile-progression.webp)<br>**软件栈安装**：进度、步骤、出错后续装 | ![向导：防火墙](screenshots/setup-pare-feu.webp)<br>**向导，防火墙步骤**：由 ToutPanel 管理或由上游管理，将要开放的端口 |
-| ![软件栈](screenshots/pile-etat.webp)<br>**设置 › 软件栈**：真实状态、已安装版本、此服务器的架构图 | ![软件栈，深色模式](screenshots/pile-etat-dark.webp)<br>**软件栈**，深色模式 |
+| ![软件栈](screenshots/pile-etat.webp)<br>**设置 › 软件栈**：真实状态、已安装版本、此服务器的架构图 | |
 | ![加速器](screenshots/accelerators.webp)<br>**加速器**：OPcache、JIT、APCu、Redis、Memcached、FastCGI、Varnish……，显示状态、内存和限制 | ![OpenLiteSpeed](screenshots/openlitespeed.webp)<br>**OpenLiteSpeed**：安装、LSPHP、Web 服务器切换、WebAdmin |
 | ![防火墙](screenshots/zh/firewall.webp)<br>**安全 › 防火墙**：引擎、管理模式、保护机制、规则 | ![暴露的端口](screenshots/firewall-ports.webp)<br>**监听端口与暴露情况**：已暴露、受限、受保护 |
-| ![上游防火墙](screenshots/firewall-amont.webp)<br>**上游防火墙**：需要在托管商处开放的端口，可复制或下载 | ![防火墙，深色模式](screenshots/firewall-dark.webp)<br>**防火墙**，深色模式 |
+| ![上游防火墙](screenshots/firewall-amont.webp)<br>**上游防火墙**：需要在托管商处开放的端口，可复制或下载 | |
 | ![DNS 引擎](screenshots/dns-engines.webp)<br>**DNS › 引擎**：BIND、PowerDNS、Knot DNS、外部提供商 | ![邮件引擎](screenshots/mail-engines.webp)<br>**邮件服务器 › 引擎**：Postfix、Exim、外部中继 |
 | ![FTP 引擎](screenshots/ftp-engines.webp)<br>**FTP › 引擎**：内置、Pure-FTPd、ProFTPD、vsftpd、SFTP | ![远程 ToutWAF](screenshots/waf-remote.webp)<br>**远程 ToutWAF**：面板连接到另一台服务器上的 ToutWAF |
 | ![发行版横幅](screenshots/compat.webp)<br>**首页**：根据支持级别显示“精简软件栈发行版”横幅 | |

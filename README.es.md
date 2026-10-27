@@ -441,11 +441,11 @@ La suite cuenta con 8 716 pruebas recopiladas en el momento de la redacción; al
 
 ## Capturas de pantalla
 
-Las 14 capturas de las pantallas clave están en español (`screenshots/es/`); **todas las demás capturas están en francés**. El [README en inglés](README.en.md) utiliza las de `screenshots/en/` para las pantallas disponibles en ese idioma (14); los README traducidos (`README.<idioma>.md`, cuando están publicados) utilizan las capturas de su idioma (`screenshots/<código>/`).
+Las 14 capturas de las pantallas clave están en español (`screenshots/es/`); **todas las demás capturas están en francés**. El [README en inglés](README.en.md) utiliza las de `screenshots/en/` para las pantallas disponibles en ese idioma (13); los README traducidos (`README.<idioma>.md`, cuando están publicados) utilizan las capturas de su idioma (`screenshots/<código>/`).
 
 | | |
 |---|---|
-| ![Inicio en modo oscuro](screenshots/es/dashboard-dark.webp)<br>**Inicio, modo oscuro**: indicadores, contadores, puntos de atención, licencia | ![Sitios web](screenshots/es/sites.webp)<br>**Sitios web**: dominios, tipo, raíz, tráfico, SSL y acciones |
+| ![Inicio](screenshots/es/dashboard.webp)<br>**Inicio**: indicadores, contadores, puntos de atención, licencia | ![Sitios web](screenshots/es/sites.webp)<br>**Sitios web**: dominios, tipo, raíz, tráfico, SSL y acciones |
 | ![PHP](screenshots/php.webp)<br>**PHP**: versiones 5.6 → 8.5 en paralelo, estado del soporte, pools FPM | ![Despliegue Git](screenshots/git.webp)<br>**Ajustes del sitio**: despliegue Git, SSL, redirecciones, seguridad |
 | ![DNS](screenshots/dns.webp)<br>**DNS**: zonas BIND o proveedores, plantillas, DNSSEC, clúster | ![Certificados SSL](screenshots/certs.webp)<br>**Certificados**: validez, emisor, renovación, certificado del panel |
 | ![Servidor de correo](screenshots/es/mail.webp)<br>**Servidor de correo**: Postfix, Dovecot, OpenDKIM, puertos y pestañas | ![Webmail](screenshots/webmail.webp)<br>**Webmail**: Roundcube o SnappyMail instalado en un clic |
@@ -457,7 +457,7 @@ Las 14 capturas de las pantallas clave están en español (`screenshots/es/`); *
 | ![WAF](screenshots/es/waf.webp)<br>**WAF**: protecciones, umbrales, motores, GeoIP, registro de ataques | ![Monitorización](screenshots/monitor.webp)<br>**Monitorización**: CPU, memoria, red, carga y disco de 1 h → 7 d |
 | ![Cuentas](screenshots/accounts.webp)<br>**Cuentas**: revendedores, clientes, planes, perfiles de acceso | ![Servidores](screenshots/nodes.webp)<br>**Servidores**: panel maestro, nodos, enrutamiento, migración |
 | ![Actualizaciones](screenshots/updates.webp)<br>**Actualizaciones**: paquetes del sistema (seguridad) y del panel | ![Ajustes](screenshots/settings.webp)<br>**Ajustes**: acceso, puerto, entrada secreta, HTTPS, interfaz |
-| ![Asistente de configuración](screenshots/es/setup.webp)<br>**Asistente de configuración**: tema, color principal, densidad, vista previa inmediata | ![Horizon claro y oscuro](screenshots/horizon.webp)<br>**Horizon**, tema por defecto: la misma pantalla en claro y en oscuro |
+| ![Asistente de configuración](screenshots/es/setup.webp)<br>**Asistente de configuración**: tema, color principal, densidad, vista previa inmediata | ![Horizon](screenshots/horizon.webp)<br>**Horizon**, tema por defecto |
 
 **Novedades de la 0.4**: capturas de un servidor de demostración (direcciones de documentación):
 
@@ -465,10 +465,10 @@ Las 14 capturas de las pantallas clave están en español (`screenshots/es/`); *
 |---|---|
 | ![Asistente: perfil del servidor](screenshots/setup-profil.webp)<br>**Asistente de configuración, paso Perfil**: perfiles de partida, memoria detectada, perfil recomendado | ![Asistente: composición de la pila](screenshots/es/setup-pile.webp)<br>**Composición de la pila**: elección por categoría, esquema de arquitectura, validación y recursos estimados |
 | ![Instalación de la pila](screenshots/pile-progression.webp)<br>**Instalación de la pila**: progreso, pasos, reanudación tras un error | ![Asistente: cortafuegos](screenshots/setup-pare-feu.webp)<br>**Asistente, paso Cortafuegos**: gestionado por ToutPanel o externo, puertos que se abrirán |
-| ![Pila de software](screenshots/pile-etat.webp)<br>**Ajustes › Pila de software**: estado real, versiones instaladas, esquema de este servidor | ![Pila de software, modo oscuro](screenshots/pile-etat-dark.webp)<br>**Pila de software**, modo oscuro |
+| ![Pila de software](screenshots/pile-etat.webp)<br>**Ajustes › Pila de software**: estado real, versiones instaladas, esquema de este servidor | |
 | ![Aceleradores](screenshots/accelerators.webp)<br>**Aceleradores**: OPcache, JIT, APCu, Redis, Memcached, FastCGI, Varnish… con estado, memoria y límites | ![OpenLiteSpeed](screenshots/openlitespeed.webp)<br>**OpenLiteSpeed**: instalación, LSPHP, cambio del servidor web, WebAdmin |
 | ![Cortafuegos](screenshots/es/firewall.webp)<br>**Seguridad › Cortafuegos**: motor, modo de gestión, salvaguarda, reglas | ![Puertos expuestos](screenshots/firewall-ports.webp)<br>**Puertos en escucha y exposición**: expuesto, restringido, protegido |
-| ![Cortafuegos externo](screenshots/firewall-amont.webp)<br>**Cortafuegos externo**: puertos que abrir en el proveedor, para copiar o descargar | ![Cortafuegos, modo oscuro](screenshots/firewall-dark.webp)<br>**Cortafuegos**, modo oscuro |
+| ![Cortafuegos externo](screenshots/firewall-amont.webp)<br>**Cortafuegos externo**: puertos que abrir en el proveedor, para copiar o descargar | |
 | ![Motores DNS](screenshots/dns-engines.webp)<br>**DNS › Motor**: BIND, PowerDNS, Knot DNS, proveedor externo | ![Motores de correo](screenshots/mail-engines.webp)<br>**Servidor de correo › Motor**: Postfix, Exim, relé externo |
 | ![Motores FTP](screenshots/ftp-engines.webp)<br>**FTP › Motor**: integrado, Pure-FTPd, ProFTPD, vsftpd, SFTP | ![ToutWAF remoto](screenshots/waf-remote.webp)<br>**ToutWAF remoto**: panel conectado a un ToutWAF de otro servidor |
 | ![Banner de distribución](screenshots/compat.webp)<br>**Inicio**: banner «distribución en pila reducida» según el nivel de soporte | |

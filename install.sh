@@ -77,6 +77,13 @@
 #  (upstream_url du manifeste) et les dépôts officiels de la distribution. Le code du panel vient de GitLab, GitHub n'est qu'un secours. --dry-run
 #  affiche d'où viendrait chaque élément.
 # ==============================================================================
+# Pas sous bash (« sh install.sh », « curl … | sh » : ash de BusyBox sur Alpine, dash sur Debian) : message clair AVANT toute syntaxe propre à bash (sinon « declare : not found »).
+# Bash et curl ne sont pas installés par défaut sur Alpine : « apk add bash curl ». Ces lignes restent valides pour ash / dash (aucune syntaxe bash ici).
+if [ -z "${BASH_VERSION:-}" ]; then
+  printf '%s\n' "[ToutPanel] Cet installeur nécessite bash (absent par défaut sur Alpine : apk add bash curl). Relancez-le avec bash, par exemple : curl -fsSL <adresse> | sudo bash" \
+    "[ToutPanel] This installer needs bash (not installed by default on Alpine: apk add bash curl). Run it with bash." >&2
+  exit 1
+fi
 set -euo pipefail
 
 # Mot de passe administrateur : jamais dans la trace d'exécution (bash -x) ni dans l'environnement des processus lancés par l'installeur.
@@ -1082,6 +1089,16 @@ nl|un_kept|Sites behouden in /www/wwwroot; databases behouden. Opnieuw installer
 ru|un_kept|Сайты сохранены в /www/wwwroot; базы данных сохранены. Для переустановки запустите этот скрипт снова.
 zh|un_kept|站点保留在 /www/wwwroot；数据库已保留。如需重新安装：请再次运行此脚本。
 ar|un_kept|المواقع محفوظة في /www/wwwroot؛ وقواعد البيانات محفوظة. لإعادة التثبيت: أعد تشغيل هذا السكربت.
+en|un_apt_archive|Debian repositories stay on archive.debian.org (this system is end-of-life: restoring the old mirrors would break apt). The ToutPanel apt file was replaced by the neutral /etc/apt/apt.conf.d/99archive-debian-org; the original sources remain in /var/backups/toutpanel-apt.
+fr|un_apt_archive|Les dépôts Debian restent sur archive.debian.org (ce système est en fin de vie : rétablir les anciens miroirs casserait apt). Le fichier apt de ToutPanel est remplacé par /etc/apt/apt.conf.d/99archive-debian-org, neutre ; les sources d'origine restent dans /var/backups/toutpanel-apt.
+de|un_apt_archive|Die Debian-Repositories bleiben auf archive.debian.org (dieses System ist am Lebensende: die alten Spiegelserver würden apt beschädigen). Die apt-Datei von ToutPanel wurde durch die neutrale /etc/apt/apt.conf.d/99archive-debian-org ersetzt; die ursprünglichen Quellen bleiben in /var/backups/toutpanel-apt.
+es|un_apt_archive|Los repositorios de Debian siguen en archive.debian.org (este sistema está al final de su vida útil: restaurar los espejos antiguos rompería apt). El archivo apt de ToutPanel se sustituye por el neutro /etc/apt/apt.conf.d/99archive-debian-org; las fuentes originales siguen en /var/backups/toutpanel-apt.
+it|un_apt_archive|I repository Debian restano su archive.debian.org (questo sistema è a fine vita: ripristinare i vecchi mirror romperebbe apt). Il file apt di ToutPanel è sostituito dal file neutro /etc/apt/apt.conf.d/99archive-debian-org; le sorgenti originali restano in /var/backups/toutpanel-apt.
+pt|un_apt_archive|Os repositórios Debian ficam em archive.debian.org (este sistema está em fim de vida: repor os espelhos antigos estragaria o apt). O ficheiro apt do ToutPanel foi substituído pelo neutro /etc/apt/apt.conf.d/99archive-debian-org; as fontes originais ficam em /var/backups/toutpanel-apt.
+nl|un_apt_archive|De Debian-repositories blijven op archive.debian.org (dit systeem is end-of-life: de oude mirrors terugzetten zou apt breken). Het apt-bestand van ToutPanel is vervangen door het neutrale /etc/apt/apt.conf.d/99archive-debian-org; de originele bronnen blijven in /var/backups/toutpanel-apt.
+ru|un_apt_archive|Репозитории Debian остаются на archive.debian.org (система снята с поддержки: возврат старых зеркал сломал бы apt). Файл apt ToutPanel заменён нейтральным /etc/apt/apt.conf.d/99archive-debian-org; исходные источники остаются в /var/backups/toutpanel-apt.
+zh|un_apt_archive|Debian 仓库保持在 archive.debian.org（本系统已停止维护，恢复旧镜像会破坏 apt）。ToutPanel 的 apt 文件已替换为中性的 /etc/apt/apt.conf.d/99archive-debian-org；原始源保留在 /var/backups/toutpanel-apt。
+ar|un_apt_archive|تبقى مستودعات Debian على archive.debian.org (انتهى دعم هذا النظام وإعادة المرايا القديمة ستعطّل apt). استُبدل ملف apt الخاص بـ ToutPanel بالملف المحايد /etc/apt/apt.conf.d/99archive-debian-org؛ وتبقى المصادر الأصلية في /var/backups/toutpanel-apt.
 en|un_archive_win|Panel data archive: %s
 fr|un_archive_win|Archive des données du panel : %s
 de|un_archive_win|Archiv der Panel-Daten: %s
@@ -8041,12 +8058,25 @@ if [[ $UNINSTALL -eq 1 ]]; then
   fi
   ARCHIVE="/root/toutpanel-backup-$(date +%Y%m%d_%H%M%S).tar.gz"
   if [[ -d "$HOME_DIR/data" ]]; then
+    # Le panel est ARRÊTÉ avant l'archive : base SQLite (fichiers -wal / -shm) cohérente, et tar ne voit plus de fichier modifié pendant la lecture
+    # (code 1 de tar, qui faisait échouer la désinstallation d'une machine lente : laboratoire Ubuntu 26.04). Si l'archive échoue, le panel est relancé.
+    systemctl stop toutpanel >/dev/null 2>&1 || true
+    if [[ -x /etc/init.d/toutpanel ]]; then rc-service toutpanel stop >/dev/null 2>&1 || service toutpanel stop >/dev/null 2>&1 || true; fi
+    [[ -f "$HOME_DIR/data/panel.pid" ]] && kill "$(cat "$HOME_DIR/data/panel.pid")" 2>/dev/null || true
+    TAR_ERR=$(mktemp 2>/dev/null || echo /tmp/toutpanel-tar-err.$$)
     # archive des données du panel AVANT toute suppression : si elle échoue (disque plein…), on s'arrête sans rien supprimer
-    if tar -czf "$ARCHIVE" -C "$HOME_DIR" data $( [[ -d "$HOME_DIR/ssl" ]] && echo ssl ) $( [[ -d "$HOME_DIR/vhost" ]] && echo vhost ) $( [[ -d "$HOME_DIR/templates" ]] && echo templates ) 2>/dev/null && chmod 600 "$ARCHIVE"; then
+    tar -czf "$ARCHIVE" -C "$HOME_DIR" data $( [[ -d "$HOME_DIR/ssl" ]] && echo ssl ) $( [[ -d "$HOME_DIR/vhost" ]] && echo vhost ) $( [[ -d "$HOME_DIR/templates" ]] && echo templates ) 2>"$TAR_ERR" && TAR_RC=0 || TAR_RC=$?   # sans « || » le piège ERR / set -e coupe le script au code 1 de tar
+    # code 1 de tar = « fichier modifié pendant la lecture » : accepté seulement si l'archive est lisible de bout en bout ; au-delà (2…) c'est un échec
+    if [[ $TAR_RC -le 1 ]] && tar -tzf "$ARCHIVE" >/dev/null 2>>"$TAR_ERR" && chmod 600 "$ARCHIVE"; then
       log un_archived "$ARCHIVE"
     else
-      rm -f "$ARCHIVE"; warn un_archive_failed "$ARCHIVE"; exit 1
+      rm -f "$ARCHIVE"; warn un_archive_failed "$ARCHIVE"
+      tail -n 5 "$TAR_ERR" 2>/dev/null | sed 's/^/    tar : /'
+      rm -f "$TAR_ERR"
+      systemctl start toutpanel >/dev/null 2>&1 || rc-service toutpanel start >/dev/null 2>&1 || service toutpanel start >/dev/null 2>&1 || true
+      exit 1
     fi
+    rm -f "$TAR_ERR"
   fi
   systemctl disable --now toutpanel >/dev/null 2>&1 || true
   if [[ -x /etc/init.d/toutpanel ]]; then   # OpenRC (Alpine, Artix…) ou sysvinit (Devuan…)
@@ -8058,7 +8088,11 @@ if [[ $UNINSTALL -eq 1 ]]; then
   rm -f /etc/systemd/system/toutpanel.service /etc/systemd/system/toutpanel.service.d/toutpanel-pkg.conf /etc/logrotate.d/toutpanel
   rmdir /etc/systemd/system/toutpanel.service.d 2>/dev/null || true
   systemctl daemon-reload >/dev/null 2>&1 || true
-  rm -f /etc/nginx/conf.d/toutpanel_*.conf /etc/nginx/conf.d/toutpanel-*.conf /etc/nginx/conf.d/00-toutpanel-*.conf /etc/apache2/sites-enabled/toutpanel_*.conf /etc/apache2/sites-available/toutpanel_*.conf /etc/httpd/conf.d/toutpanel_*.conf
+  # dossiers de configuration nginx de la famille : conf.d (Debian, RHEL), http.d (Alpine), vhosts.d (SUSE) ; vhosts, réglages globaux (perf, TLS, cache, WAF)
+  for _NGX_DIR in /etc/nginx/conf.d /etc/nginx/http.d /etc/nginx/vhosts.d /etc/nginx/sites-enabled; do
+    rm -f "$_NGX_DIR"/toutpanel_*.conf "$_NGX_DIR"/toutpanel-*.conf "$_NGX_DIR"/00-toutpanel-*.conf
+  done
+  rm -f /etc/apache2/sites-enabled/toutpanel_*.conf /etc/apache2/sites-available/toutpanel_*.conf /etc/httpd/conf.d/toutpanel_*.conf
   rm -f /etc/apache2/conf-available/toutpanel-*.conf /etc/apache2/conf-enabled/toutpanel-*.conf /etc/httpd/conf.d/toutpanel-*.conf /etc/apache2/conf.d/toutpanel-*.conf   # réglages globaux Apache (perf, TLS)
   # jails Fail2ban du panel : elles lisent <home>/logs (supprimé ci-dessous) ; sans ce nettoyage Fail2ban refuse de démarrer (« Have not found any log file for toutpanel jail »)
   if [[ -f /etc/fail2ban/jail.d/toutpanel.conf ]]; then
@@ -8069,18 +8103,58 @@ if [[ $UNINSTALL -eq 1 ]]; then
     rm -f /etc/fail2ban/jail.d/toutpanel.conf /etc/fail2ban/filter.d/toutpanel*.conf
     (systemctl restart fail2ban || rc-service fail2ban restart) >/dev/null 2>&1 || true
   fi
+  # pare-feu nftables du panel (services/firewall.py : nft_persist) : table « inet toutpanel » (politique accept) retirée du noyau, fichier de règles supprimé et ligne
+  # « include » ajoutée par le panel retirée de la configuration nftables du système (le reste du fichier n'est pas touché ; ex. /etc/sysconfig/nftables.conf sur Fedora, /etc/nftables.nft sur Alpine)
+  for _NFT_FILE in /etc/nftables/toutpanel.nft /etc/nftables.d/toutpanel.nft; do
+    if [[ -e "$_NFT_FILE" ]]; then
+      for _NFT_MAIN in /etc/sysconfig/nftables.conf /etc/nftables.conf /etc/nftables.nft; do
+        if [[ -f "$_NFT_MAIN" ]] && grep -qF "$_NFT_FILE" "$_NFT_MAIN" 2>/dev/null; then
+          _NFT_TMP=$(mktemp 2>/dev/null) && awk -v inc="include \"$_NFT_FILE\"" '
+            $0 == "# ToutPanel" { held = $0; next }
+            $0 == inc { held = ""; next }
+            { if (held != "") { print held; held = "" } print }
+            END { if (held != "") print held }' "$_NFT_MAIN" > "$_NFT_TMP" 2>/dev/null \
+            && cat "$_NFT_TMP" > "$_NFT_MAIN" 2>/dev/null || true   # « cat > » : droits et contexte SELinux du fichier d'origine conservés
+          rm -f "$_NFT_TMP"
+        fi
+      done
+      rm -f "$_NFT_FILE"
+    fi
+  done
+  rmdir /etc/nftables.d 2>/dev/null || true
+  if command -v nft >/dev/null 2>&1 && nft list table inet toutpanel >/dev/null 2>&1; then nft delete table inet toutpanel >/dev/null 2>&1 || true; fi
   (nginx -t >/dev/null 2>&1 && nginx -s reload >/dev/null 2>&1) || true
   (command -v apachectl >/dev/null && apachectl -t >/dev/null 2>&1 && apachectl graceful >/dev/null 2>&1) || true
   # console locale (bannière avant connexion, minuteur, crochet du menu) : retirée avec le panel, tant que son programme existe encore
   if [[ -x "$HOME_DIR/venv/bin/toutpanel" ]]; then TOUTPANEL_HOME="$HOME_DIR" "$HOME_DIR/venv/bin/toutpanel" console remove --purge --quiet >/dev/null 2>&1 || true; fi
   rm -f /usr/local/bin/toutpanel
   rm -f /var/log/toutpanel-system-update.log   # journal de la mise à jour du système (étape de l installateur et page Mises à jour)
+  # Debian en fin de vie basculé sur archive.debian.org (apt_archive_fallback) : les sources RESTENT sur l'archive (rétablir les anciens miroirs casserait apt) et
+  # le réglage « Check-Valid-Until » dont elles ont besoin est gardé sous un nom neutre ; le fichier « 99toutpanel-archive » du panel, lui, disparaît.
+  # /var/backups/toutpanel-apt (quelques Ko : sources d'origine) est conservé : seule copie pour revenir en arrière, sans effet sur le système.
+  APT_ARCHIVE_KEPT=0
+  if [[ -f /etc/apt/apt.conf.d/99toutpanel-archive ]]; then
+    if grep -qsE '^[^#]*archive\.debian\.org' /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources 2>/dev/null; then
+      printf '# Conservé à la désinstallation de ToutPanel : les dépôts Debian sont sur archive.debian.org (système en fin de vie), dont les fichiers Release ont expiré.\nAcquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/99archive-debian-org && APT_ARCHIVE_KEPT=1
+    fi
+    rm -f /etc/apt/apt.conf.d/99toutpanel-archive
+  fi
+  # dépôt de paquets signé ToutPanel (services/signedrepo.py) : source, épinglage, clés et listes apt sont à ToutPanel et disparaissent avec lui (les logiciels déjà
+  # installés restent). Les sources et clés des ÉDITEURS (nginx.org, MariaDB…) ne sont pas touchées.
+  if [[ -f /etc/apt/sources.list.d/toutpanel-repo.list ]]; then
+    _RL=$(awk '/^deb[ \t]/ { for (i = 2; i <= NF; i++) if ($i ~ /^https:\/\//) { print $i; exit } }' /etc/apt/sources.list.d/toutpanel-repo.list 2>/dev/null || true)
+    _RL=${_RL#https://}; _RL=${_RL%/}; _RL=${_RL//\//_}   # apt nomme ses listes d'après l'adresse, « / » devenant « _ »
+    [[ "$_RL" =~ ^[A-Za-z0-9._-]+$ ]] && rm -f /var/lib/apt/lists/"$_RL"_*
+  fi
+  rm -f /etc/apt/sources.list.d/toutpanel-repo.list /etc/apt/preferences.d/98toutpanel-repo /etc/apt/keyrings/toutpanel-repo.gpg \
+        /etc/yum.repos.d/toutpanel-repo.repo /etc/zypp/repos.d/toutpanel-repo.repo /etc/pki/rpm-gpg/RPM-GPG-KEY-toutpanel /etc/pki/rpm-gpg/RPM-GPG-KEY-toutpanel-*
   [ -L /usr/bin/toutpanel ] && rm -f /usr/bin/toutpanel
   rm -rf "$HOME_DIR"
   echo
   printf "${CG}  %s${C0}\n" "$(msg un_done)"
   [[ -f "$ARCHIVE" ]] && printf '  %s\n' "$(msg un_archive_info "$ARCHIVE")"
   printf '  %s\n' "$(msg un_kept)"
+  [[ $APT_ARCHIVE_KEPT -eq 1 ]] && printf '  %s\n' "$(msg un_apt_archive)"
   echo
   exit 0
 fi
@@ -8437,6 +8511,11 @@ COMPAT_LEVEL=""; COMPAT_REASON=""
 # --- pare-feu : moteur demandé absent -> installé ; sinon le panel choisit lui-même (jamais d'arrêt de l'installation) -------------------------------
 fw_prepare_engine() {
   local eng="$FIREWALL_ENGINE" cmd="" pk=""
+  # Alpine sans aucun moteur de pare-feu (ni nft ni iptables dans l'image de base) : nftables, le moteur natif du noyau, est installé (service OpenRC « nftables »)
+  if [[ "$FW_MODE" == "panel" && -z "$eng" && "$FAMILY" == "alpine" && $POST_DRY -eq 0 ]] \
+     && ! command -v ufw >/dev/null 2>&1 && ! command -v nft >/dev/null 2>&1 && ! command -v iptables >/dev/null 2>&1 && ! command -v csf >/dev/null 2>&1; then
+    eng="nftables"; FIREWALL_ENGINE="nftables"
+  fi
   # famille RHEL sans aucun moteur de pare-feu (image cloud AlmaLinux / Rocky : ni firewalld ni nft) : firewalld, le pare-feu natif de la famille, est installé
   if [[ "$FW_MODE" == "panel" && -z "$eng" && "$FAMILY" == "rhel" && $POST_DRY -eq 0 ]] \
      && ! command -v ufw >/dev/null 2>&1 && ! command -v firewall-cmd >/dev/null 2>&1 && ! command -v nft >/dev/null 2>&1 && ! command -v iptables >/dev/null 2>&1 && ! command -v csf >/dev/null 2>&1; then
@@ -8559,7 +8638,7 @@ run_stack_step() {
 # --- dépôt de paquets signé ToutPanel (--toutpanel-repo auto|on|off) --------------------------------------------------------------
 # L'installateur ne vérifie rien lui-même : il demande au panel (« toutpanel repo apply », services/signedrepo.py) qui contrôle la clé téléchargée contre
 # l'empreinte ÉPINGLÉE dans le panel, les signatures du catalogue et des index, puis pose la source avec la PRIORITÉ LA PLUS HAUTE pour les seuls paquets qu'il
-# fournit (apt : pinning 1001 ; dnf : priority=1, gpgcheck=1 ; zypper : priorité 90) ; les dépôts officiels restent actifs en dessous (repli).
+# fournit (apt : pinning 990 ; dnf : priority=1, gpgcheck=1 ; zypper : priorité 90) ; les dépôts officiels restent actifs en dessous (repli).
 # Code de sortie du panel : 0 posé, 2 rien à faire (aucune empreinte épinglée ou source « vendor »), 3 dépôt non publié pour cette distribution (les dépôts
 # officiels sont utilisés), autre = échec. Jamais bloquant, sauf « on ». TOUTPANEL_PKG_REPO (même variable que pour fetch_asset) change l'adresse du dépôt.
 pkg_repo_apply() {
@@ -9262,6 +9341,9 @@ else
     update-rc.d toutpanel defaults >/dev/null 2>&1 || chkconfig toutpanel on >/dev/null 2>&1 || true
   fi
   "$TP" restart >/dev/null || "$TP" start >/dev/null
+  # OpenRC : le panel vient d'être lancé HORS du service ; « rc-service toutpanel start » (sans effet, « toutpanel start » voit le panel déjà démarré) enregistre l'état
+  # « démarré », sans quoi un futur « rc-service toutpanel stop / restart » est ignoré (« already stopped ») et la page Services affiche le panel arrêté
+  if [[ -x /etc/init.d/toutpanel ]] && use_openrc; then rc-service toutpanel start >/dev/null 2>&1 || true; fi
 fi
 if [[ -d /etc/logrotate.d ]]; then emit_logrotate > /etc/logrotate.d/toutpanel; fi
 # Écoutes du panel telles qu'enregistrées dans ses réglages (HTTP sur PORT, HTTPS sur HTTPS_PORT ; migration de l'ancien réglage « HTTPS seul »

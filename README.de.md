@@ -441,11 +441,11 @@ Die Suite umfasst zum Zeitpunkt der Abfassung 8 716 gesammelte Tests; einige hä
 
 ## Screenshots
 
-Die 14 wichtigsten Screenshots (Dashboard, Websites, E-Mail, Datenbanken, Sicherheit, WAF, Firewall, Diagnose, Assistenten, Sicherungen, Einrichtungsassistent…) sind auf Deutsch (`screenshots/de/`); **die übrigen Screenshots sind auf Französisch**. Das [französische README](README.md) und das [englische README](README.en.md) verwenden die Screenshots ihrer jeweiligen Sprache (`screenshots/<Code>/`).
+Die 13 wichtigsten Screenshots (Dashboard, Websites, E-Mail, Datenbanken, Sicherheit, WAF, Firewall, Diagnose, Assistenten, Sicherungen, Einrichtungsassistent…) sind auf Deutsch (`screenshots/de/`); **die übrigen Screenshots sind auf Französisch**. Das [französische README](README.md) und das [englische README](README.en.md) verwenden die Screenshots ihrer jeweiligen Sprache (`screenshots/<Code>/`).
 
 | | |
 |---|---|
-| ![Startseite im Dunkelmodus](screenshots/de/dashboard-dark.webp)<br>**Startseite, Dunkelmodus**: Anzeigen, Zähler, Aufmerksamkeitspunkte, Lizenz | ![Websites](screenshots/de/sites.webp)<br>**Websites**: Domains, Typ, Stammverzeichnis, Traffic, SSL und Aktionen |
+| ![Startseite](screenshots/de/dashboard.webp)<br>**Startseite**: Anzeigen, Zähler, Aufmerksamkeitspunkte, Lizenz | ![Websites](screenshots/de/sites.webp)<br>**Websites**: Domains, Typ, Stammverzeichnis, Traffic, SSL und Aktionen |
 | ![PHP](screenshots/php.webp)<br>**PHP**: Versionen 5.6 → 8.5 nebeneinander, Supportstatus, FPM-Pools | ![Git-Deployment](screenshots/git.webp)<br>**Website-Einstellungen**: Git-Deployment, SSL, Weiterleitungen, Sicherheit |
 | ![DNS](screenshots/dns.webp)<br>**DNS**: BIND-Zonen oder Anbieter, Vorlagen, DNSSEC, Cluster | ![SSL-Zertifikate](screenshots/certs.webp)<br>**Zertifikate**: Gültigkeit, Aussteller, Erneuerung, Zertifikat des Panels |
 | ![Mailserver](screenshots/de/mail.webp)<br>**Mailserver**: Postfix, Dovecot, OpenDKIM, Ports und Reiter | ![Webmail](screenshots/webmail.webp)<br>**Webmail**: Roundcube oder SnappyMail, mit einem Klick installiert |
@@ -457,7 +457,7 @@ Die 14 wichtigsten Screenshots (Dashboard, Websites, E-Mail, Datenbanken, Sicher
 | ![WAF](screenshots/de/waf.webp)<br>**WAF**: Schutzmaßnahmen, Schwellenwerte, Engines, GeoIP, Angriffsprotokoll | ![Monitoring](screenshots/monitor.webp)<br>**Monitoring**: CPU, Speicher, Netzwerk, Last und Festplatte über 1 h → 7 d |
 | ![Konten](screenshots/accounts.webp)<br>**Konten**: Reseller, Kunden, Tarife, Zugriffsprofile | ![Server](screenshots/nodes.webp)<br>**Server**: Master-Panel, Knoten, Routing, Migration |
 | ![Updates](screenshots/updates.webp)<br>**Updates**: Pakete des Systems (Sicherheit) und des Panels | ![Einstellungen](screenshots/settings.webp)<br>**Einstellungen**: Zugang, Port, geheimer Zugang, HTTPS, Oberfläche |
-| ![Einrichtungsassistent](screenshots/de/setup.webp)<br>**Einrichtungsassistent**: Theme, Hauptfarbe, Dichte, sofortige Vorschau | ![Horizon hell und dunkel](screenshots/horizon.webp)<br>**Horizon**, Standard-Theme: derselbe Bildschirm in Hell und Dunkel |
+| ![Einrichtungsassistent](screenshots/de/setup.webp)<br>**Einrichtungsassistent**: Theme, Hauptfarbe, Dichte, sofortige Vorschau | ![Horizon](screenshots/horizon.webp)<br>**Horizon**, Standard-Theme |
 
 **Neuerungen in 0.4** — Screenshots eines Demoservers (Dokumentationsadressen):
 
@@ -465,10 +465,10 @@ Die 14 wichtigsten Screenshots (Dashboard, Websites, E-Mail, Datenbanken, Sicher
 |---|---|
 | ![Assistent: Serverprofil](screenshots/setup-profil.webp)<br>**Einrichtungsassistent, Schritt Profil**: Startprofile, erkannter Speicher, empfohlenes Profil | ![Assistent: Zusammenstellung des Stacks](screenshots/de/setup-pile.webp)<br>**Zusammenstellung des Stacks**: Auswahl pro Kategorie, Architekturschema, Validierung und geschätzte Ressourcen |
 | ![Installation des Stacks](screenshots/pile-progression.webp)<br>**Installation des Stacks**: Fortschritt, Schritte, Fortsetzung nach einem Fehler | ![Assistent: Firewall](screenshots/setup-pare-feu.webp)<br>**Assistent, Schritt Firewall**: von ToutPanel oder vorgelagert verwaltet, Ports, die geöffnet werden |
-| ![Software-Stack](screenshots/pile-etat.webp)<br>**Einstellungen › Software-Stack**: realer Zustand, installierte Versionen, Schema dieses Servers | ![Software-Stack, Dunkelmodus](screenshots/pile-etat-dark.webp)<br>**Software-Stack**, Dunkelmodus |
+| ![Software-Stack](screenshots/pile-etat.webp)<br>**Einstellungen › Software-Stack**: realer Zustand, installierte Versionen, Schema dieses Servers | |
 | ![Beschleuniger](screenshots/accelerators.webp)<br>**Beschleuniger**: OPcache, JIT, APCu, Redis, Memcached, FastCGI, Varnish… mit Zustand, Speicher und Einschränkungen | ![OpenLiteSpeed](screenshots/openlitespeed.webp)<br>**OpenLiteSpeed**: Installation, LSPHP, Umschalten des Webservers, WebAdmin |
 | ![Firewall](screenshots/de/firewall.webp)<br>**Sicherheit › Firewall**: Engine, Verwaltungsmodus, Schutz vor Selbstaussperrung, Regeln | ![Exponierte Ports](screenshots/firewall-ports.webp)<br>**Lauschende Ports und Exposition**: exponiert, eingeschränkt, geschützt |
-| ![Vorgelagerte Firewall](screenshots/firewall-amont.webp)<br>**Vorgelagerte Firewall**: beim Hoster zu öffnende Ports, zum Kopieren oder Herunterladen | ![Firewall, Dunkelmodus](screenshots/firewall-dark.webp)<br>**Firewall**, Dunkelmodus |
+| ![Vorgelagerte Firewall](screenshots/firewall-amont.webp)<br>**Vorgelagerte Firewall**: beim Hoster zu öffnende Ports, zum Kopieren oder Herunterladen | |
 | ![DNS-Engines](screenshots/dns-engines.webp)<br>**DNS › Engine**: BIND, PowerDNS, Knot DNS, externer Anbieter | ![E-Mail-Engines](screenshots/mail-engines.webp)<br>**Mailserver › Engine**: Postfix, Exim, externes Relay |
 | ![FTP-Engines](screenshots/ftp-engines.webp)<br>**FTP › Engine**: integriert, Pure-FTPd, ProFTPD, vsftpd, SFTP | ![ToutWAF remote](screenshots/waf-remote.webp)<br>**ToutWAF remote**: Panel mit einem ToutWAF auf einem anderen Server verbunden |
 | ![Distributionsbanner](screenshots/compat.webp)<br>**Startseite**: Banner „Distribution mit reduziertem Stack“ je nach Supportstufe | |

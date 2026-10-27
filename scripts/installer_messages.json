@@ -1163,6 +1163,18 @@
   "zh": "站点保留在 /www/wwwroot；数据库已保留。如需重新安装：请再次运行此脚本。",
   "ar": "المواقع محفوظة في /www/wwwroot؛ وقواعد البيانات محفوظة. لإعادة التثبيت: أعد تشغيل هذا السكربت."
  },
+ "un_apt_archive": {
+  "en": "Debian repositories stay on archive.debian.org (this system is end-of-life: restoring the old mirrors would break apt). The ToutPanel apt file was replaced by the neutral /etc/apt/apt.conf.d/99archive-debian-org; the original sources remain in /var/backups/toutpanel-apt.",
+  "fr": "Les dépôts Debian restent sur archive.debian.org (ce système est en fin de vie : rétablir les anciens miroirs casserait apt). Le fichier apt de ToutPanel est remplacé par /etc/apt/apt.conf.d/99archive-debian-org, neutre ; les sources d'origine restent dans /var/backups/toutpanel-apt.",
+  "de": "Die Debian-Repositories bleiben auf archive.debian.org (dieses System ist am Lebensende: die alten Spiegelserver würden apt beschädigen). Die apt-Datei von ToutPanel wurde durch die neutrale /etc/apt/apt.conf.d/99archive-debian-org ersetzt; die ursprünglichen Quellen bleiben in /var/backups/toutpanel-apt.",
+  "es": "Los repositorios de Debian siguen en archive.debian.org (este sistema está al final de su vida útil: restaurar los espejos antiguos rompería apt). El archivo apt de ToutPanel se sustituye por el neutro /etc/apt/apt.conf.d/99archive-debian-org; las fuentes originales siguen en /var/backups/toutpanel-apt.",
+  "it": "I repository Debian restano su archive.debian.org (questo sistema è a fine vita: ripristinare i vecchi mirror romperebbe apt). Il file apt di ToutPanel è sostituito dal file neutro /etc/apt/apt.conf.d/99archive-debian-org; le sorgenti originali restano in /var/backups/toutpanel-apt.",
+  "pt": "Os repositórios Debian ficam em archive.debian.org (este sistema está em fim de vida: repor os espelhos antigos estragaria o apt). O ficheiro apt do ToutPanel foi substituído pelo neutro /etc/apt/apt.conf.d/99archive-debian-org; as fontes originais ficam em /var/backups/toutpanel-apt.",
+  "nl": "De Debian-repositories blijven op archive.debian.org (dit systeem is end-of-life: de oude mirrors terugzetten zou apt breken). Het apt-bestand van ToutPanel is vervangen door het neutrale /etc/apt/apt.conf.d/99archive-debian-org; de originele bronnen blijven in /var/backups/toutpanel-apt.",
+  "ru": "Репозитории Debian остаются на archive.debian.org (система снята с поддержки: возврат старых зеркал сломал бы apt). Файл apt ToutPanel заменён нейтральным /etc/apt/apt.conf.d/99archive-debian-org; исходные источники остаются в /var/backups/toutpanel-apt.",
+  "zh": "Debian 仓库保持在 archive.debian.org（本系统已停止维护，恢复旧镜像会破坏 apt）。ToutPanel 的 apt 文件已替换为中性的 /etc/apt/apt.conf.d/99archive-debian-org；原始源保留在 /var/backups/toutpanel-apt。",
+  "ar": "تبقى مستودعات Debian على archive.debian.org (انتهى دعم هذا النظام وإعادة المرايا القديمة ستعطّل apt). استُبدل ملف apt الخاص بـ ToutPanel بالملف المحايد /etc/apt/apt.conf.d/99archive-debian-org؛ وتبقى المصادر الأصلية في /var/backups/toutpanel-apt."
+ },
  "un_archive_win": {
   "en": "Panel data archive: %s",
   "fr": "Archive des données du panel : %s",

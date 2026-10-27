@@ -439,11 +439,11 @@ La suite compte 8 716 tests collectés au moment de la rédaction ; quelques-uns
 
 ## Captures d'écran
 
-Ces captures sont en français. Le [README anglais](README.en.md) utilise celles de `screenshots/en/` pour les écrans disponibles dans cette langue (14) ; les README traduits (`README.<langue>.md`, quand ils sont publiés) utilisent les captures de leur langue (`screenshots/<code>/`).
+Ces captures sont en français. Le [README anglais](README.en.md) utilise celles de `screenshots/en/` pour les écrans disponibles dans cette langue (13) ; les README traduits (`README.<langue>.md`, quand ils sont publiés) utilisent les captures de leur langue (`screenshots/<code>/`).
 
 | | |
 |---|---|
-| ![Accueil en mode sombre](screenshots/dashboard-dark.webp)<br>**Accueil, mode sombre** : jauges, compteurs, points d'attention, licence | ![Sites web](screenshots/sites.webp)<br>**Sites web** : domaines, type, racine, trafic, SSL et actions |
+| ![Accueil](screenshots/dashboard.webp)<br>**Accueil** : jauges, compteurs, points d'attention, licence | ![Sites web](screenshots/sites.webp)<br>**Sites web** : domaines, type, racine, trafic, SSL et actions |
 | ![PHP](screenshots/php.webp)<br>**PHP** : versions 5.6 → 8.5 côte à côte, état du support, pools FPM | ![Déploiement Git](screenshots/git.webp)<br>**Paramètres du site** : déploiement Git, SSL, redirections, sécurité |
 | ![DNS](screenshots/dns.webp)<br>**DNS** : zones BIND ou fournisseurs, gabarits, DNSSEC, cluster | ![Certificats SSL](screenshots/certs.webp)<br>**Certificats** : validité, émetteur, renouvellement, certificat du panel |
 | ![Serveur mail](screenshots/mail.webp)<br>**Serveur mail** : Postfix, Dovecot, OpenDKIM, ports et onglets | ![Webmail](screenshots/webmail.webp)<br>**Webmail** : Roundcube ou SnappyMail installé en un clic |
@@ -455,7 +455,7 @@ Ces captures sont en français. Le [README anglais](README.en.md) utilise celles
 | ![WAF](screenshots/waf.webp)<br>**WAF** : protections, seuils, moteurs, GeoIP, journal des attaques | ![Monitoring](screenshots/monitor.webp)<br>**Monitoring** : CPU, mémoire, réseau, charge et disque sur 1 h → 7 j |
 | ![Comptes](screenshots/accounts.webp)<br>**Comptes** : revendeurs, clients, plans, profils d'accès | ![Serveurs](screenshots/nodes.webp)<br>**Serveurs** : panel maître, nœuds, routage, migration |
 | ![Mises à jour](screenshots/updates.webp)<br>**Mises à jour** : paquets du système (sécurité) et du panel | ![Réglages](screenshots/settings.webp)<br>**Réglages** : accès, port, entrée secrète, HTTPS, interface |
-| ![Assistant de configuration](screenshots/setup.webp)<br>**Assistant de configuration** : thème, couleur principale, densité, aperçu immédiat | ![Horizon clair et sombre](screenshots/horizon.webp)<br>**Horizon**, thème par défaut : le même écran en clair et en sombre |
+| ![Assistant de configuration](screenshots/setup.webp)<br>**Assistant de configuration** : thème, couleur principale, densité, aperçu immédiat | ![Horizon](screenshots/horizon.webp)<br>**Horizon**, thème par défaut  |
 
 **Nouveautés de la 0.4** — captures d'un serveur de démonstration (adresses de documentation) :
 
@@ -463,10 +463,10 @@ Ces captures sont en français. Le [README anglais](README.en.md) utilise celles
 |---|---|
 | ![Assistant : profil du serveur](screenshots/setup-profil.webp)<br>**Assistant de configuration, étape Profil** : profils de départ, mémoire détectée, profil recommandé | ![Assistant : composition de la pile](screenshots/setup-pile.webp)<br>**Composition de la pile** : choix par catégorie, schéma d'architecture, validation et ressources estimées |
 | ![Installation de la pile](screenshots/pile-progression.webp)<br>**Installation de la pile** : progression, étapes, reprise après erreur | ![Assistant : pare-feu](screenshots/setup-pare-feu.webp)<br>**Assistant, étape Pare-feu** : géré par ToutPanel ou en amont, ports qui seront ouverts |
-| ![Pile logicielle](screenshots/pile-etat.webp)<br>**Réglages › Pile logicielle** : état réel, versions installées, schéma de ce serveur | ![Pile logicielle, mode sombre](screenshots/pile-etat-dark.webp)<br>**Pile logicielle**, mode sombre |
+| ![Pile logicielle](screenshots/pile-etat.webp)<br>**Réglages › Pile logicielle** : état réel, versions installées, schéma de ce serveur | |
 | ![Accélérateurs](screenshots/accelerators.webp)<br>**Accélérateurs** : OPcache, JIT, APCu, Redis, Memcached, FastCGI, Varnish… avec état, mémoire et limites | ![OpenLiteSpeed](screenshots/openlitespeed.webp)<br>**OpenLiteSpeed** : installation, LSPHP, bascule du serveur web, WebAdmin |
 | ![Pare-feu](screenshots/firewall.webp)<br>**Sécurité › Pare-feu** : moteur, mode de gestion, garde-fou, règles | ![Ports exposés](screenshots/firewall-ports.webp)<br>**Ports en écoute et exposition** : exposé, restreint, protégé |
-| ![Pare-feu en amont](screenshots/firewall-amont.webp)<br>**Pare-feu en amont** : ports à ouvrir chez l'hébergeur, à copier ou télécharger | ![Pare-feu, mode sombre](screenshots/firewall-dark.webp)<br>**Pare-feu**, mode sombre |
+| ![Pare-feu en amont](screenshots/firewall-amont.webp)<br>**Pare-feu en amont** : ports à ouvrir chez l'hébergeur, à copier ou télécharger | |
 | ![Moteurs DNS](screenshots/dns-engines.webp)<br>**DNS › Moteur** : BIND, PowerDNS, Knot DNS, fournisseur externe | ![Moteurs de courrier](screenshots/mail-engines.webp)<br>**Serveur mail › Moteur** : Postfix, Exim, relais externe |
 | ![Moteurs FTP](screenshots/ftp-engines.webp)<br>**FTP › Moteur** : intégré, Pure-FTPd, ProFTPD, vsftpd, SFTP | ![ToutWAF distant](screenshots/waf-remote.webp)<br>**ToutWAF distant** : panel relié à un ToutWAF d'un autre serveur |
 | ![Bandeau de distribution](screenshots/compat.webp)<br>**Accueil** : bandeau « distribution en pile réduite » selon le niveau de support | |

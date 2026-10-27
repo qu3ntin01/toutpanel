@@ -440,11 +440,11 @@ De suite telt 8.716 verzamelde tests op het moment van schrijven; enkele hangen 
 
 ## Schermafbeeldingen
 
-De 14 belangrijkste schermen staan hieronder in het Nederlands (`screenshots/nl/`); **de overige schermafbeeldingen zijn in het Frans**. Het [Franse README](README.md) gebruikt overal de Franse, het [Engelse README](README.en.md) die van `screenshots/en/`; de andere vertaalde README's (`README.<taal>.md`, wanneer ze zijn gepubliceerd) gebruiken die van hun eigen taal (`screenshots/<code>/`).
+De 13 belangrijkste schermen staan hieronder in het Nederlands (`screenshots/nl/`); **de overige schermafbeeldingen zijn in het Frans**. Het [Franse README](README.md) gebruikt overal de Franse, het [Engelse README](README.en.md) die van `screenshots/en/`; de andere vertaalde README's (`README.<taal>.md`, wanneer ze zijn gepubliceerd) gebruiken die van hun eigen taal (`screenshots/<code>/`).
 
 | | |
 |---|---|
-| ![Startpagina in donkere modus](screenshots/nl/dashboard-dark.webp)<br>**Startpagina, donkere modus**: meters, tellers, aandachtspunten, licentie | ![Websites](screenshots/nl/sites.webp)<br>**Websites**: domeinen, type, hoofdmap, verkeer, SSL en acties |
+| ![Startpagina](screenshots/nl/dashboard.webp)<br>**Startpagina**: meters, tellers, aandachtspunten, licentie | ![Websites](screenshots/nl/sites.webp)<br>**Websites**: domeinen, type, hoofdmap, verkeer, SSL en acties |
 | ![PHP](screenshots/php.webp)<br>**PHP**: versies 5.6 → 8.5 naast elkaar, ondersteuningsstatus, FPM-pools | ![Git-deployment](screenshots/git.webp)<br>**Siteinstellingen**: Git-deployment, SSL, redirects, beveiliging |
 | ![DNS](screenshots/dns.webp)<br>**DNS**: BIND-zones of providers, sjablonen, DNSSEC, cluster | ![SSL-certificaten](screenshots/certs.webp)<br>**Certificaten**: geldigheid, uitgever, verlenging, certificaat van het paneel |
 | ![Mailserver](screenshots/nl/mail.webp)<br>**Mailserver**: Postfix, Dovecot, OpenDKIM, poorten en tabbladen | ![Webmail](screenshots/webmail.webp)<br>**Webmail**: Roundcube of SnappyMail met één klik geïnstalleerd |
@@ -456,7 +456,7 @@ De 14 belangrijkste schermen staan hieronder in het Nederlands (`screenshots/nl/
 | ![WAF](screenshots/nl/waf.webp)<br>**WAF**: beschermingen, drempels, engines, GeoIP, aanvalslogboek | ![Monitoring](screenshots/monitor.webp)<br>**Monitoring**: CPU, geheugen, netwerk, load en schijf over 1 u → 7 d |
 | ![Accounts](screenshots/accounts.webp)<br>**Accounts**: resellers, klanten, plannen, toegangsprofielen | ![Servers](screenshots/nodes.webp)<br>**Servers**: hoofdpaneel (master), nodes, routering, migratie |
 | ![Updates](screenshots/updates.webp)<br>**Updates**: pakketten van het systeem (beveiliging) en van het paneel | ![Instellingen](screenshots/settings.webp)<br>**Instellingen**: toegang, poort, geheime ingang, HTTPS, interface |
-| ![Configuratieassistent](screenshots/nl/setup.webp)<br>**Configuratieassistent**: thema, hoofdkleur, dichtheid, direct voorbeeld | ![Horizon licht en donker](screenshots/horizon.webp)<br>**Horizon**, standaardthema: hetzelfde scherm in licht en donker |
+| ![Configuratieassistent](screenshots/nl/setup.webp)<br>**Configuratieassistent**: thema, hoofdkleur, dichtheid, direct voorbeeld | ![Horizon](screenshots/horizon.webp)<br>**Horizon**, standaardthema |
 
 **Nieuw in 0.4**: schermafbeeldingen van een demoserver (documentatieadressen):
 
@@ -464,10 +464,10 @@ De 14 belangrijkste schermen staan hieronder in het Nederlands (`screenshots/nl/
 |---|---|
 | ![Assistent: serverprofiel](screenshots/setup-profil.webp)<br>**Configuratieassistent, stap Profiel**: startprofielen, gedetecteerd geheugen, aanbevolen profiel | ![Assistent: samenstelling van de stack](screenshots/nl/setup-pile.webp)<br>**Samenstelling van de stack**: keuze per categorie, architectuurschema, validatie en geschatte resources |
 | ![Installatie van de stack](screenshots/pile-progression.webp)<br>**Installatie van de stack**: voortgang, stappen, hervatten na een fout | ![Assistent: firewall](screenshots/setup-pare-feu.webp)<br>**Assistent, stap Firewall**: beheerd door ToutPanel of upstream, poorten die worden geopend |
-| ![Softwarestack](screenshots/pile-etat.webp)<br>**Instellingen › Softwarestack**: werkelijke status, geïnstalleerde versies, schema van deze server | ![Softwarestack, donkere modus](screenshots/pile-etat-dark.webp)<br>**Softwarestack**, donkere modus |
+| ![Softwarestack](screenshots/pile-etat.webp)<br>**Instellingen › Softwarestack**: werkelijke status, geïnstalleerde versies, schema van deze server | |
 | ![Versnellers](screenshots/accelerators.webp)<br>**Versnellers**: OPcache, JIT, APCu, Redis, Memcached, FastCGI, Varnish… met status, geheugen en beperkingen | ![OpenLiteSpeed](screenshots/openlitespeed.webp)<br>**OpenLiteSpeed**: installatie, LSPHP, omschakelen van de webserver, WebAdmin |
 | ![Firewall](screenshots/nl/firewall.webp)<br>**Beveiliging › Firewall**: engine, beheermodus, vergrendelingsbeveiliging, regels | ![Blootgestelde poorten](screenshots/firewall-ports.webp)<br>**Luisterende poorten en blootstelling**: blootgesteld, beperkt, beschermd |
-| ![Upstream firewall](screenshots/firewall-amont.webp)<br>**Upstream firewall**: bij de provider te openen poorten, om te kopiëren of te downloaden | ![Firewall, donkere modus](screenshots/firewall-dark.webp)<br>**Firewall**, donkere modus |
+| ![Upstream firewall](screenshots/firewall-amont.webp)<br>**Upstream firewall**: bij de provider te openen poorten, om te kopiëren of te downloaden | |
 | ![DNS-engines](screenshots/dns-engines.webp)<br>**DNS › Engine**: BIND, PowerDNS, Knot DNS, externe provider | ![Mail-engines](screenshots/mail-engines.webp)<br>**Mailserver › Engine**: Postfix, Exim, externe relay |
 | ![FTP-engines](screenshots/ftp-engines.webp)<br>**FTP › Engine**: ingebouwd, Pure-FTPd, ProFTPD, vsftpd, SFTP | ![Externe ToutWAF](screenshots/waf-remote.webp)<br>**Externe ToutWAF**: paneel gekoppeld aan een ToutWAF op een andere server |
 | ![Distributiebanner](screenshots/compat.webp)<br>**Startpagina**: banner "distributie met beperkte stack" volgens het ondersteuningsniveau | |

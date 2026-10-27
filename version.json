@@ -1,7 +1,7 @@
 {
  "version": "0.7.5.dev",
  "package_version": "0.7.5+dev",
- "date": "2026-10-24",
+ "date": "2026-10-27",
  "min_python": "3.9",
  "pythons": [
   "3.9",
@@ -15,32 +15,32 @@
   {
    "file": "toutpanel-0.7.5+dev-cp39-none-any.whl",
    "python": "3.9",
-   "sha256": "aaf6eeafd2ec0ef98a5c8eae4f97e023e685361f6a2ff39464ded1b62a6e5896"
+   "sha256": "a778e2516c642b1092ff6f41e74559a4844fd338cfdd446efe1004334c8a7b5a"
   },
   {
    "file": "toutpanel-0.7.5+dev-cp310-none-any.whl",
    "python": "3.10",
-   "sha256": "f382a619aaf5af6e7746136051febf6a2df44b8289dbfd8408b62ea109913d63"
+   "sha256": "ac26f06678b6db4a0159bd261629b3ebcf6c46037e1c8044303281f2dcca55e0"
   },
   {
    "file": "toutpanel-0.7.5+dev-cp311-none-any.whl",
    "python": "3.11",
-   "sha256": "22500344f981c48b1e65258faaed11af09a7bdf72c1ade0b855d04ce243cc030"
+   "sha256": "0f9c0cc391ed2a78753956b7fea3db5d411db6a39be47415aec0fc7e36c1f36b"
   },
   {
    "file": "toutpanel-0.7.5+dev-cp312-none-any.whl",
    "python": "3.12",
-   "sha256": "2457c66b3aa28509a6d191cff7a27c17c2edb17fef89d550ceb414d461bd7711"
+   "sha256": "31726ef40e32e773a32cf0522658c36b3bbbda2a59472bb029f5a46bb3dbc5d4"
   },
   {
    "file": "toutpanel-0.7.5+dev-cp313-none-any.whl",
    "python": "3.13",
-   "sha256": "110b838613afa3448d95342bbc5af062e880c57c3a162ec92aaffe91ca61b1f3"
+   "sha256": "dd862cabd097f3013f160b255ddb61378e99ab7d9eb15979701758dd922505c5"
   },
   {
    "file": "toutpanel-0.7.5+dev-cp314-none-any.whl",
    "python": "3.14",
-   "sha256": "ebacabb382f5a050373ac7c4a33243ba0f190553a76494dc1b4c5e84f6bcb90a"
+   "sha256": "b1df43b25eb7f2ec6766450aa7ba2065a04890d6223e39b6c05481d3d1ddbde3"
   }
  ]
 }

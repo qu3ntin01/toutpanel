@@ -451,11 +451,11 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 ## لقطات الشاشة
 
-اللقطات الأربع عشرة الرئيسية بالعربية (`screenshots/ar/`)، أما باقي اللقطات فبالفرنسية. يستخدم [README الإنجليزي](README.en.md) لقطات `screenshots/en/` للشاشات المتاحة بتلك اللغة (14)؛ وتستخدم ملفات README المترجمة (`README.<langue>.md`، عند نشرها) لقطات لغتها (`screenshots/<code>/`).
+اللقطات الأربع عشرة الرئيسية بالعربية (`screenshots/ar/`)، أما باقي اللقطات فبالفرنسية. يستخدم [README الإنجليزي](README.en.md) لقطات `screenshots/en/` للشاشات المتاحة بتلك اللغة (13)؛ وتستخدم ملفات README المترجمة (`README.<langue>.md`، عند نشرها) لقطات لغتها (`screenshots/<code>/`).
 
 | | |
 |---|---|
-| ![الرئيسية بالوضع الداكن](screenshots/ar/dashboard-dark.webp)<br>**الرئيسية، الوضع الداكن**: مقاييس وعدّادات ونقاط انتباه وترخيص | ![المواقع](screenshots/ar/sites.webp)<br>**المواقع**: النطاقات والنوع والجذر وحركة البيانات وSSL والإجراءات |
+| ![الرئيسية](screenshots/ar/dashboard.webp)<br>**الرئيسية**: مقاييس وعدّادات ونقاط انتباه وترخيص | ![المواقع](screenshots/ar/sites.webp)<br>**المواقع**: النطاقات والنوع والجذر وحركة البيانات وSSL والإجراءات |
 | ![PHP](screenshots/php.webp)<br>**PHP**: الإصدارات 5.6 → 8.5 جنبًا إلى جنب، وحالة الدعم، ومجمّعات FPM | ![نشر Git](screenshots/git.webp)<br>**إعدادات الموقع**: نشر Git وSSL وإعادة التوجيه والأمان |
 | ![DNS](screenshots/dns.webp)<br>**DNS**: مناطق BIND أو المزوّدين، والقوالب، وDNSSEC، والعنقود | ![شهادات SSL](screenshots/certs.webp)<br>**الشهادات**: الصلاحية والجهة المُصدِرة والتجديد وشهادة اللوحة |
 | ![خادم البريد](screenshots/ar/mail.webp)<br>**خادم البريد**: Postfix وDovecot وOpenDKIM والمنافذ والتبويبات | ![بريد الويب](screenshots/webmail.webp)<br>**بريد الويب**: Roundcube أو SnappyMail يُثبَّت بنقرة واحدة |
@@ -467,7 +467,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | ![WAF](screenshots/ar/waf.webp)<br>**WAF**: الحمايات والعتبات والمحركات وGeoIP وسجل الهجمات | ![المراقبة](screenshots/monitor.webp)<br>**المراقبة**: المعالج والذاكرة والشبكة والحِمل والقرص على مدى ساعة → 7 أيام |
 | ![الحسابات](screenshots/accounts.webp)<br>**الحسابات**: الموزّعون والعملاء والخطط وملفات الوصول | ![الخوادم](screenshots/nodes.webp)<br>**الخوادم**: اللوحة الرئيسية والعُقد والتوجيه والترحيل |
 | ![التحديثات](screenshots/updates.webp)<br>**التحديثات**: حزم النظام (الأمان) واللوحة | ![الإعدادات](screenshots/settings.webp)<br>**الإعدادات**: الوصول والمنفذ والمدخل السري وHTTPS والواجهة |
-| ![معالج الإعداد](screenshots/ar/setup.webp)<br>**معالج الإعداد**: السمة واللون الرئيسي والكثافة ومعاينة فورية | ![Horizon فاتح وداكن](screenshots/horizon.webp)<br>**Horizon**، السمة الافتراضية: الشاشة نفسها بالوضعين الفاتح والداكن |
+| ![معالج الإعداد](screenshots/ar/setup.webp)<br>**معالج الإعداد**: السمة واللون الرئيسي والكثافة ومعاينة فورية | ![Horizon](screenshots/horizon.webp)<br>**Horizon**، السمة الافتراضية |
 
 **مستجدات الإصدار 0.4** — لقطات من خادم عرض (عناوين التوثيق):
 
@@ -475,10 +475,10 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 |---|---|
 | ![المعالج: ملف الخادم](screenshots/setup-profil.webp)<br>**معالج الإعداد، خطوة الملف التعريفي**: ملفات البدء، والذاكرة المكتشفة، والملف الموصى به | ![المعالج: تركيب الحزمة](screenshots/ar/setup-pile.webp)<br>**تركيب الحزمة**: اختيار حسب الفئة، ومخطط البنية، والتحقق والموارد المقدَّرة |
 | ![تثبيت الحزمة](screenshots/pile-progression.webp)<br>**تثبيت الحزمة**: التقدّم والخطوات والاستئناف بعد الخطأ | ![المعالج: جدار الحماية](screenshots/setup-pare-feu.webp)<br>**المعالج، خطوة جدار الحماية**: تديره ToutPanel أو في المنبع، والمنافذ التي ستُفتح |
-| ![الحزمة البرمجية](screenshots/pile-etat.webp)<br>**الإعدادات › الحزمة البرمجية**: الحالة الفعلية والإصدارات المثبّتة ومخطط هذا الخادم | ![الحزمة البرمجية، الوضع الداكن](screenshots/pile-etat-dark.webp)<br>**الحزمة البرمجية**، الوضع الداكن |
+| ![الحزمة البرمجية](screenshots/pile-etat.webp)<br>**الإعدادات › الحزمة البرمجية**: الحالة الفعلية والإصدارات المثبّتة ومخطط هذا الخادم | |
 | ![المسرِّعات](screenshots/accelerators.webp)<br>**المسرِّعات**: OPcache وJIT وAPCu وRedis وMemcached وFastCGI وVarnish… مع الحالة والذاكرة والحدود | ![OpenLiteSpeed](screenshots/openlitespeed.webp)<br>**OpenLiteSpeed**: التثبيت وLSPHP وتبديل خادم الويب وWebAdmin |
 | ![جدار الحماية](screenshots/ar/firewall.webp)<br>**الأمان › جدار الحماية**: المحرك وطريقة الإدارة والحاجز والقواعد | ![المنافذ المكشوفة](screenshots/firewall-ports.webp)<br>**المنافذ قيد الاستماع وانكشافها**: مكشوف ومقيَّد ومحمي |
-| ![جدار الحماية في المنبع](screenshots/firewall-amont.webp)<br>**جدار الحماية في المنبع**: المنافذ المطلوب فتحها لدى المضيف، للنسخ أو التنزيل | ![جدار الحماية، الوضع الداكن](screenshots/firewall-dark.webp)<br>**جدار الحماية**، الوضع الداكن |
+| ![جدار الحماية في المنبع](screenshots/firewall-amont.webp)<br>**جدار الحماية في المنبع**: المنافذ المطلوب فتحها لدى المضيف، للنسخ أو التنزيل | |
 | ![محركات DNS](screenshots/dns-engines.webp)<br>**DNS › المحرك**: BIND وPowerDNS وKnot DNS ومزوّد خارجي | ![محركات البريد](screenshots/mail-engines.webp)<br>**خادم البريد › المحرك**: Postfix وExim وترحيل خارجي |
 | ![محركات FTP](screenshots/ftp-engines.webp)<br>**FTP › المحرك**: مدمج وPure-FTPd وProFTPD وvsftpd وSFTP | ![ToutWAF عن بُعد](screenshots/waf-remote.webp)<br>**ToutWAF عن بُعد**: لوحة مرتبطة بـ ToutWAF على خادم آخر |
 | ![شريط التوزيعة](screenshots/compat.webp)<br>**الرئيسية**: شريط «توزيعة بحزمة مخفّفة» بحسب مستوى الدعم | |

@@ -439,11 +439,11 @@ The suite counts 8,716 collected tests at the time of writing; a few depend on t
 
 ## Screenshots
 
-These screenshots are in English where the screen exists in that language (`screenshots/en/`, 14 screens); the others are in French. The translated READMEs (`README.<language>.md`, when published) use the screenshots of their own language (`screenshots/<code>/`).
+These screenshots are in English where the screen exists in that language (`screenshots/en/`, 13 screens); the others are in French. The translated READMEs (`README.<language>.md`, when published) use the screenshots of their own language (`screenshots/<code>/`).
 
 | | |
 |---|---|
-| ![Dashboard, dark mode](screenshots/en/dashboard-dark.webp)<br>**Dashboard, dark mode**: gauges, counters, attention points, licence | ![Websites](screenshots/en/sites.webp)<br>**Websites**: domains, type, root, traffic, SSL and actions |
+| ![Dashboard](screenshots/en/dashboard.webp)<br>**Dashboard**: gauges, counters, attention points, licence | ![Websites](screenshots/en/sites.webp)<br>**Websites**: domains, type, root, traffic, SSL and actions |
 | ![PHP](screenshots/php.webp)<br>**PHP**: versions 5.6 → 8.5 side by side, support status, FPM pools | ![Git deployment](screenshots/git.webp)<br>**Site settings**: Git deployment, SSL, redirects, security |
 | ![DNS](screenshots/dns.webp)<br>**DNS**: BIND zones or providers, templates, DNSSEC, cluster | ![SSL certificates](screenshots/certs.webp)<br>**Certificates**: validity, issuer, renewal, panel certificate |
 | ![Mail server](screenshots/en/mail.webp)<br>**Mail server**: Postfix, Dovecot, OpenDKIM, ports and tabs | ![Webmail](screenshots/webmail.webp)<br>**Webmail**: Roundcube or SnappyMail installed in one click |
@@ -455,7 +455,7 @@ These screenshots are in English where the screen exists in that language (`scre
 | ![WAF](screenshots/en/waf.webp)<br>**WAF**: protections, thresholds, engines, GeoIP, attack log | ![Monitoring](screenshots/monitor.webp)<br>**Monitoring**: CPU, memory, network, load and disk from 1 h to 7 days |
 | ![Accounts](screenshots/accounts.webp)<br>**Accounts**: resellers, clients, plans, access profiles | ![Servers](screenshots/nodes.webp)<br>**Servers**: master panel, nodes, routing, migration |
 | ![Updates](screenshots/updates.webp)<br>**Updates**: system packages (security) and the panel itself | ![Settings](screenshots/settings.webp)<br>**Settings**: access, port, secret path, HTTPS, interface |
-| ![Setup wizard](screenshots/en/setup.webp)<br>**Setup wizard**: theme, main colour, density, instant preview | ![Horizon light and dark](screenshots/horizon.webp)<br>**Horizon**, the default theme: the same screen in light and dark |
+| ![Setup wizard](screenshots/en/setup.webp)<br>**Setup wizard**: theme, main colour, density, instant preview | ![Horizon](screenshots/horizon.webp)<br>**Horizon**, the default theme |
 
 **What's new in 0.4** — screenshots of a demonstration server (documentation addresses):
 
@@ -463,10 +463,10 @@ These screenshots are in English where the screen exists in that language (`scre
 |---|---|
 | ![Wizard: server profile](screenshots/setup-profil.webp)<br>**Setup wizard, Profile step**: starting profiles, detected memory, recommended profile | ![Wizard: stack composition](screenshots/en/setup-pile.webp)<br>**Stack composition**: choices by category, architecture diagram, validation and estimated resources |
 | ![Stack installation](screenshots/pile-progression.webp)<br>**Stack installation**: progress, steps, resume after an error | ![Wizard: firewall](screenshots/setup-pare-feu.webp)<br>**Wizard, Firewall step**: managed by ToutPanel or upstream, ports that will be opened |
-| ![Software stack](screenshots/pile-etat.webp)<br>**Settings › Software stack**: real state, installed versions, diagram of this server | ![Software stack, dark mode](screenshots/pile-etat-dark.webp)<br>**Software stack**, dark mode |
+| ![Software stack](screenshots/pile-etat.webp)<br>**Settings › Software stack**: real state, installed versions, diagram of this server | |
 | ![Accelerators](screenshots/accelerators.webp)<br>**Accelerators**: OPcache, JIT, APCu, Redis, Memcached, FastCGI, Varnish… with state, memory and limits | ![OpenLiteSpeed](screenshots/openlitespeed.webp)<br>**OpenLiteSpeed**: installation, LSPHP, web server switch, WebAdmin |
 | ![Firewall](screenshots/en/firewall.webp)<br>**Security › Firewall**: engine, management mode, guard, rules | ![Exposed ports](screenshots/firewall-ports.webp)<br>**Listening ports and exposure**: exposed, restricted, protected |
-| ![Upstream firewall](screenshots/firewall-amont.webp)<br>**Upstream firewall**: ports to open at your provider, to copy or download | ![Firewall, dark mode](screenshots/firewall-dark.webp)<br>**Firewall**, dark mode |
+| ![Upstream firewall](screenshots/firewall-amont.webp)<br>**Upstream firewall**: ports to open at your provider, to copy or download | |
 | ![DNS engines](screenshots/dns-engines.webp)<br>**DNS › Engine**: BIND, PowerDNS, Knot DNS, external provider | ![Mail engines](screenshots/mail-engines.webp)<br>**Mail server › Engine**: Postfix, Exim, external relay |
 | ![FTP engines](screenshots/ftp-engines.webp)<br>**FTP › Engine**: built-in, Pure-FTPd, ProFTPD, vsftpd, SFTP | ![Remote ToutWAF](screenshots/waf-remote.webp)<br>**Remote ToutWAF**: panel linked to a ToutWAF on another server |
 | ![Distribution banner](screenshots/compat.webp)<br>**Dashboard**: "reduced-stack distribution" banner according to the support level | |
