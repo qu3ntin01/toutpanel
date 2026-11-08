@@ -67,7 +67,7 @@ Al termine lo script mostra l'URL del pannello (con il suo **ingresso segreto**)
 | **Database** | MariaDB, MySQL (della distribuzione, o 8.4 / 9.x Oracle), Percona Server, PostgreSQL, MongoDB, SQLite, Redis / Memcached per account |
 | **FTP, DNS, posta** | FTP: integrato, Pure-FTPd, ProFTPD, vsftpd, solo SFTP · DNS: BIND, PowerDNS, Knot · posta: Postfix + Dovecot, Exim · un solo motore alla volta, passaggio con ripristino · webmail Roundcube, SnappyMail, SOGo |
 | **Firewall e sicurezza** | firewall gestito (nftables, ufw, firewalld, CSF, iptables) **oppure a monte**, salvaguardia anti-blocco; Fail2ban; WAF integrato, ModSecurity, ToutWAF; antimalware; isolamento degli account (**equivalente parziale** di CageFS) |
-| **CMS** | 746 CMS e applicazioni a catalogo (735 verificati: 689 gratuiti, 46 commerciali), versione a scelta, installazioni monitorate e aggiornamenti |
+| **CMS** | <!--c:pub-->592<!--/c--> CMS e applicazioni a catalogo (<!--c:pub_verified-->592<!--/c--> verificati: <!--c:pub_free-->591<!--/c--> gratuiti, <!--c:pub_paid-->1<!--/c--> commerciali), versione a scelta, installazioni monitorate e aggiornamenti |
 | **Interfaccia** | **interfaccia in 10 lingue**, 13 temi chiaro / scuro (**Horizon** per impostazione predefinita), colore di accento libero, **16 assistenti** guidati, **Diagnostica con 844 verifiche**, accessibilità che mira a WCAG 2.1 AA (**non sottoposta ad audit**) |
 | **Documentazione** | scritta in francese; tradotta in inglese, tedesco, spagnolo, italiano, olandese, portoghese, russo, cinese e arabo: le 138 pagine esistono in ciascuna di queste 9 lingue e sono aggiornate rispetto alla fonte francese al 6 novembre 2026; le pagine di riferimento generate lasciano in francese i messaggi non ancora tradotti |
 | **Installer** | `install.sh` e `install.ps1` in 10 lingue (inglese per impostazione predefinita, `--lang` / `--fr`…, `TOUTPANEL_LANG`, lingua del sistema), opzioni di firewall (lo stack si sceglie poi con la procedura guidata o `toutpanel stack`), versione precisa (`--version`), [assistente di installazione](https://toutpanel.com/installation-assistant) che genera il comando |
@@ -242,7 +242,7 @@ Il piano segue le **20 sezioni** di un riferimento di pannello di hosting comple
 
 ### 9. Applicazioni e deploy
 
-- **Installer con un clic**: catalogo di **746 CMS e applicazioni** (vedi [CMS](#cms)), tra cui WordPress, Joomla, Drupal, PrestaShop, Nextcloud, Laravel, Symfony, Matomo, Dolibarr, Moodle, phpBB, MediaWiki, Ghost.
+- **Installer con un clic**: catalogo di **<!--c:pub-->592<!--/c--> CMS e applicazioni** (vedi [CMS](#cms)), tra cui WordPress, Joomla, Drupal, PrestaShop, Nextcloud, Laravel, Symfony, Matomo, Dolibarr, Moodle, phpBB, MediaWiki, Ghost.
 - **WP Toolkit**: wp-cli, aggiornamenti di core, plugin e temi, hardening, clonazione, **rilevamento delle installazioni vulnerabili** (feed Wordfence Intelligence), avviso critico.
 - **Deploy Git**: clone e aggiornamento (HTTPS con token o SSH con chiave di deploy per sito), ramo, tag o commit, **webhook GitHub / GitLab firmati**, **script post-deploy**, aggiornamento pianificato, **deploy atomico** (`releases/`, `shared/`, link `current`, ripristino).
 - **Composer, npm, pip** lanciati da un sito (whitelist `install` / `ci` / `update`, sotto l'utente dell'account).
@@ -399,7 +399,7 @@ Il piano segue le **20 sezioni** di un riferimento di pannello di hosting comple
 
 #### CMS
 
-- **Pagina CMS**: catalogo di **746 CMS e applicazioni web**, di cui **735 verificati** (sorgente delle versioni interrogata, URL di download controllato): **689 gratuiti** e **46 commerciali**; ricerca, filtri per categoria, tipo (PHP, Node.js, Python, Go, Java, .NET, statico) e distribuzione, indicatore «pronto» o «prerequisiti mancanti».
+- **Pagina CMS**: catalogo di **<!--c:pub-->592<!--/c--> CMS e applicazioni web**, di cui **<!--c:pub_verified-->592<!--/c--> verificati** (sorgente delle versioni interrogata, URL di download controllato): **<!--c:pub_free-->591<!--/c--> gratuiti** e **<!--c:pub_paid-->1<!--/c--> commerciali**; ricerca, filtri per categoria, tipo (PHP, Node.js, Python, Go, Java, .NET, statico) e distribuzione, indicatore «pronto» o «prerequisiti mancanti».
 - **Scelta della versione**: ultima stabile per impostazione predefinita, tutte le versioni pubblicate (anteprime su richiesta); scheda con prerequisiti verificati, sito esistente o nuovo, sottocartella, database creato automaticamente, account amministratore e lingua, monitoraggio in diretta.
 - **Installazioni centralizzate**: rilevamento su tutti i siti (anche al di fuori del pannello), versione installata e ultima versione, banner degli aggiornamenti; **backup**, **aggiornamento** con backup preventivo e ripristino, **Aggiorna tutto**, **clonazione**, reinstallazione, eliminazione, registro, aggiornamenti minori automatici per installazione.
 - **Software commerciali**: scheda con editore, prezzo indicativo e link di acquisto; installazione a partire dal **pacchetto fornito dall'editore** (upload, percorso o URL privato) e dalla sua chiave di licenza.
@@ -427,10 +427,10 @@ Questa sezione riassume, in base ai rapporti riproducibili di `scripts/lab/repor
 | **Licenza comune ToutPanel + ToutWAF** | Codice del sito delle licenze su un database usa e getta e un vero ToutWAF 0.4.3-dev: chiave gratuita Free+ attivata, piano riconosciuto dai due prodotti, un solo account di attivazione | Server di licenze di produzione, chiave reale, pacchetti a pagamento: non provati |
 | **Certificati** | Pebble (HTTP-01, DNS-01 con BIND, EAB, rinnovo, revoca); Let's Encrypt (staging) reale fino alla validazione (account, ordine, sfida rifiutata perché il nome non è nostro) | Nessuna emissione completa presso un'autorità pubblica (serve un nome pubblico raggiungibile); ZeroSSL: due rapporti divergono sulla creazione dell'account (EAB), quindi non accertato; Buypass rimosso, il servizio è chiuso |
 | **DNS** | BIND, PowerDNS e Knot reali; API PowerDNS contro un vero PowerDNS; cluster da 2 a 4 server (TSIG, DNSSEC) con veri demoni in namespace di rete, poi su una macchina virtuale Debian 12 | Route 53: emulatore (moto); Cloudflare e OVH: schemi ufficiali delle loro API, nessun account reale; mai su macchine fisiche distinte |
-| **Posta** | Postfix + Dovecot + OpenDKIM, Exim + Dovecot, Rspamd, ClamAV (file EICAR), Roundcube, SOGo e Stalwart con veri invii e letture IMAP | Zimbra mai installato («Convalida in corso»); Stalwart ripetuto solo su Debian 12; un server di posta affidabile richiede IP pubblico, DNS inverso e porte aperte (non verificabile qui) |
+| **Posta** | Postfix + Dovecot + OpenDKIM, Exim + Dovecot, Rspamd, ClamAV (file EICAR), Roundcube, SOGo e Stalwart con veri invii e letture IMAP | Stalwart ripetuto solo su Debian 12; un server di posta affidabile richiede IP pubblico, DNS inverso e porte aperte (non verificabile qui) |
 | **Database** | MariaDB, MySQL, Percona Server e PostgreSQL reali; replica di MariaDB e PostgreSQL e cluster Galera tra istanze reali in namespace di rete | Mai tra due macchine fisiche; replica di MySQL di Oracle e Percona non supportata |
 | **Backup** | restic verso cartella, REST, SFTP, WebDAV, SMB e S3 (MinIO ufficiale), rclone (S3, SFTP, WebDAV), Borg 1.2.8 e rsync tramite un vero `sshd`, ToutPanel Backup (macchina virtuale Debian 12) | Nessun account reale Amazon S3 o Backblaze B2 (B2: API S3 contro un emulatore); rsync e Borg mai verso un server remoto reale; Borg 2.x non provato |
-| **Applicazioni (CMS)** | 746 applicazioni del catalogo installate dal vero servizio del pannello e verificate via HTTP: 412 installate e funzionanti, 114 con procedura guidata di installazione servita, 89 errori, 131 non testabili qui | Le altre 334 non hanno il badge «Convalidata» nel pannello («Convalida in corso») |
+| **Applicazioni (CMS)** | <!--c:panel_total-->746<!--/c--> applicazioni del catalogo installate dal vero servizio del pannello e verificate via HTTP: <!--c:val_valide-->491<!--/c--> installate e funzionanti, <!--c:val_assistant-->101<!--/c--> con procedura guidata di installazione servita, <!--c:val_echec-->36<!--/c--> errori, <!--c:val_nt-->118<!--/c--> non testabili qui | Le altre <!--c:val_other-->255<!--/c--> non hanno il badge «Convalidata» nel pannello («Convalida in corso») |
 | **Marketplace** | 2391 moduli, 1770 dei quali «Stabile»: 63 reali (temi in un vero pannello), 96 ufficiali (software, immagine o emulatore ufficiale del fornitore), 1611 di contratto (server finto generato dalla specifica ufficiale) | «Stabile · contratto» = nessun account reale; 621 moduli non promossi (beta o generati dalla documentazione, mai provati con il vero servizio) |
 | **Pagamento, SSO, 2FA** | Stripe contro lo `stripe-mock` ufficiale; PayPal contro lo schema OpenAPI ufficiale; SSO contro OpenLDAP, SimpleSAMLphp e Authelia; WebAuthn con un autenticatore virtuale di Chromium | Nessun account reale Stripe o PayPal, nessun provider di identità di produzione, nessuna chiave di sicurezza fisica |
 | **Alta disponibilità** | Cluster DNS e cluster di database (righe precedenti) | IP mobile VRRP, GlusterFS, NFS e replica di Dovecot: mai provati tra due macchine reali |
@@ -473,7 +473,7 @@ Le 13 schermate chiave disponibili in italiano (`screenshots/it/`) sono mostrate
 | ![DNS](screenshots/dns.webp)<br>**DNS**: zone BIND o provider, template, DNSSEC, cluster | ![Certificati SSL](screenshots/certs.webp)<br>**Certificati**: validità, emittente, rinnovo, certificato del pannello |
 | ![Server di posta](screenshots/it/mail.webp)<br>**Server di posta**: Postfix, Dovecot, OpenDKIM, porte e schede | ![Webmail](screenshots/webmail.webp)<br>**Webmail**: Roundcube o SnappyMail installato con un clic |
 | ![Database](screenshots/it/databases.webp)<br>**Database**: MariaDB, PostgreSQL, MongoDB, SQLite, Redis | ![File](screenshots/files.webp)<br>**File**: editor, archivi, cestino, permessi, occupazione |
-| ![CMS](screenshots/cms.webp)<br>**CMS › Installa**: 735 CMS e applicazioni verificati, ricerca, filtri, indicatore «pronto» | ![Scheda di installazione](screenshots/cms-app.webp)<br>**Scheda di un CMS**: prerequisiti verificati, scelta della versione, sito di destinazione, database |
+| ![CMS](screenshots/cms.webp)<br>**CMS › Installa**: <!--c:pub_verified-->592<!--/c--> CMS e applicazioni verificati, ricerca, filtri, indicatore «pronto» | ![Scheda di installazione](screenshots/cms-app.webp)<br>**Scheda di un CMS**: prerequisiti verificati, scelta della versione, sito di destinazione, database |
 | ![Installazioni CMS](screenshots/cms-installed.webp)<br>**CMS › Installazioni**: versioni, aggiornamenti disponibili, backup, clonazione | ![WAF › Motore](screenshots/waf-engine.webp)<br>**WAF › Motore**: ToutWAF consigliato, WAF integrato, BunkerWeb, SafeLine |
 | ![Terminale](screenshots/terminal.webp)<br>**Terminale**: shell interattiva bash / PowerShell nel browser | ![Applicazioni](screenshots/apps.webp)<br>**Applicazioni**: WordPress, Joomla, Drupal, PrestaShop, Nextcloud… |
 | ![Store](screenshots/software.webp)<br>**Store**: software server, moduli e temi con un clic | ![Sicurezza](screenshots/it/security.webp)<br>**Sicurezza**: raccomandazioni, firewall, anti-DDoS, Fail2ban |
@@ -764,7 +764,7 @@ Una sola fonte di password alla volta (due opzioni vengono rifiutate prima di qu
 | `--db` | `mariadb` (`:10.6`, `:10.11`, `:11.4`, `:11.8`), `mysql` (`:8.4`, `:9.7`), `percona` (`:8.0`, `:8.4`), `postgresql` (da `:13` a `:18`), `none` |
 | `--accel` | `opcache`, `jit`, `apcu`, `redis`, `memcached`, `fastcgi-cache`, `varnish`, `brotli`, `zstd`, `http3`, `ioncube` |
 | `--ftp` | `builtin`, `pureftpd`, `proftpd`, `vsftpd`, `sftp`, `none` |
-| `--mail` | `postfix`, `postfix-clamav`, `postfix-light`, `exim`, `relay`, `none` |
+| `--mail` | `postfix`, `postfix-clamav`, `postfix-light`, `exim`, `stalwart`, `modoboa`, `mailcow`, `relay`, `none` |
 | `--dns` | `bind`, `powerdns`, `knot`, `external`, `none` |
 | `--security` | `firewall`, `fail2ban`, `modsecurity`, `clamav`, `toutwaf` |
 | `--runtime` / `--tools` | `nodejs`, `python`, `go`, `ruby`, `java`, `docker` / `certbot`, `git`, `composer`, `phpmyadmin`, `adminer`, `restic`, `goaccess` |
@@ -1004,7 +1004,7 @@ toutpanel diag list|run|fix|report|runs  Diagnostica (--category, --profile, --j
 toutpanel cron list|add|del|run|backend  attività pianificate e scheduler (interno, timer systemd, cron)
 toutpanel backup list|run|restore|encryption|decrypt|extract|restore-server
 toutpanel dns engine [NOME] | mail engine [NOME]   motore DNS / di posta (con --dry-run e --rollback)
-toutpanel update [--check] [--channel stable|dev|custom] [--rollback]
+toutpanel update [--check] [--channel stable|dev] [--rollback]
 toutpanel node enroll [--master URL] | status
 toutpanel licence status|activate CHIAVE|deactivate|refresh
 toutpanel site|account|db|mail|dns|ftp|task …   comandi di gestione (--json)
@@ -1018,7 +1018,6 @@ Riferimento completo: [Riga di comando](https://toutpanel.com/docs/reference/cli
 |---|---|---|---|
 | **stable** (predefinito) | ultima versione pubblicata, tag `vX.Y.Z` sul ramo [`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main) | `install.sh` | Aggiornamenti › Pannello o `toutpanel update` |
 | **dev** | ramo [`dev`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/dev): novità non ancora pubblicate, non garantite | `install.sh --channel dev` | `toutpanel update --channel stable` per tornare indietro |
-| **personalizzato** | repository, ramo o tag a tua scelta | `TOUTPANEL_REPO=… install.sh --branch …` | `toutpanel update --channel custom --repo URL --branch NOME` |
 
 ## Limiti noti
 

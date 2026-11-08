@@ -68,7 +68,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | **قواعد البيانات** | MariaDB وMySQL (من التوزيعة، أو 8.4 / 9.x من Oracle) وPercona Server وPostgreSQL وMongoDB وSQLite وRedis / Memcached لكل حساب |
 | **FTP وDNS والبريد** | FTP: مدمج وPure-FTPd وProFTPD وvsftpd وSFTP فقط · DNS: ‏BIND وPowerDNS وKnot · البريد: Postfix + Dovecot وExim · محرك واحد في كل مرة، مع تبديل وإمكانية رجوع · بريد ويب Roundcube وSnappyMail وSOGo |
 | **جدار الحماية والأمان** | جدار حماية مُدار (nftables وufw وfirewalld وCSF وiptables) **أو في المنبع**، مع حاجز يمنع القفل الذاتي؛ Fail2ban؛ WAF مدمج وModSecurity وToutWAF؛ مكافحة البرمجيات الخبيثة؛ عزل الحسابات (**ما يعادل جزئيًا** CageFS) |
-| **أنظمة إدارة المحتوى** | 746 نظام إدارة محتوى وتطبيقًا في الفهرس (735 جرى التحقق منها: 689 مجانيًا و46 تجاريًا)، مع اختيار الإصدار، وتثبيتات متتبَّعة وتحديثات |
+| **أنظمة إدارة المحتوى** | <!--c:pub-->592<!--/c--> نظام إدارة محتوى وتطبيقًا في الفهرس (<!--c:pub_verified-->592<!--/c--> جرى التحقق منها: <!--c:pub_free-->591<!--/c--> مجانيًا و<!--c:pub_paid-->1<!--/c--> تجاريًا)، مع اختيار الإصدار، وتثبيتات متتبَّعة وتحديثات |
 | **الواجهة** | **واجهة بـ 10 لغات**، و13 سمة فاتحة / داكنة (**Horizon** افتراضيًا)، ولون تمييز حر، و**16 معالجًا** إرشاديًا، و**تشخيص من 844 فحصًا**، وإتاحة تستهدف WCAG 2.1 AA (**دون تدقيق**) |
 | **التوثيق** | محرَّر بالفرنسية؛ مترجَم إلى الإنجليزية والألمانية والإسبانية والإيطالية والهولندية والبرتغالية والروسية والصينية والعربية: الصفحات الـ 138 موجودة بكل لغة من هذه اللغات التسع ومحدَّثة وفق المصدر الفرنسي حتى 6 نوفمبر 2026؛ وتترك صفحات المرجع المولَّدة الرسائل غير المترجمة بعد بالفرنسية |
 | **المثبّتات** | `install.sh` و`install.ps1` بـ 10 لغات (الإنجليزية افتراضيًا، و`--lang` / `--fr`…، و`TOUTPANEL_LANG`، ولغة النظام)، وخيارات جدار الحماية (خيارات الحزمة القديمة مقبولة لكن تُتجاهل: الحزمة تُركَّب بـ `toutpanel stack`)، وإصدار محدد (`--version`)، و[معالج التثبيت](https://toutpanel.com/installation-assistant) الذي يولّد الأمر |
@@ -247,7 +247,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 ### 9. التطبيقات والنشر
 
-- **مثبّت بنقرة واحدة**: فهرس من **746 نظام إدارة محتوى وتطبيقًا** (انظر [أنظمة إدارة المحتوى](#cms))، منها WordPress وJoomla وDrupal وPrestaShop وNextcloud وLaravel وSymfony وMatomo وDolibarr وMoodle وphpBB وMediaWiki وGhost.
+- **مثبّت بنقرة واحدة**: فهرس من **<!--c:pub-->592<!--/c--> نظام إدارة محتوى وتطبيقًا** (انظر [أنظمة إدارة المحتوى](#cms))، منها WordPress وJoomla وDrupal وPrestaShop وNextcloud وLaravel وSymfony وMatomo وDolibarr وMoodle وphpBB وMediaWiki وGhost.
 - **WP Toolkit**: wp-cli، وتحديثات النواة والإضافات والسمات، والتشديد، والاستنساخ، و**اكتشاف التثبيتات المعرَّضة للثغرات** (خلاصة Wordfence Intelligence)، وتنبيه حرج.
 - **نشر Git**: استنساخ وتحديث (HTTPS برمز أو SSH بمفتاح نشر لكل موقع)، وفرع أو وسم أو commit، و**webhooks موقَّعة لـ GitHub / GitLab**، و**سكربتات ما بعد النشر**، وتحديث مجدول، و**نشر ذري** (`releases/` و`shared/` والرابط `current`، وإمكانية الرجوع).
 - **Composer وnpm وpip** تُشغَّل من موقع (قائمة بيضاء `install` / `ci` / `update`، تحت مستخدم الحساب).
@@ -406,7 +406,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 #### أنظمة إدارة المحتوى (CMS)
 
-- **صفحة CMS**: فهرس من **746 نظام إدارة محتوى وتطبيق ويب**، منها **735 جرى التحقق منها** (استُعلم عن مصدر الإصدارات وفُحص عنوان التنزيل): **689 مجانيًا** و**46 تجاريًا**؛ وبحث، ومرشّحات حسب الفئة والنوع (PHP وNode.js وPython وGo وJava و.NET ومحتوى ثابت) والتوزيعة، وشارة «جاهز» أو «متطلبات ناقصة».
+- **صفحة CMS**: فهرس من **<!--c:pub-->592<!--/c--> نظام إدارة محتوى وتطبيق ويب**، منها **<!--c:pub_verified-->592<!--/c--> جرى التحقق منها** (استُعلم عن مصدر الإصدارات وفُحص عنوان التنزيل): **<!--c:pub_free-->591<!--/c--> مجانيًا** و**<!--c:pub_paid-->1<!--/c--> تجاريًا**؛ وبحث، ومرشّحات حسب الفئة والنوع (PHP وNode.js وPython وGo وJava و.NET ومحتوى ثابت) والتوزيعة، وشارة «جاهز» أو «متطلبات ناقصة».
 - **اختيار الإصدار**: آخر إصدار مستقر افتراضيًا، وجميع الإصدارات المنشورة (الإصدارات التمهيدية اختياريًا)؛ وبطاقة بمتطلبات جرى التحقق منها، وموقع قائم أو جديد، ومجلد فرعي، وقاعدة بيانات تُنشأ تلقائيًا، وحساب مسؤول ولغة، ومتابعة مباشرة.
 - **تثبيتات مركزية**: اكتشاف على جميع المواقع (بما فيها خارج اللوحة)، والإصدار المثبّت وآخر إصدار، وشريط التحديثات؛ و**نسخ احتياطي**، و**تحديث** مع نسخ احتياطي مسبق وإمكانية الرجوع، و**تحديث الكل**، و**استنساخ**، وإعادة التثبيت، والحذف، والسجل، وتحديثات ثانوية تلقائية لكل تثبيت.
 - **البرمجيات التجارية**: بطاقة بالناشر وسعر إرشادي ورابط الشراء؛ وتثبيت انطلاقًا من **الحزمة التي يوفرها الناشر** (رفع، أو مسار، أو عنوان URL خاص) ومن مفتاح ترخيصها.
@@ -436,10 +436,10 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | **الترخيص المشترك ToutPanel + ToutWAF** | شيفرة موقع التراخيص على قاعدة بيانات مؤقتة وToutWAF 0.4.3-dev حقيقي: فُعِّل مفتاح Free+ المجاني، وتعرّف المنتجان على الخطة، مع حساب تفعيل واحد | خادم التراخيص الفعلي ومفتاح حقيقي والحزم المدفوعة: لم تُجرَّب |
 | **الشهادات** | Pebble (HTTP-01 وDNS-01 مع BIND وEAB والتجديد والإلغاء)؛ Let's Encrypt (staging) الحقيقي حتى مرحلة التحقق (الحساب والطلب، والتحدي رُفض لأن الاسم ليس لنا) | لا إصدار كاملًا لدى جهة عامة (يلزم اسم عام يمكن بلوغه)؛ ZeroSSL: يتعارض تقريران بشأن إنشاء الحساب (EAB) لذا لم يثبت؛ أُزيل Buypass لأن الخدمة متوقفة |
 | **DNS** | BIND وPowerDNS وKnot حقيقية؛ وواجهة PowerDNS مقابل PowerDNS حقيقي؛ وعنقود من 2 إلى 4 خوادم (TSIG وDNSSEC) بخدمات حقيقية في فضاءات أسماء الشبكة ثم على آلة افتراضية Debian 12 | Route 53: محاكٍ (moto)؛ وCloudflare وOVH: المخططات الرسمية لواجهاتهما دون حساب حقيقي؛ ولم يُجرَّب قط على آلات مادية منفصلة |
-| **البريد** | Postfix + Dovecot + OpenDKIM وExim + Dovecot وRspamd وClamAV (ملف EICAR) وRoundcube وSOGo وStalwart مع إرسال حقيقي وقراءة عبر IMAP | لم يُثبَّت Zimbra قط («التحقق قيد التنفيذ»)؛ أُعيد Stalwart على Debian 12 فقط؛ يتطلب خادم البريد الموثوق عنوان IP عامًا وDNS عكسيًا ومنافذ مفتوحة (لا يمكن التحقق هنا) |
+| **البريد** | Postfix + Dovecot + OpenDKIM وExim + Dovecot وRspamd وClamAV (ملف EICAR) وRoundcube وSOGo وStalwart مع إرسال حقيقي وقراءة عبر IMAP | أُعيد Stalwart على Debian 12 فقط؛ يتطلب خادم البريد الموثوق عنوان IP عامًا وDNS عكسيًا ومنافذ مفتوحة (لا يمكن التحقق هنا) |
 | **قواعد البيانات** | MariaDB وMySQL وPercona Server وPostgreSQL حقيقية؛ ونسخ MariaDB وPostgreSQL المتماثل وعنقود Galera بين نسخ حقيقية في فضاءات أسماء الشبكة | لم يُجرَّب قط بين آلتين ماديتين؛ والنسخ المتماثل لـ MySQL من Oracle وPercona غير مدعوم |
 | **النسخ الاحتياطي** | restic إلى مجلد وREST وSFTP وWebDAV وSMB وS3 (MinIO الرسمي)، وrclone (S3 وSFTP وWebDAV)، وBorg 1.2.8 وrsync عبر `sshd` حقيقي، وToutPanel Backup (آلة افتراضية Debian 12) | لا حساب حقيقيًا لـ Amazon S3 أو Backblaze B2 (B2: واجهة S3 مقابل محاكٍ)؛ ولم يُستخدم rsync وBorg قط مع خادم بعيد حقيقي؛ ولم يُجرَّب Borg 2.x |
-| **التطبيقات (CMS)** | ثُبِّت 746 تطبيقًا من الكتالوج بواسطة الخدمة الحقيقية للّوحة ثم فُحصت عبر HTTP: 412 مثبّتًا ومستجيبًا، و114 مع معالج تثبيت متاح، و89 إخفاقًا، و131 غير قابل للاختبار هنا | لا تحمل الـ 334 الأخرى شارة «تم التحقق» في اللوحة («التحقق قيد التنفيذ») |
+| **التطبيقات (CMS)** | ثُبِّت <!--c:panel_total-->746<!--/c--> تطبيقًا من الكتالوج بواسطة الخدمة الحقيقية للّوحة ثم فُحصت عبر HTTP: <!--c:val_valide-->491<!--/c--> مثبّتًا ومستجيبًا، و<!--c:val_assistant-->101<!--/c--> مع معالج تثبيت متاح، و<!--c:val_echec-->36<!--/c--> إخفاقًا، و<!--c:val_nt-->118<!--/c--> غير قابل للاختبار هنا | لا تحمل الـ <!--c:val_other-->255<!--/c--> الأخرى شارة «تم التحقق» في اللوحة («التحقق قيد التنفيذ») |
 | **Marketplace** | 2391 وحدة، منها 1770 «مستقرة»: 63 حقيقية (سمات في لوحة حقيقية)، و96 رسمية (برنامج المزوّد الرسمي أو صورته أو محاكيه)، و1611 بالعقد (خادم وهمي مبني من المواصفة الرسمية) | «مستقرة · عقد» = لا حساب حقيقيًا؛ 621 وحدة غير مرقّاة (بيتا أو مولَّدة من التوثيق ولم تُجرَّب قط مع الخدمة الحقيقية) |
 | **الدفع وSSO و2FA** | Stripe مقابل `stripe-mock` الرسمي؛ وPayPal مقابل مخطط OpenAPI الرسمي؛ وSSO مقابل OpenLDAP وSimpleSAMLphp وAuthelia؛ وWebAuthn بموثِّق افتراضي في Chromium | لا حساب حقيقيًا لـ Stripe أو PayPal، ولا مزوّد هوية في الإنتاج، ولا مفتاح أمان مادي |
 | **التوافر العالي** | عنقود DNS وعنقود قواعد البيانات (الصفوف أعلاه) | عنوان IP عائم VRRP وGlusterFS وNFS ونسخ Dovecot المتماثل: لم تُجرَّب قط بين آلتين حقيقيتين |
@@ -484,7 +484,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | ![DNS](screenshots/dns.webp)<br>**DNS**: مناطق BIND أو المزوّدين، والقوالب، وDNSSEC، والعنقود | ![شهادات SSL](screenshots/certs.webp)<br>**الشهادات**: الصلاحية والجهة المُصدِرة والتجديد وشهادة اللوحة |
 | ![خادم البريد](screenshots/ar/mail.webp)<br>**خادم البريد**: Postfix وDovecot وOpenDKIM والمنافذ والتبويبات | ![بريد الويب](screenshots/webmail.webp)<br>**بريد الويب**: Roundcube أو SnappyMail يُثبَّت بنقرة واحدة |
 | ![قواعد البيانات](screenshots/ar/databases.webp)<br>**قواعد البيانات**: MariaDB وPostgreSQL وMongoDB وSQLite وRedis | ![الملفات](screenshots/files.webp)<br>**الملفات**: المحرر والأرشيفات والسلة والصلاحيات والشغل |
-| ![CMS](screenshots/cms.webp)<br>**CMS › التثبيت**: 735 نظام إدارة محتوى وتطبيقًا جرى التحقق منها، وبحث ومرشّحات وشارة «جاهز» | ![بطاقة التثبيت](screenshots/cms-app.webp)<br>**بطاقة نظام إدارة محتوى**: متطلبات جرى التحقق منها، واختيار الإصدار، والموقع المستهدف، وقاعدة البيانات |
+| ![CMS](screenshots/cms.webp)<br>**CMS › التثبيت**: <!--c:pub_verified-->592<!--/c--> نظام إدارة محتوى وتطبيقًا جرى التحقق منها، وبحث ومرشّحات وشارة «جاهز» | ![بطاقة التثبيت](screenshots/cms-app.webp)<br>**بطاقة نظام إدارة محتوى**: متطلبات جرى التحقق منها، واختيار الإصدار، والموقع المستهدف، وقاعدة البيانات |
 | ![تثبيتات CMS](screenshots/cms-installed.webp)<br>**CMS › التثبيتات**: الإصدارات والتحديثات المتاحة والنسخ الاحتياطي والاستنساخ | ![WAF › المحرك](screenshots/waf-engine.webp)<br>**WAF › المحرك**: ToutWAF موصى به، وWAF المدمج، وBunkerWeb، وSafeLine |
 | ![الطرفية](screenshots/terminal.webp)<br>**الطرفية**: صدفة تفاعلية bash / PowerShell في المتصفح | ![التطبيقات](screenshots/apps.webp)<br>**التطبيقات**: WordPress وJoomla وDrupal وPrestaShop وNextcloud… |
 | ![Store](screenshots/software.webp)<br>**Store**: برمجيات الخادم والوحدات والسمات بنقرة واحدة | ![الأمان](screenshots/ar/security.webp)<br>**الأمان**: التوصيات وجدار الحماية ومكافحة DDoS وFail2ban |
@@ -783,7 +783,7 @@ curl -sSL https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/dev/install.sh | su
 | `--db` | `mariadb` (`:10.6` و`:10.11` و`:11.4` و`:11.8`) و`mysql` (`:8.4` و`:9.7`) و`percona` (`:8.0` و`:8.4`) و`postgresql` (من `:13` إلى `:18`) و`none` |
 | `--accel` | `opcache` و`jit` و`apcu` و`redis` و`memcached` و`fastcgi-cache` و`varnish` و`brotli` و`zstd` و`http3` و`ioncube` |
 | `--ftp` | `builtin` و`pureftpd` و`proftpd` و`vsftpd` و`sftp` و`none` |
-| `--mail` | `postfix` و`postfix-clamav` و`postfix-light` و`exim` و`relay` و`none` |
+| `--mail` | `postfix` و`postfix-clamav` و`postfix-light` و`exim` و`stalwart` و`modoboa` و`mailcow` و`relay` و`none` |
 | `--dns` | `bind` و`powerdns` و`knot` و`external` و`none` |
 | `--security` | `firewall` و`fail2ban` و`modsecurity` و`clamav` و`toutwaf` |
 | `--runtime` / `--tools` | `nodejs` و`python` و`go` و`ruby` و`java` و`docker` / `certbot` و`git` و`composer` و`phpmyadmin` و`adminer` و`restic` و`goaccess` |
@@ -1029,7 +1029,7 @@ toutpanel diag list|run|fix|report|runs  التشخيص (--category و--profile 
 toutpanel cron list|add|del|run|backend  المهام المجدولة والمجدوِل (داخلي، ومؤقتات systemd، وcron)
 toutpanel backup list|run|restore|encryption|decrypt|extract|restore-server
 toutpanel dns engine [NOM] | mail engine [NOM]   محرك DNS / البريد (مع --dry-run و--rollback)
-toutpanel update [--check] [--channel stable|dev|custom] [--rollback]
+toutpanel update [--check] [--channel stable|dev] [--rollback]
 toutpanel node enroll [--master URL] | status
 toutpanel licence status|activate CLÉ|deactivate|refresh
 toutpanel site|account|db|mail|dns|ftp|task …   أوامر مهنية (--json)
@@ -1043,7 +1043,6 @@ toutpanel site|account|db|mail|dns|ftp|task …   أوامر مهنية (--json)
 |---|---|---|---|
 | **stable** (الافتراضية) | آخر إصدار منشور، والوسم `vX.Y.Z` على الفرع [`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main) | `install.sh` | التحديثات › اللوحة أو `toutpanel update` |
 | **dev** | الفرع [`dev`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/dev): مستجدات لم تُنشر بعد، وغير مضمونة | `install.sh --channel dev` | `toutpanel update --channel stable` للعودة |
-| **مخصصة** | مستودع أو فرع أو وسم من اختيارك | `TOUTPANEL_REPO=… install.sh --branch …` | `toutpanel update --channel custom --repo URL --branch NOM` |
 
 <a id="known-limits"></a>
 

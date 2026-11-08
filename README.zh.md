@@ -66,7 +66,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | **数据库** | MariaDB、MySQL（发行版自带，或 Oracle 的 8.4 / 9.x）、Percona Server、PostgreSQL、MongoDB、SQLite，按账户提供 Redis / Memcached |
 | **FTP、DNS、邮件** | FTP：内置、Pure-FTPd、ProFTPD、vsftpd、仅 SFTP · DNS：BIND、PowerDNS、Knot · 邮件：Postfix + Dovecot、Exim · 同一时间只用一个引擎，可切换并可回退 · Roundcube、SnappyMail、SOGo 网页邮箱 |
 | **防火墙与安全** | 由面板管理的防火墙（nftables、ufw、firewalld、CSF、iptables）**或由上游管理**，带防锁死保护；Fail2ban；内置 WAF、ModSecurity、ToutWAF；反恶意软件；账户隔离（CageFS 的**部分等价实现**） |
-| **CMS** | 目录中有 746 个 CMS 和应用（735 个已验证：689 个免费、46 个商业），可选版本，安装受跟踪并可更新 |
+| **CMS** | 目录中有 <!--c:pub-->592<!--/c--> 个 CMS 和应用（<!--c:pub_verified-->592<!--/c--> 个已验证：<!--c:pub_free-->591<!--/c--> 个免费、<!--c:pub_paid-->1<!--/c--> 个商业），可选版本，安装受跟踪并可更新 |
 | **界面** | **10 种语言的界面**、13 个亮色 / 暗色主题（默认 **Horizon**）、自由选择强调色、**16 个**引导式向导、**包含 844 项检查的诊断**、以 WCAG 2.1 AA 为目标的无障碍设计（**未经审核**） |
 | **文档** | 以法语撰写；已翻译为英语、德语、西班牙语、意大利语、荷兰语、葡萄牙语、俄语、中文和阿拉伯语：138 个页面在这 9 种语言中都有，截至 2026 年 11 月 6 日与法语源文件保持同步；生成的参考页面将尚未翻译的消息保留为法语 |
 | **安装程序** | `install.sh` 和 `install.ps1` 支持 10 种语言（默认英语，`--lang` / `--fr`……、`TOUTPANEL_LANG`、系统语言），在 Linux 下只安装面板（软件栈随后用配置向导或 `toutpanel stack` 选择），提供防火墙选项、指定版本（`--version`）、可生成命令的[安装向导](https://toutpanel.com/installation-assistant) |
@@ -245,7 +245,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 ### 9. 应用与部署
 
-- **一键安装程序**：**746 个 CMS 和应用**的目录（参见 [CMS](#cms)），包括 WordPress、Joomla、Drupal、PrestaShop、Nextcloud、Laravel、Symfony、Matomo、Dolibarr、Moodle、phpBB、MediaWiki、Ghost。
+- **一键安装程序**：**<!--c:pub-->592<!--/c--> 个 CMS 和应用**的目录（参见 [CMS](#cms)），包括 WordPress、Joomla、Drupal、PrestaShop、Nextcloud、Laravel、Symfony、Matomo、Dolibarr、Moodle、phpBB、MediaWiki、Ghost。
 - **WP Toolkit**：wp-cli、核心、插件和主题的更新、加固、克隆、**检测存在漏洞的安装**（Wordfence Intelligence 数据源）、严重告警。
 - **Git 部署**：克隆和更新（使用令牌的 HTTPS，或按网站使用部署密钥的 SSH）、分支、标签或提交、**带签名的 GitHub / GitLab Webhook**、**部署后脚本**、计划刷新、**原子部署**（`releases/`、`shared/`、`current` 链接、回退）。
 - 从网站运行 **Composer、npm、pip**（`install` / `ci` / `update` 白名单，以账户用户身份）。
@@ -402,7 +402,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 #### CMS
 
-- **CMS 页面**：**746 个 CMS 和 Web 应用**的目录，其中 **735 个已验证**（已查询版本来源，已检查下载 URL）：**689 个免费**和 **46 个商业**；搜索、按类别、类型（PHP、Node.js、Python、Go、Java、.NET、静态）和发行版过滤，带“就绪”或“缺少先决条件”的标识。
+- **CMS 页面**：**<!--c:pub-->592<!--/c--> 个 CMS 和 Web 应用**的目录，其中 **<!--c:pub_verified-->592<!--/c--> 个已验证**（已查询版本来源，已检查下载 URL）：**<!--c:pub_free-->591<!--/c--> 个免费**和 **<!--c:pub_paid-->1<!--/c--> 个商业**；搜索、按类别、类型（PHP、Node.js、Python、Go、Java、.NET、静态）和发行版过滤，带“就绪”或“缺少先决条件”的标识。
 - **版本选择**：默认为最新稳定版，可选所有已发布的版本（预发布版本需选择启用）；详情页含已核验的先决条件、现有网站或新网站、子目录、自动创建的数据库、管理员账户和语言，并可实时跟踪。
 - **集中化的安装管理**：检测所有网站上的安装（包括面板之外的），显示已安装版本和最新版本，更新横幅；**备份**、带事先备份和回退的**更新**、**全部更新**、**克隆**、重新安装、删除、日志、按安装设置的自动小版本更新。
 - **商业软件**：详情页含厂商、参考价格和购买链接；通过**厂商提供的软件包**（上传、路径或私有 URL）及其许可证密钥进行安装。
@@ -432,10 +432,10 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | **ToutPanel + ToutWAF 通用许可证** | 一次性数据库上的许可证站点代码和真实的 ToutWAF 0.4.3-dev：免费 Free+ 密钥已激活，两个产品都识别了套餐，只有一个激活账户 | 生产环境许可证服务器、真实密钥、付费套餐：未试验 |
 | **证书** | Pebble（HTTP-01、配合 BIND 的 DNS-01、EAB、续期、吊销）；真实的 Let's Encrypt（staging）直至验证阶段（账户、订单、因域名不是我们的而被拒绝的挑战） | 没有向公共机构完成过完整签发（需要可访问的公网域名）；ZeroSSL：两份报告对账户创建（EAB）的说法不一致，因此未能确认；Buypass 已移除，该服务已停止 |
 | **DNS** | 真实的 BIND、PowerDNS 和 Knot；PowerDNS API 对接真实的 PowerDNS；2 至 4 台服务器的集群（TSIG、DNSSEC），先在网络命名空间中使用真实守护进程，再在 Debian 12 虚拟机上 | Route 53：模拟器（moto）；Cloudflare 和 OVH：其 API 的官方模式，没有真实账户；从未在相互独立的物理机上 |
-| **邮件** | Postfix + Dovecot + OpenDKIM、Exim + Dovecot、Rspamd、ClamAV（EICAR 文件）、Roundcube、SOGo 和 Stalwart，真实发信并通过 IMAP 读取 | Zimbra 从未安装（“验证进行中”）；Stalwart 仅在 Debian 12 上重放；可靠的邮件服务器需要公网 IP、反向 DNS 和开放端口（此处无法验证） |
+| **邮件** | Postfix + Dovecot + OpenDKIM、Exim + Dovecot、Rspamd、ClamAV（EICAR 文件）、Roundcube、SOGo 和 Stalwart，真实发信并通过 IMAP 读取 | Stalwart 仅在 Debian 12 上重放；可靠的邮件服务器需要公网 IP、反向 DNS 和开放端口（此处无法验证） |
 | **数据库** | 真实的 MariaDB、MySQL、Percona Server 和 PostgreSQL；MariaDB 与 PostgreSQL 复制以及 Galera 集群，在网络命名空间中的真实实例之间 | 从未在两台物理机之间；Oracle MySQL 和 Percona 的复制不受支持 |
 | **备份** | restic 备份到文件夹、REST、SFTP、WebDAV、SMB 和 S3（官方 MinIO），rclone（S3、SFTP、WebDAV），Borg 1.2.8 和经真实 `sshd` 的 rsync，ToutPanel Backup（Debian 12 虚拟机） | 没有真实的 Amazon S3 或 Backblaze B2 账户（B2：针对模拟器的 S3 API）；rsync 和 Borg 从未发往真实的远程服务器；Borg 2.x 未试验 |
-| **应用（CMS）** | 目录中的 746 个应用由面板的真实服务安装，然后通过 HTTP 检查：412 个已安装并响应，114 个已提供安装向导，89 个失败，131 个此处无法测试 | 其余 334 个在面板中不带“已验证”徽章（“验证进行中”） |
+| **应用（CMS）** | 目录中的 <!--c:panel_total-->746<!--/c--> 个应用由面板的真实服务安装，然后通过 HTTP 检查：<!--c:val_valide-->491<!--/c--> 个已安装并响应，<!--c:val_assistant-->101<!--/c--> 个已提供安装向导，<!--c:val_echec-->36<!--/c--> 个失败，<!--c:val_nt-->118<!--/c--> 个此处无法测试 | 其余 <!--c:val_other-->255<!--/c--> 个在面板中不带“已验证”徽章（“验证进行中”） |
 | **Marketplace** | 2391 个模块，其中 1770 个“稳定”：63 个真实（真实面板中的主题）、96 个官方（厂商的官方软件、镜像或模拟器）、1611 个契约（由官方规范生成的伪服务器） | “稳定 · 契约” = 没有真实账户；621 个模块未晋级（测试版，或依据文档生成，从未用真实服务试过） |
 | **支付、SSO、2FA** | Stripe 对接官方 `stripe-mock`；PayPal 对接官方 OpenAPI 模式；SSO 对接 OpenLDAP、SimpleSAMLphp 和 Authelia；WebAuthn 使用 Chromium 虚拟认证器 | 没有真实的 Stripe 或 PayPal 账户，没有生产环境的身份提供商，没有物理安全密钥 |
 | **高可用** | DNS 集群和数据库集群（见上面各行） | VRRP 浮动 IP、GlusterFS、NFS 和 Dovecot 复制：从未在两台真实机器之间试验 |
@@ -480,7 +480,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | ![DNS](screenshots/dns.webp)<br>**DNS**：BIND 区域或提供商、模板、DNSSEC、集群 | ![SSL 证书](screenshots/certs.webp)<br>**证书**：有效期、颁发者、续期、面板证书 |
 | ![邮件服务器](screenshots/zh/mail.webp)<br>**邮件服务器**：Postfix、Dovecot、OpenDKIM、端口和标签页 | ![网页邮箱](screenshots/webmail.webp)<br>**网页邮箱**：一键安装 Roundcube 或 SnappyMail |
 | ![数据库](screenshots/zh/databases.webp)<br>**数据库**：MariaDB、PostgreSQL、MongoDB、SQLite、Redis | ![文件](screenshots/files.webp)<br>**文件**：编辑器、压缩包、回收站、权限、占用情况 |
-| ![CMS](screenshots/cms.webp)<br>**CMS › 安装**：735 个已验证的 CMS 和应用、搜索、过滤、“就绪”标识 | ![安装详情页](screenshots/cms-app.webp)<br>**CMS 详情页**：已核验的先决条件、版本选择、目标网站、数据库 |
+| ![CMS](screenshots/cms.webp)<br>**CMS › 安装**：<!--c:pub_verified-->592<!--/c--> 个已验证的 CMS 和应用、搜索、过滤、“就绪”标识 | ![安装详情页](screenshots/cms-app.webp)<br>**CMS 详情页**：已核验的先决条件、版本选择、目标网站、数据库 |
 | ![CMS 安装情况](screenshots/cms-installed.webp)<br>**CMS › 已安装**：版本、可用更新、备份、克隆 | ![WAF › 引擎](screenshots/waf-engine.webp)<br>**WAF › 引擎**：推荐 ToutWAF、内置 WAF、BunkerWeb、SafeLine |
 | ![终端](screenshots/terminal.webp)<br>**终端**：浏览器中的交互式 bash / PowerShell shell | ![应用](screenshots/apps.webp)<br>**应用**：WordPress、Joomla、Drupal、PrestaShop、Nextcloud…… |
 | ![应用商店](screenshots/software.webp)<br>**应用商店（Store）**：一键安装服务器软件、模块和主题 | ![安全](screenshots/zh/security.webp)<br>**安全**：建议、防火墙、反 DDoS、Fail2ban |
@@ -779,7 +779,7 @@ curl -sSL https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/dev/install.sh | su
 | `--db` | `mariadb`（`:10.6`、`:10.11`、`:11.4`、`:11.8`）、`mysql`（`:8.4`、`:9.7`）、`percona`（`:8.0`、`:8.4`）、`postgresql`（`:13` 至 `:18`）、`none` |
 | `--accel` | `opcache`、`jit`、`apcu`、`redis`、`memcached`、`fastcgi-cache`、`varnish`、`brotli`、`zstd`、`http3`、`ioncube` |
 | `--ftp` | `builtin`、`pureftpd`、`proftpd`、`vsftpd`、`sftp`、`none` |
-| `--mail` | `postfix`、`postfix-clamav`、`postfix-light`、`exim`、`relay`、`none` |
+| `--mail` | `postfix`、`postfix-clamav`、`postfix-light`、`exim`、`stalwart`、`modoboa`、`mailcow`、`relay`、`none` |
 | `--dns` | `bind`、`powerdns`、`knot`、`external`、`none` |
 | `--security` | `firewall`、`fail2ban`、`modsecurity`、`clamav`、`toutwaf` |
 | `--runtime` / `--tools` | `nodejs`、`python`、`go`、`ruby`、`java`、`docker` / `certbot`、`git`、`composer`、`phpmyadmin`、`adminer`、`restic`、`goaccess` |
@@ -1030,7 +1030,7 @@ toutpanel diag list|run|fix|report|runs  诊断（--category、--profile、--jso
 toutpanel cron list|add|del|run|backend  计划任务和调度器（内部、systemd 定时器、cron）
 toutpanel backup list|run|restore|encryption|decrypt|extract|restore-server
 toutpanel dns engine [NOM] | mail engine [NOM]   DNS / 邮件引擎（带 --dry-run 和 --rollback）
-toutpanel update [--check] [--channel stable|dev|custom] [--rollback]
+toutpanel update [--check] [--channel stable|dev] [--rollback]
 toutpanel node enroll [--master URL] | status
 toutpanel licence status|activate CLÉ|deactivate|refresh
 toutpanel site|account|db|mail|dns|ftp|task …   业务命令（--json）
@@ -1044,7 +1044,6 @@ toutpanel site|account|db|mail|dns|ftp|task …   业务命令（--json）
 |---|---|---|---|
 | **stable**（默认） | 最新的已发布版本，位于 [`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main) 分支上的标签 `vX.Y.Z` | `install.sh` | 更新 › 面板，或 `toutpanel update` |
 | **dev** | [`dev`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/dev) 分支：尚未发布的新特性，不作保证 | `install.sh --channel dev` | 用 `toutpanel update --channel stable` 切换回来 |
-| **自定义** | 您自选的仓库、分支或标签 | `TOUTPANEL_REPO=… install.sh --branch …` | `toutpanel update --channel custom --repo URL --branch NOM` |
 
 <a id="known-limitations"></a>
 

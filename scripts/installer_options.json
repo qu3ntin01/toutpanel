@@ -2190,6 +2190,48 @@
           }
         },
         {
+          "value": "stalwart",
+          "label": {
+            "en": "stalwart",
+            "fr": "stalwart"
+          }
+        },
+        {
+          "value": "mailcow",
+          "label": {
+            "en": "mailcow",
+            "fr": "mailcow"
+          }
+        },
+        {
+          "value": "modoboa",
+          "label": {
+            "en": "modoboa",
+            "fr": "modoboa"
+          }
+        },
+        {
+          "value": "mailu",
+          "label": {
+            "en": "mailu",
+            "fr": "mailu"
+          }
+        },
+        {
+          "value": "mox",
+          "label": {
+            "en": "mox",
+            "fr": "mox"
+          }
+        },
+        {
+          "value": "iredmail",
+          "label": {
+            "en": "iredmail",
+            "fr": "iredmail"
+          }
+        },
+        {
           "value": "relay",
           "label": {
             "en": "relay",

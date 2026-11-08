@@ -3636,16 +3636,16 @@
   "ar": "محرك FTP: builtin أو pureftpd أو proftpd أو vsftpd أو sftp أو none"
  },
  "h_mail_engine": {
-  "en": "mail server of the stack: postfix, postfix-clamav, postfix-light, exim, relay or none; without a value: legacy mail installation (see below)",
-  "fr": "serveur de courrier de la pile : postfix, postfix-clamav, postfix-light, exim, relay ou none ; sans valeur : installation du courrier historique (voir plus bas)",
-  "de": "Mailserver des Stacks: postfix, postfix-clamav, postfix-light, exim, relay oder none; ohne Wert: bisherige Mail-Installation (siehe unten)",
-  "es": "servidor de correo de la pila: postfix, postfix-clamav, postfix-light, exim, relay o none; sin valor: instalación de correo tradicional (véase abajo)",
-  "it": "server di posta dello stack: postfix, postfix-clamav, postfix-light, exim, relay o none; senza valore: installazione di posta tradizionale (vedere sotto)",
-  "pt": "servidor de correio da pilha: postfix, postfix-clamav, postfix-light, exim, relay ou none; sem valor: instalação de correio tradicional (ver abaixo)",
-  "nl": "mailserver van de stack: postfix, postfix-clamav, postfix-light, exim, relay of none; zonder waarde: de oorspronkelijke mailinstallatie (zie hieronder)",
-  "ru": "почтовый сервер стека: postfix, postfix-clamav, postfix-light, exim, relay или none; без значения: прежняя установка почты (см. ниже)",
-  "zh": "软件栈的邮件服务器：postfix、postfix-clamav、postfix-light、exim、relay 或 none；不带值：沿用旧的邮件安装方式（见下）",
-  "ar": "خادم البريد في الحزمة: postfix أو postfix-clamav أو postfix-light أو exim أو relay أو none؛ دون قيمة: تثبيت البريد التقليدي (انظر أدناه)"
+  "en": "mail server of the stack: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay or none; without a value: legacy mail installation (see below)",
+  "fr": "serveur de courrier de la pile : postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay ou none ; sans valeur : installation du courrier historique (voir plus bas)",
+  "de": "Mailserver des Stacks: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay oder none; ohne Wert: bisherige Mail-Installation (siehe unten)",
+  "es": "servidor de correo de la pila: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay o none; sin valor: instalación de correo tradicional (véase abajo)",
+  "it": "server di posta dello stack: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay o none; senza valore: installazione di posta tradizionale (vedere sotto)",
+  "pt": "servidor de correio da pilha: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay ou none; sem valor: instalação de correio tradicional (ver abaixo)",
+  "nl": "mailserver van de stack: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay of none; zonder waarde: de oorspronkelijke mailinstallatie (zie hieronder)",
+  "ru": "почтовый сервер стека: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay или none; без значения: прежняя установка почты (см. ниже)",
+  "zh": "软件栈的邮件服务器：postfix、postfix-clamav、postfix-light、exim、stalwart、mailcow、modoboa、mailu、mox、iredmail、relay 或 none；不带值：沿用旧的邮件安装方式（见下）",
+  "ar": "خادم البريد في الحزمة: postfix أو postfix-clamav أو postfix-light أو exim أو stalwart أو mailcow أو modoboa أو mailu أو mox أو iredmail أو relay أو none؛ دون قيمة: تثبيت البريد التقليدي (انظر أدناه)"
  },
  "h_dns": {
   "en": "DNS engine: bind, powerdns, knot, external or none",
@@ -5760,16 +5760,16 @@
   "ar": "تحديث النظام"
  },
  "dry_sysupdate_run": {
-  "en": "yes, before the installation (non-interactive, no reboot)",
-  "fr": "oui, avant l'installation (non interactive, sans redémarrage)",
-  "de": "ja, vor der Installation (nicht interaktiv, ohne Neustart)",
-  "es": "sí, antes de la instalación (sin preguntas, sin reiniciar)",
-  "it": "sì, prima dell'installazione (non interattivo, senza riavvio)",
-  "pt": "sim, antes da instalação (sem perguntas, sem reiniciar)",
-  "nl": "ja, vóór de installatie (niet-interactief, zonder herstart)",
-  "ru": "да, перед установкой (без вопросов, без перезагрузки)",
-  "zh": "是，安装之前（非交互式，不重启）",
-  "ar": "نعم، قبل التثبيت (دون أسئلة ودون إعادة تشغيل)"
+  "en": "yes, before the installation or the update (non-interactive, no reboot)",
+  "fr": "oui, avant l'installation ou la mise à jour (sans question, sans redémarrage)",
+  "de": "ja, vor der Installation oder dem Update (nicht interaktiv, ohne Neustart)",
+  "es": "sí, antes de la instalación o la actualización (sin preguntas, sin reiniciar)",
+  "it": "sì, prima dell'installazione o dell'aggiornamento (senza domande, senza riavvio)",
+  "pt": "sim, antes da instalação ou da atualização (sem perguntas, sem reiniciar)",
+  "nl": "ja, vóór de installatie of de update (zonder vragen, zonder herstart)",
+  "ru": "да, перед установкой или обновлением (без вопросов, без перезагрузки)",
+  "zh": "是，在安装或更新之前（无需交互，不重启）",
+  "ar": "نعم، قبل التثبيت أو التحديث (دون أسئلة ودون إعادة تشغيل)"
  },
  "dry_sysupdate_skip": {
   "en": "no (--skip-system-update)",
@@ -5784,16 +5784,16 @@
   "ar": "لا (--skip-system-update)"
  },
  "dry_sysupdate_na": {
-  "en": "no (not for a panel update)",
-  "fr": "non (pas pour une mise à jour du panel)",
-  "de": "nein (nicht bei einer Panel-Aktualisierung)",
-  "es": "no (no en una actualización del panel)",
-  "it": "no (non per un aggiornamento del pannello)",
-  "pt": "não (não numa atualização do painel)",
-  "nl": "nee (niet bij een paneelupdate)",
-  "ru": "нет (не при обновлении панели)",
-  "zh": "否（面板更新时不执行）",
-  "ar": "لا (ليس عند تحديث اللوحة)"
+  "en": "no (system family not recognised)",
+  "fr": "non (famille de système non reconnue)",
+  "de": "nein (Systemfamilie nicht erkannt)",
+  "es": "no (familia de sistema no reconocida)",
+  "it": "no (famiglia di sistema non riconosciuta)",
+  "pt": "não (família de sistema não reconhecida)",
+  "nl": "nee (systeemfamilie niet herkend)",
+  "ru": "нет (семейство системы не распознано)",
+  "zh": "否（未识别的系统类别）",
+  "ar": "لا (عائلة النظام غير معروفة)"
  },
  "setup_link_title": {
   "en": "Setup link (24 h, single use):",

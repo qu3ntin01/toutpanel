@@ -68,7 +68,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | **Базы данных** | MariaDB, MySQL (из дистрибутива или 8.4 / 9.x от Oracle), Percona Server, PostgreSQL, MongoDB, SQLite, Redis / Memcached на каждую учётную запись |
 | **FTP, DNS, почта** | FTP: встроенный, Pure-FTPd, ProFTPD, vsftpd, только SFTP · DNS: BIND, PowerDNS, Knot · почта: Postfix + Dovecot, Exim · одновременно работает только один движок, переключение с откатом · веб-почта Roundcube, SnappyMail, SOGo |
 | **Брандмауэр и безопасность** | управляемый брандмауэр (nftables, ufw, firewalld, CSF, iptables) **или внешний**, защита от самоблокировки; Fail2ban; встроенный WAF, ModSecurity, ToutWAF; антивредоносная защита; изоляция учётных записей (**частичный эквивалент** CageFS) |
-| **CMS** | 746 CMS и приложений в каталоге (735 проверены: 689 бесплатных, 46 коммерческих), версия на выбор, отслеживаемые установки и обновления |
+| **CMS** | <!--c:pub-->592<!--/c--> CMS и приложений в каталоге (<!--c:pub_verified-->592<!--/c--> проверены: <!--c:pub_free-->591<!--/c--> бесплатных, <!--c:pub_paid-->1<!--/c--> коммерческих), версия на выбор, отслеживаемые установки и обновления |
 | **Интерфейс** | **интерфейс на 10 языках**, 13 светлых / тёмных тем (по умолчанию **Horizon**), произвольный акцентный цвет, **16 пошаговых мастеров**, **Диагностика из 844 проверок**, доступность в расчёте на WCAG 2.1 AA (**аудит не проводился**) |
 | **Документация** | написана на французском; переведена на английский, немецкий, испанский, итальянский, нидерландский, португальский, русский, китайский и арабский: все 138 страниц есть на каждом из этих 9 языков и по состоянию на 6 ноября 2026 соответствуют французскому источнику; сгенерированные справочные страницы оставляют на французском ещё не переведённые сообщения |
 | **Установщики** | `install.sh` и `install.ps1` на 10 языках (по умолчанию английский, `--lang` / `--fr`…, `TOUTPANEL_LANG`, язык системы), параметры брандмауэра (стек выбирается после установки: мастер настройки или `toutpanel stack`), конкретная версия (`--version`), [помощник установки](https://toutpanel.com/installation-assistant), формирующий команду |
@@ -243,7 +243,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 ### 9. Приложения и развёртывание
 
-- **Установщик в один клик**: каталог из **746 CMS и приложений** (см. [CMS](#cms)), включая WordPress, Joomla, Drupal, PrestaShop, Nextcloud, Laravel, Symfony, Matomo, Dolibarr, Moodle, phpBB, MediaWiki, Ghost.
+- **Установщик в один клик**: каталог из **<!--c:pub-->592<!--/c--> CMS и приложений** (см. [CMS](#cms)), включая WordPress, Joomla, Drupal, PrestaShop, Nextcloud, Laravel, Symfony, Matomo, Dolibarr, Moodle, phpBB, MediaWiki, Ghost.
 - **WP Toolkit**: wp-cli, обновления ядра, плагинов и тем, усиление защиты, клонирование, **обнаружение уязвимых установок** (поток Wordfence Intelligence), критическое оповещение.
 - **Развёртывание из Git**: клонирование и обновление (HTTPS с токеном или SSH с ключом развёртывания для каждого сайта), ветка, тег или коммит, **подписанные вебхуки GitHub / GitLab**, **скрипты после развёртывания**, плановое обновление, **атомарное развёртывание** (`releases/`, `shared/`, ссылка `current`, откат).
 - **Composer, npm, pip**, запускаемые из сайта (белый список `install` / `ci` / `update`, под пользователем учётной записи).
@@ -400,7 +400,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 #### CMS
 
-- **Страница CMS**: каталог из **746 CMS и веб-приложений**, из них **735 проверены** (источник версий опрошен, URL загрузки проверен): **689 бесплатных** и **46 коммерческих**; поиск, фильтры по категории, типу (PHP, Node.js, Python, Go, Java, .NET, статика) и дистрибутиву, индикатор «готово» или «отсутствуют требования».
+- **Страница CMS**: каталог из **<!--c:pub-->592<!--/c--> CMS и веб-приложений**, из них **<!--c:pub_verified-->592<!--/c--> проверены** (источник версий опрошен, URL загрузки проверен): **<!--c:pub_free-->591<!--/c--> бесплатных** и **<!--c:pub_paid-->1<!--/c--> коммерческих**; поиск, фильтры по категории, типу (PHP, Node.js, Python, Go, Java, .NET, статика) и дистрибутиву, индикатор «готово» или «отсутствуют требования».
 - **Выбор версии**: по умолчанию последняя стабильная, все опубликованные версии (предварительные по желанию); карточка с проверенными требованиями, существующий или новый сайт, подкаталог, автоматически создаваемая база данных, учётная запись администратора и язык, слежение в реальном времени.
 - **Централизованные установки**: обнаружение на всех сайтах (в том числе вне панели), установленная и последняя версия, баннер обновлений; **резервная копия**, **обновление** с предварительной резервной копией и откатом, **Обновить всё**, **клонирование**, переустановка, удаление, журнал, автоматические минорные обновления для каждой установки.
 - **Коммерческое ПО**: карточка с издателем, ориентировочной ценой и ссылкой на покупку; установка из **пакета, предоставленного издателем** (загрузка, путь или приватный URL) и его лицензионного ключа.
@@ -428,10 +428,10 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | **Общая лицензия ToutPanel + ToutWAF** | Код сайта лицензий на одноразовой базе данных и настоящий ToutWAF 0.4.3-dev: бесплатный ключ Free+ активирован, тариф распознан обоими продуктами, единая учётная запись активации | Боевой сервер лицензий, настоящий ключ, платные пакеты: не проверялись |
 | **Сертификаты** | Pebble (HTTP-01, DNS-01 с BIND, EAB, продление, отзыв); настоящий Let's Encrypt (staging) до проверки домена (учётная запись, заказ, вызов отклонён, поскольку имя не наше) | Ни одного полного выпуска у публичного удостоверяющего центра (нужно доступное публичное имя); ZeroSSL: два отчёта расходятся по созданию учётной записи (EAB), поэтому не установлено; Buypass удалён, сервис закрыт |
 | **DNS** | Настоящие BIND, PowerDNS и Knot; API PowerDNS против настоящего PowerDNS; кластер из 2–4 серверов (TSIG, DNSSEC) с настоящими демонами в сетевых пространствах имён, затем в виртуальной машине Debian 12 | Route 53: эмулятор (moto); Cloudflare и OVH: официальные схемы их API, реального аккаунта нет; никогда на отдельных физических машинах |
-| **Почта** | Postfix + Dovecot + OpenDKIM, Exim + Dovecot, Rspamd, ClamAV (файл EICAR), Roundcube, SOGo и Stalwart с настоящей отправкой и чтением по IMAP | Zimbra никогда не устанавливался («Проверка выполняется»); Stalwart повторялся только под Debian 12; надёжный почтовый сервер требует публичного IP, обратного DNS и открытых портов (здесь не проверить) |
+| **Почта** | Postfix + Dovecot + OpenDKIM, Exim + Dovecot, Rspamd, ClamAV (файл EICAR), Roundcube, SOGo и Stalwart с настоящей отправкой и чтением по IMAP | Stalwart повторялся только под Debian 12; надёжный почтовый сервер требует публичного IP, обратного DNS и открытых портов (здесь не проверить) |
 | **Базы данных** | Настоящие MariaDB, MySQL, Percona Server и PostgreSQL; репликация MariaDB и PostgreSQL и кластер Galera между настоящими экземплярами в сетевых пространствах имён | Никогда между двумя физическими машинами; репликация MySQL от Oracle и Percona не поддерживается |
 | **Резервное копирование** | restic в папку, REST, SFTP, WebDAV, SMB и S3 (официальный MinIO), rclone (S3, SFTP, WebDAV), Borg 1.2.8 и rsync через настоящий `sshd`, ToutPanel Backup (виртуальная машина Debian 12) | Нет реального аккаунта Amazon S3 или Backblaze B2 (B2: API S3 против эмулятора); rsync и Borg никогда не использовались с реальным удалённым сервером; Borg 2.x не проверялся |
-| **Приложения (CMS)** | 746 приложений каталога установлены настоящим сервисом панели и проверены по HTTP: 412 установлены и отвечают, 114 с доступным мастером установки, 89 сбоев, 131 здесь не проверить | Остальные 334 не получают в панели значок «Проверено» («Проверка выполняется») |
+| **Приложения (CMS)** | <!--c:panel_total-->746<!--/c--> приложений каталога установлены настоящим сервисом панели и проверены по HTTP: <!--c:val_valide-->491<!--/c--> установлены и отвечают, <!--c:val_assistant-->101<!--/c--> с доступным мастером установки, <!--c:val_echec-->36<!--/c--> сбоев, <!--c:val_nt-->118<!--/c--> здесь не проверить | Остальные <!--c:val_other-->255<!--/c--> не получают в панели значок «Проверено» («Проверка выполняется») |
 | **Marketplace** | 2 391 модуль, из них 1 770 «Стабильных»: 63 реальных (темы в настоящей панели), 96 официальных (официальное ПО, образ или эмулятор поставщика), 1 611 по контракту (ложный сервер, построенный по официальной спецификации) | «Стабильный · контракт» = реального аккаунта нет; 621 модуль не повышен (бета или сгенерированы по документации, никогда не пробовались с настоящим сервисом) |
 | **Платежи, SSO, 2FA** | Stripe против официального `stripe-mock`; PayPal против официальной схемы OpenAPI; SSO против OpenLDAP, SimpleSAMLphp и Authelia; WebAuthn с виртуальным аутентификатором Chromium | Нет реального аккаунта Stripe или PayPal, нет боевого провайдера идентификации, нет физического ключа безопасности |
 | **Высокая доступность** | Кластер DNS и кластер баз данных (строки выше) | Плавающий IP VRRP, GlusterFS, NFS и репликация Dovecot: никогда не проверялись между двумя реальными машинами |
@@ -474,7 +474,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | ![DNS](screenshots/dns.webp)<br>**DNS**: зоны BIND или провайдеров, шаблоны, DNSSEC, кластер | ![SSL-сертификаты](screenshots/certs.webp)<br>**Сертификаты**: срок действия, издатель, продление, сертификат панели |
 | ![Почтовый сервер](screenshots/ru/mail.webp)<br>**Почтовый сервер**: Postfix, Dovecot, OpenDKIM, порты и вкладки | ![Веб-почта](screenshots/webmail.webp)<br>**Веб-почта**: Roundcube или SnappyMail, устанавливаемые в один клик |
 | ![Базы данных](screenshots/ru/databases.webp)<br>**Базы данных**: MariaDB, PostgreSQL, MongoDB, SQLite, Redis | ![Файлы](screenshots/files.webp)<br>**Файлы**: редактор, архивы, корзина, права, занятость |
-| ![CMS](screenshots/cms.webp)<br>**CMS › Установка**: 735 проверенных CMS и приложения, поиск, фильтры, индикатор «готово» | ![Карточка установки](screenshots/cms-app.webp)<br>**Карточка CMS**: проверенные требования, выбор версии, целевой сайт, база данных |
+| ![CMS](screenshots/cms.webp)<br>**CMS › Установка**: <!--c:pub_verified-->592<!--/c--> проверенных CMS и приложения, поиск, фильтры, индикатор «готово» | ![Карточка установки](screenshots/cms-app.webp)<br>**Карточка CMS**: проверенные требования, выбор версии, целевой сайт, база данных |
 | ![Установки CMS](screenshots/cms-installed.webp)<br>**CMS › Установки**: версии, доступные обновления, резервная копия, клонирование | ![WAF › Движок](screenshots/waf-engine.webp)<br>**WAF › Движок**: рекомендуемый ToutWAF, встроенный WAF, BunkerWeb, SafeLine |
 | ![Терминал](screenshots/terminal.webp)<br>**Терминал**: интерактивная оболочка bash / PowerShell в браузере | ![Приложения](screenshots/apps.webp)<br>**Приложения**: WordPress, Joomla, Drupal, PrestaShop, Nextcloud… |
 | ![Store](screenshots/software.webp)<br>**Store**: серверное ПО, модули и темы в один клик | ![Безопасность](screenshots/ru/security.webp)<br>**Безопасность**: рекомендации, брандмауэр, защита от DDoS, Fail2ban |
@@ -763,7 +763,7 @@ curl -sSL https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/dev/install.sh | su
 | `--db` | `mariadb` (`:10.6`, `:10.11`, `:11.4`, `:11.8`), `mysql` (`:8.4`, `:9.7`), `percona` (`:8.0`, `:8.4`), `postgresql` (от `:13` до `:18`), `none` |
 | `--accel` | `opcache`, `jit`, `apcu`, `redis`, `memcached`, `fastcgi-cache`, `varnish`, `brotli`, `zstd`, `http3`, `ioncube` |
 | `--ftp` | `builtin`, `pureftpd`, `proftpd`, `vsftpd`, `sftp`, `none` |
-| `--mail` | `postfix`, `postfix-clamav`, `postfix-light`, `exim`, `relay`, `none` |
+| `--mail` | `postfix`, `postfix-clamav`, `postfix-light`, `exim`, `stalwart`, `modoboa`, `mailcow`, `relay`, `none` |
 | `--dns` | `bind`, `powerdns`, `knot`, `external`, `none` |
 | `--security` | `firewall`, `fail2ban`, `modsecurity`, `clamav`, `toutwaf` |
 | `--runtime` / `--tools` | `nodejs`, `python`, `go`, `ruby`, `java`, `docker` / `certbot`, `git`, `composer`, `phpmyadmin`, `adminer`, `restic`, `goaccess` |
@@ -1000,7 +1000,7 @@ toutpanel diag list|run|fix|report|runs  Диагностика (--category, --p
 toutpanel cron list|add|del|run|backend  запланированные задачи и планировщик (внутренний, таймеры systemd, cron)
 toutpanel backup list|run|restore|encryption|decrypt|extract|restore-server
 toutpanel dns engine [NAME] | mail engine [NAME]   DNS-движок / почтовый движок (с --dry-run и --rollback)
-toutpanel update [--check] [--channel stable|dev|custom] [--rollback]
+toutpanel update [--check] [--channel stable|dev] [--rollback]
 toutpanel node enroll [--master URL] | status
 toutpanel licence status|activate KEY|deactivate|refresh
 toutpanel site|account|db|mail|dns|ftp|task …   прикладные команды (--json)
@@ -1014,7 +1014,6 @@ toutpanel site|account|db|mail|dns|ftp|task …   прикладные кома�
 |---|---|---|---|
 | **stable** (по умолчанию) | последняя опубликованная версия, тег `vX.Y.Z` в ветке [`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main) | `install.sh` | Обновления › Панель или `toutpanel update` |
 | **dev** | ветка [`dev`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/dev): ещё не опубликованные новинки, без гарантий | `install.sh --channel dev` | `toutpanel update --channel stable`, чтобы вернуться |
-| **пользовательский** | репозиторий, ветка или тег по вашему выбору | `TOUTPANEL_REPO=… install.sh --branch …` | `toutpanel update --channel custom --repo URL --branch NAME` |
 
 ## Известные ограничения
 

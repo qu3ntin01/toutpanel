@@ -66,7 +66,7 @@ At the end the script prints the panel URL (with its **secret entrance**), the a
 | **Databases** | MariaDB, MySQL (distribution, or 8.4 / 9.x Oracle), Percona Server, PostgreSQL, MongoDB, SQLite, Redis / Memcached per account |
 | **FTP, DNS, mail** | FTP: built-in, Pure-FTPd, ProFTPD, vsftpd, SFTP only · DNS: BIND, PowerDNS, Knot · mail: Postfix + Dovecot, Exim · one engine at a time, switch with rollback · Roundcube, SnappyMail, SOGo webmail |
 | **Firewall and security** | managed firewall (nftables, ufw, firewalld, CSF, iptables) **or upstream**, anti-lockout guard; Fail2ban; built-in WAF, ModSecurity, ToutWAF; antimalware; account isolation (**partial equivalent** of CageFS) |
-| **CMS** | 746 CMS and applications in the catalogue (735 verified: 689 free, 46 commercial), version of your choice, tracked installations and updates |
+| **CMS** | <!--c:pub-->592<!--/c--> CMS and applications in the catalogue (<!--c:pub_verified-->592<!--/c--> verified: <!--c:pub_free-->591<!--/c--> free, <!--c:pub_paid-->1<!--/c--> commercial), version of your choice, tracked installations and updates |
 | **Interface** | **interface in 10 languages**, 13 light / dark themes (**Horizon** by default), free accent colour, **16 guided assistants**, **Diagnostic with 844 checks**, accessibility aiming at WCAG 2.1 AA (**not audited**) |
 | **Documentation** | written in French; translated into English, German, Spanish, Italian, Dutch, Portuguese, Russian, Chinese and Arabic: the 138 pages exist in each of these 9 languages and are up to date with the French source as of 6 November 2026; the generated reference pages leave messages not yet translated in French |
 | **Installers** | `install.sh` and `install.ps1` in 10 languages (English by default, `--lang` / `--fr`…, `TOUTPANEL_LANG`, system language), firewall options (on Linux the stack is chosen afterwards with `toutpanel stack`), specific version (`--version`), [installation assistant](https://toutpanel.com/installation-assistant) that builds the command |
@@ -241,7 +241,7 @@ The outline follows the **20 sections** of a reference list for a complete hosti
 
 ### 9. Applications and deployment
 
-- **One-click installer**: catalogue of **746 CMS and applications** (see [CMS](#cms)), including WordPress, Joomla, Drupal, PrestaShop, Nextcloud, Laravel, Symfony, Matomo, Dolibarr, Moodle, phpBB, MediaWiki, Ghost.
+- **One-click installer**: catalogue of **<!--c:pub-->592<!--/c--> CMS and applications** (see [CMS](#cms)), including WordPress, Joomla, Drupal, PrestaShop, Nextcloud, Laravel, Symfony, Matomo, Dolibarr, Moodle, phpBB, MediaWiki, Ghost.
 - **WP Toolkit**: wp-cli, core, plugin and theme updates, hardening, cloning, **detection of vulnerable installations** (Wordfence Intelligence feed), critical alert.
 - **Git deployment**: clone and update (HTTPS with token or SSH with a per-site deploy key), branch, tag or commit, signed **GitHub / GitLab webhooks**, **post-deploy scripts**, scheduled refresh, **atomic deployment** (`releases/`, `shared/`, `current` link, rollback).
 - **Composer, npm, pip** run from a site (`install` / `ci` / `update` allow-list, under the account's user).
@@ -309,7 +309,7 @@ The outline follows the **20 sections** of a reference list for a complete hosti
 
 ### 14. Server administration
 
-- **Services**: start, stop, restart, reload, enable at boot; **system updates** (apt, dnf / yum, pacman, apk, zypper: security, automatic, reboot required, history); **panel update** by stable / dev / custom channel with prior backup, health check and **automatic rollback**.
+- **Services**: start, stop, restart, reload, enable at boot; **system updates** (apt, dnf / yum, pacman, apk, zypper: security, automatic, reboot required, history); **panel update** by stable / dev channel with prior backup, health check and **automatic rollback**.
 - **IP addresses**: IPv4 / IPv6 inventory, persistent additional IPs (netplan, NetworkManager, ifupdown), dedicated IPs per site or per account, shared IPs; **host name, NTP, time zone, swap**.
 - **Component choice and switch**: web server (Nginx, Apache, both, Caddy, OpenLiteSpeed, LiteSpeed Enterprise), PHP version, DBMS version, DNS, mail and FTP engines, accelerators: all with rollback.
 - Panel **task queue** (priority, concurrency, cancellation, retry, purge), **automatic repair** (invalid vhosts and PHP-FPM pools, missing sockets, stopped services, expired certificates, roots owned by root; guard of 3 attempts per hour), **Diagnostic** (see [section 19](#section-19)).
@@ -398,7 +398,7 @@ The outline follows the **20 sections** of a reference list for a complete hosti
 
 #### CMS
 
-- **CMS page**: a catalogue of **746 CMS and web applications**, **735 of them verified** (version source queried, download URL checked): **689 free** and **46 commercial**; search, filters by category, type (PHP, Node.js, Python, Go, Java, .NET, static) and distribution, "ready" or "missing requirements" badge.
+- **CMS page**: a catalogue of **<!--c:pub-->592<!--/c--> CMS and web applications**, **<!--c:pub_verified-->592<!--/c--> of them verified** (version source queried, download URL checked): **<!--c:pub_free-->591<!--/c--> free** and **<!--c:pub_paid-->1<!--/c--> commercial**; search, filters by category, type (PHP, Node.js, Python, Go, Java, .NET, static) and distribution, "ready" or "missing requirements" badge.
 - **Version choice**: latest stable by default, every published version (pre-releases on request); sheet with checked requirements, existing or new site, sub-folder, automatically created database, administrator account and language, live follow-up.
 - **Centralised installations**: detection on all sites (including those made outside the panel), installed and latest version, banner of available updates; **backup**, **update** with prior backup and rollback, **Update all**, **cloning**, reinstall, deletion, log, automatic minor updates per installation.
 - **Commercial software**: sheet with vendor, indicative price and purchase link; installation from the **package supplied by the vendor** (upload, path or private URL) and its licence key.
@@ -426,10 +426,10 @@ This section summarises, from the replayable reports in `scripts/lab/reports/` a
 | **Common ToutPanel + ToutWAF licence** | Licence site code on a throw-away database and a real ToutWAF 0.4.3-dev: free Free+ key activated, plan recognised by both products, a single activation account | Production licence server, real key, paid packs: not tried |
 | **Certificates** | Pebble (HTTP-01, DNS-01 with BIND, EAB, renewal, revocation); real Let's Encrypt (staging) up to validation (account, order, challenge refused because the name is not ours) | No complete issuance from a public authority (a reachable public name is needed); ZeroSSL: two reports disagree on creating the account (EAB), so not established; Buypass removed, the service is shut down |
 | **DNS** | Real BIND, PowerDNS and Knot; PowerDNS API against a real PowerDNS; cluster of 2 to 4 servers (TSIG, DNSSEC) with real daemons in network namespaces, then on a Debian 12 virtual machine | Route 53: emulator (moto); Cloudflare and OVH: official schemas of their APIs, no real account; never on separate physical machines |
-| **Mail** | Postfix + Dovecot + OpenDKIM, Exim + Dovecot, Rspamd, ClamAV (EICAR file), Roundcube, SOGo and Stalwart with real sending and IMAP reading | Zimbra never installed (“Validation in progress”); Stalwart replayed on Debian 12 only; a reliable mail server needs a public IP, reverse DNS and open ports (cannot be checked here) |
+| **Mail** | Postfix + Dovecot + OpenDKIM, Exim + Dovecot, Rspamd, ClamAV (EICAR file), Roundcube, SOGo and Stalwart with real sending and IMAP reading | Stalwart replayed on Debian 12 only; a reliable mail server needs a public IP, reverse DNS and open ports (cannot be checked here) |
 | **Databases** | Real MariaDB, MySQL, Percona Server and PostgreSQL; MariaDB and PostgreSQL replication and Galera cluster between real instances in network namespaces | Never between two physical machines; Oracle MySQL and Percona replication not supported |
 | **Backups** | restic to folder, REST, SFTP, WebDAV, SMB and S3 (official MinIO), rclone (S3, SFTP, WebDAV), Borg 1.2.8 and rsync through a real `sshd`, ToutPanel Backup (Debian 12 virtual machine) | No real Amazon S3 or Backblaze B2 account (B2: S3 API against an emulator); rsync and Borg never to a real remote server; Borg 2.x not tried |
-| **Applications (CMS)** | 746 catalogue applications installed by the panel's real service then checked over HTTP: 412 installed and responding, 114 with the installation wizard served, 89 failures, 131 not testable here | The other 334 do not carry the “Validated” badge in the panel (“Validation in progress”) |
+| **Applications (CMS)** | <!--c:panel_total-->746<!--/c--> catalogue applications installed by the panel's real service then checked over HTTP: <!--c:val_valide-->491<!--/c--> installed and responding, <!--c:val_assistant-->101<!--/c--> with the installation wizard served, <!--c:val_echec-->36<!--/c--> failures, <!--c:val_nt-->118<!--/c--> not testable here | The other <!--c:val_other-->255<!--/c--> do not carry the “Validated” badge in the panel (“Validation in progress”) |
 | **Marketplace** | 2,391 modules, 1,770 of them “Stable”: 63 real (themes in a real panel), 96 official (the provider's official software, image or emulator), 1,611 contract (fake server built from the official specification) | “Stable · contract” = no real account; 621 modules not promoted (beta or generated from the documentation, never tried with the real service) |
 | **Payment, SSO, 2FA** | Stripe against the official `stripe-mock`; PayPal against the official OpenAPI schema; SSO against OpenLDAP, SimpleSAMLphp and Authelia; WebAuthn with a Chromium virtual authenticator | No real Stripe or PayPal account, no production identity provider, no physical security key |
 | **High availability** | DNS cluster and database cluster (rows above) | VRRP floating IP, GlusterFS, NFS and Dovecot replication: never tried between two real machines |
@@ -472,7 +472,7 @@ These screenshots are in English where the screen exists in that language (`scre
 | ![DNS](screenshots/dns.webp)<br>**DNS**: BIND zones or providers, templates, DNSSEC, cluster | ![SSL certificates](screenshots/certs.webp)<br>**Certificates**: validity, issuer, renewal, panel certificate |
 | ![Mail server](screenshots/en/mail.webp)<br>**Mail server**: Postfix, Dovecot, OpenDKIM, ports and tabs | ![Webmail](screenshots/webmail.webp)<br>**Webmail**: Roundcube or SnappyMail installed in one click |
 | ![Databases](screenshots/en/databases.webp)<br>**Databases**: MariaDB, PostgreSQL, MongoDB, SQLite, Redis | ![Files](screenshots/files.webp)<br>**Files**: editor, archives, trash, permissions, disk usage |
-| ![CMS](screenshots/cms.webp)<br>**CMS › Install**: 735 verified CMS and applications, search, filters, "ready" badge | ![Installation sheet](screenshots/cms-app.webp)<br>**CMS sheet**: checked requirements, version choice, target site, database |
+| ![CMS](screenshots/cms.webp)<br>**CMS › Install**: <!--c:pub_verified-->592<!--/c--> verified CMS and applications, search, filters, "ready" badge | ![Installation sheet](screenshots/cms-app.webp)<br>**CMS sheet**: checked requirements, version choice, target site, database |
 | ![CMS installations](screenshots/cms-installed.webp)<br>**CMS › Installations**: versions, available updates, backup, cloning | ![WAF › Engine](screenshots/waf-engine.webp)<br>**WAF › Engine**: ToutWAF recommended, built-in WAF, BunkerWeb, SafeLine |
 | ![Terminal](screenshots/terminal.webp)<br>**Terminal**: interactive bash / PowerShell shell in the browser | ![Applications](screenshots/apps.webp)<br>**Applications**: WordPress, Joomla, Drupal, PrestaShop, Nextcloud… |
 | ![Store](screenshots/software.webp)<br>**Store**: server software, modules and themes in one click | ![Security](screenshots/en/security.webp)<br>**Security**: recommendations, firewall, anti-DDoS, Fail2ban |
@@ -760,7 +760,7 @@ One password source at a time (two options are refused before any change). With 
 | `--db` | `mariadb` (`:10.6`, `:10.11`, `:11.4`, `:11.8`), `mysql` (`:8.4`, `:9.7`), `percona` (`:8.0`, `:8.4`), `postgresql` (`:13` to `:18`), `none` |
 | `--accel` | `opcache`, `jit`, `apcu`, `redis`, `memcached`, `fastcgi-cache`, `varnish`, `brotli`, `zstd`, `http3`, `ioncube` |
 | `--ftp` | `builtin`, `pureftpd`, `proftpd`, `vsftpd`, `sftp`, `none` |
-| `--mail` | `postfix`, `postfix-clamav`, `postfix-light`, `exim`, `relay`, `none` |
+| `--mail` | `postfix`, `postfix-clamav`, `postfix-light`, `exim`, `stalwart`, `modoboa`, `mailcow`, `relay`, `none` |
 | `--dns` | `bind`, `powerdns`, `knot`, `external`, `none` |
 | `--security` | `firewall`, `fail2ban`, `modsecurity`, `clamav`, `toutwaf` |
 | `--runtime` / `--tools` | `nodejs`, `python`, `go`, `ruby`, `java`, `docker` / `certbot`, `git`, `composer`, `phpmyadmin`, `adminer`, `restic`, `goaccess` |
@@ -999,7 +999,7 @@ toutpanel diag list|run|fix|report|runs  Diagnostic (--category, --profile, --js
 toutpanel cron list|add|del|run|backend  scheduled tasks and scheduler (internal, systemd timers, cron)
 toutpanel backup list|run|restore|encryption|decrypt|extract|restore-server
 toutpanel dns engine [NAME] | mail engine [NAME]   DNS / mail engine (with --dry-run and --rollback)
-toutpanel update [--check] [--channel stable|dev|custom] [--rollback]
+toutpanel update [--check] [--channel stable|dev] [--rollback]
 toutpanel node enroll [--master URL] | status
 toutpanel licence status|activate KEY|deactivate|refresh
 toutpanel site|account|db|mail|dns|ftp|task …   business commands (--json)
@@ -1013,7 +1013,6 @@ Full reference (in French): [Command line](https://toutpanel.com/docs/reference/
 |---|---|---|---|
 | **stable** (default) | latest published version, `vX.Y.Z` tag on the [`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main) branch | `install.sh` | Updates › Panel or `toutpanel update` |
 | **dev** | [`dev`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/dev) branch: unreleased changes, not guaranteed | `install.sh --channel dev` | `toutpanel update --channel stable` to go back |
-| **custom** | repository, branch or tag of your choice | `TOUTPANEL_REPO=… install.sh --branch …` | `toutpanel update --channel custom --repo URL --branch NAME` |
 ## Known limitations
 
 To be transparent about what is less covered. Details per feature are in the [sections](#features) and in the table [What is tested for real, simulated or untested](#what-is-tested-for-real-simulated-or-untested).

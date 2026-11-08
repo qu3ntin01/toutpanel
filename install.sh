@@ -23,10 +23,10 @@
 #  ask / sans option dans un terminal = question ; sans terminal ou avec --yes : « plus tard », SAUF le port HTTPS du panel, ouvert (lui seul, par
 #  « toutpanel firewall open-panel ») si un pare-feu ACTIF le ferme : jamais d'activation d'un pare-feu arrêté. Une mise à jour ne modifie JAMAIS le pare-feu.
 #
-#  Mise à jour du système : avant d'installer le moindre paquet (étape « st_sysupdate », après la détection de la distribution), les paquets déjà présents sont
+#  Mise à jour du système : avant d'installer le moindre paquet ou de mettre le panel à jour (étape « st_sysupdate », après la détection de la distribution), les paquets déjà présents sont
 #  mis à jour sans question et SANS redémarrer (dnf upgrade --refresh, apt-get upgrade, zypper up, pacman -Syu, apk upgrade) ; un redémarrage nécessaire est seulement
 #  signalé (récapitulatif, --result-json). Un échec ou un délai dépassé est un avertissement, jamais une erreur. --skip-system-update ou TOUTPANEL_SKIP_SYSTEM_UPDATE=1
-#  l'évitent ; une mise à jour du panel (--update) n'y touche pas. Journal : /var/log/toutpanel-system-update.log. Windows n'est pas concerné.
+#  l'évitent ; elle a aussi lieu avant une mise à jour du panel (--update). Journal : /var/log/toutpanel-system-update.log. Windows n'est pas concerné.
 #  Console locale : --console-menu auto|on|off (TOUTPANEL_CONSOLE_MENU). Appelle « toutpanel console install » : bannière avant connexion (URL du panel, état), mise à jour
 #  automatique, menu texte « toutpanel menu » ouvert après la connexion de root sur la console (tty1, port série). auto (défaut) = sur une machine qui a une console
 #  (pas dans un conteneur) ; on = toujours ; off = rien. Facultatif, jamais bloquant (un échec n'arrête pas l'installation), sans effet sur --result-json ni les codes
@@ -3149,16 +3149,16 @@ nl|h_ftp|FTP-engine: builtin, pureftpd, proftpd, vsftpd, sftp of none
 ru|h_ftp|FTP-сервер: builtin, pureftpd, proftpd, vsftpd, sftp или none
 zh|h_ftp|FTP 引擎：builtin、pureftpd、proftpd、vsftpd、sftp 或 none
 ar|h_ftp|محرك FTP: builtin أو pureftpd أو proftpd أو vsftpd أو sftp أو none
-en|h_mail_engine|mail server of the stack: postfix, postfix-clamav, postfix-light, exim, relay or none; without a value: legacy mail installation (see below)
-fr|h_mail_engine|serveur de courrier de la pile : postfix, postfix-clamav, postfix-light, exim, relay ou none ; sans valeur : installation du courrier historique (voir plus bas)
-de|h_mail_engine|Mailserver des Stacks: postfix, postfix-clamav, postfix-light, exim, relay oder none; ohne Wert: bisherige Mail-Installation (siehe unten)
-es|h_mail_engine|servidor de correo de la pila: postfix, postfix-clamav, postfix-light, exim, relay o none; sin valor: instalación de correo tradicional (véase abajo)
-it|h_mail_engine|server di posta dello stack: postfix, postfix-clamav, postfix-light, exim, relay o none; senza valore: installazione di posta tradizionale (vedere sotto)
-pt|h_mail_engine|servidor de correio da pilha: postfix, postfix-clamav, postfix-light, exim, relay ou none; sem valor: instalação de correio tradicional (ver abaixo)
-nl|h_mail_engine|mailserver van de stack: postfix, postfix-clamav, postfix-light, exim, relay of none; zonder waarde: de oorspronkelijke mailinstallatie (zie hieronder)
-ru|h_mail_engine|почтовый сервер стека: postfix, postfix-clamav, postfix-light, exim, relay или none; без значения: прежняя установка почты (см. ниже)
-zh|h_mail_engine|软件栈的邮件服务器：postfix、postfix-clamav、postfix-light、exim、relay 或 none；不带值：沿用旧的邮件安装方式（见下）
-ar|h_mail_engine|خادم البريد في الحزمة: postfix أو postfix-clamav أو postfix-light أو exim أو relay أو none؛ دون قيمة: تثبيت البريد التقليدي (انظر أدناه)
+en|h_mail_engine|mail server of the stack: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay or none; without a value: legacy mail installation (see below)
+fr|h_mail_engine|serveur de courrier de la pile : postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay ou none ; sans valeur : installation du courrier historique (voir plus bas)
+de|h_mail_engine|Mailserver des Stacks: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay oder none; ohne Wert: bisherige Mail-Installation (siehe unten)
+es|h_mail_engine|servidor de correo de la pila: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay o none; sin valor: instalación de correo tradicional (véase abajo)
+it|h_mail_engine|server di posta dello stack: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay o none; senza valore: installazione di posta tradizionale (vedere sotto)
+pt|h_mail_engine|servidor de correio da pilha: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay ou none; sem valor: instalação de correio tradicional (ver abaixo)
+nl|h_mail_engine|mailserver van de stack: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay of none; zonder waarde: de oorspronkelijke mailinstallatie (zie hieronder)
+ru|h_mail_engine|почтовый сервер стека: postfix, postfix-clamav, postfix-light, exim, stalwart, mailcow, modoboa, mailu, mox, iredmail, relay или none; без значения: прежняя установка почты (см. ниже)
+zh|h_mail_engine|软件栈的邮件服务器：postfix、postfix-clamav、postfix-light、exim、stalwart、mailcow、modoboa、mailu、mox、iredmail、relay 或 none；不带值：沿用旧的邮件安装方式（见下）
+ar|h_mail_engine|خادم البريد في الحزمة: postfix أو postfix-clamav أو postfix-light أو exim أو stalwart أو mailcow أو modoboa أو mailu أو mox أو iredmail أو relay أو none؛ دون قيمة: تثبيت البريد التقليدي (انظر أدناه)
 en|h_dns|DNS engine: bind, powerdns, knot, external or none
 fr|h_dns|moteur DNS : bind, powerdns, knot, external ou none
 de|h_dns|DNS-Engine: bind, powerdns, knot, external oder none
@@ -4919,16 +4919,16 @@ nl|lbl_sysupdate|Systeemupdate
 ru|lbl_sysupdate|Обновление системы
 zh|lbl_sysupdate|系统更新
 ar|lbl_sysupdate|تحديث النظام
-en|dry_sysupdate_run|yes, before the installation (non-interactive, no reboot)
-fr|dry_sysupdate_run|oui, avant l'installation (non interactive, sans redémarrage)
-de|dry_sysupdate_run|ja, vor der Installation (nicht interaktiv, ohne Neustart)
-es|dry_sysupdate_run|sí, antes de la instalación (sin preguntas, sin reiniciar)
-it|dry_sysupdate_run|sì, prima dell'installazione (non interattivo, senza riavvio)
-pt|dry_sysupdate_run|sim, antes da instalação (sem perguntas, sem reiniciar)
-nl|dry_sysupdate_run|ja, vóór de installatie (niet-interactief, zonder herstart)
-ru|dry_sysupdate_run|да, перед установкой (без вопросов, без перезагрузки)
-zh|dry_sysupdate_run|是，安装之前（非交互式，不重启）
-ar|dry_sysupdate_run|نعم، قبل التثبيت (دون أسئلة ودون إعادة تشغيل)
+en|dry_sysupdate_run|yes, before the installation or the update (non-interactive, no reboot)
+fr|dry_sysupdate_run|oui, avant l'installation ou la mise à jour (sans question, sans redémarrage)
+de|dry_sysupdate_run|ja, vor der Installation oder dem Update (nicht interaktiv, ohne Neustart)
+es|dry_sysupdate_run|sí, antes de la instalación o la actualización (sin preguntas, sin reiniciar)
+it|dry_sysupdate_run|sì, prima dell'installazione o dell'aggiornamento (senza domande, senza riavvio)
+pt|dry_sysupdate_run|sim, antes da instalação ou da atualização (sem perguntas, sem reiniciar)
+nl|dry_sysupdate_run|ja, vóór de installatie of de update (zonder vragen, zonder herstart)
+ru|dry_sysupdate_run|да, перед установкой или обновлением (без вопросов, без перезагрузки)
+zh|dry_sysupdate_run|是，在安装或更新之前（无需交互，不重启）
+ar|dry_sysupdate_run|نعم، قبل التثبيت أو التحديث (دون أسئلة ودون إعادة تشغيل)
 en|dry_sysupdate_skip|no (--skip-system-update)
 fr|dry_sysupdate_skip|non (--skip-system-update)
 de|dry_sysupdate_skip|nein (--skip-system-update)
@@ -4939,16 +4939,16 @@ nl|dry_sysupdate_skip|nee (--skip-system-update)
 ru|dry_sysupdate_skip|нет (--skip-system-update)
 zh|dry_sysupdate_skip|否（--skip-system-update）
 ar|dry_sysupdate_skip|لا (--skip-system-update)
-en|dry_sysupdate_na|no (not for a panel update)
-fr|dry_sysupdate_na|non (pas pour une mise à jour du panel)
-de|dry_sysupdate_na|nein (nicht bei einer Panel-Aktualisierung)
-es|dry_sysupdate_na|no (no en una actualización del panel)
-it|dry_sysupdate_na|no (non per un aggiornamento del pannello)
-pt|dry_sysupdate_na|não (não numa atualização do painel)
-nl|dry_sysupdate_na|nee (niet bij een paneelupdate)
-ru|dry_sysupdate_na|нет (не при обновлении панели)
-zh|dry_sysupdate_na|否（面板更新时不执行）
-ar|dry_sysupdate_na|لا (ليس عند تحديث اللوحة)
+en|dry_sysupdate_na|no (system family not recognised)
+fr|dry_sysupdate_na|non (famille de système non reconnue)
+de|dry_sysupdate_na|nein (Systemfamilie nicht erkannt)
+es|dry_sysupdate_na|no (familia de sistema no reconocida)
+it|dry_sysupdate_na|no (famiglia di sistema non riconosciuta)
+pt|dry_sysupdate_na|não (família de sistema não reconhecida)
+nl|dry_sysupdate_na|nee (systeemfamilie niet herkend)
+ru|dry_sysupdate_na|нет (семейство системы не распознано)
+zh|dry_sysupdate_na|否（未识别的系统类别）
+ar|dry_sysupdate_na|لا (عائلة النظام غير معروفة)
 en|setup_link_title|Setup link (24 h, single use):
 fr|setup_link_title|Lien de configuration (24 h, usage unique) :
 de|setup_link_title|Konfigurationslink (24 Std., einmalig):
@@ -6304,7 +6304,7 @@ _VALUE_OPTS=" --result-json --port --https-port --home --stack --waf --master --
 # option dont la valeur manque : message traduit (sinon « set -u » s'arrêterait sans explication)
 _need() { if [[ $# -lt 2 ]]; then say opt_needs_value "$1"; exit 1; fi; }
 # --mail seul ou --mail MOTEUR (obsolète, ignoré) : la valeur éventuelle est un moteur de courrier du composeur de pile
-_MAIL_ENGINES="postfix postfix-clamav postfix-light exim relay none"
+_MAIL_ENGINES="postfix postfix-clamav postfix-light exim stalwart mailcow modoboa mailu mox iredmail relay none"   # = identifiants courts du catalogue de la pile (scripts/check_installer_options.py le vérifie)
 
 while [[ $# -gt 0 ]]; do
   case "$1" in --waf-*=*) set -- "${1%%=*}" "${1#*=}" "${@:2}";; esac   # --waf-console=URL : même chose que --waf-console URL
@@ -6330,10 +6330,10 @@ while [[ $# -gt 0 ]]; do
     # options de pile OBSOLÈTES : acceptées (automatisations existantes, ToutWAF), ignorées, avertissement traduit plus bas (voir « Pile logicielle » en tête)
     --stack|--profile|--web|--php|--php-default|--php-ext|--db|--accel|--ftp|--dns|--security|--runtime|--tools|--install-mode|--roles|--stack-file) _need "$@"; _dep_add "$1" "" "$2"; shift 2;;
     --php-fallback|--redis|--postgres|--no-tuning|--accept-litespeed-license|--php-dry) _dep_add "$1"; shift;;
-    --mail=*) _dep_add --mail; shift;;
-    --mail)   # --mail seul ou --mail MOTEUR : la valeur éventuelle est consommée (elle ne doit pas être prise pour une autre option)
-      if [[ $# -gt 1 && " $_MAIL_ENGINES " == *" $2 "* ]]; then shift 2; else shift; fi
-      _dep_add --mail;;
+    --mail=*) if [[ " $_MAIL_ENGINES " == *" ${1#--mail=} "* ]]; then _dep_add --mail "" "${1#--mail=}"; else _dep_add --mail; fi; shift;;
+    --mail)   # --mail seul ou --mail MOTEUR : la valeur éventuelle est consommée (elle ne doit pas être prise pour une autre option) ; un moteur connu est repris tel quel
+      # dans la commande de remplacement (« --mail stalwart » n'est plus présenté comme « --mail postfix ») et dans stack.mail.requested de --result-json
+      if [[ $# -gt 1 && " $_MAIL_ENGINES " == *" $2 "* ]]; then _dep_add --mail "" "$2"; shift 2; else _dep_add --mail; shift; fi;;
     --waf) _need "$@"; WAF="$2"; shift 2;;
     --no-builtin-waf) WAF_BUILTIN=0; shift;;
     --builtin-waf) WAF_BUILTIN=1; shift;;
@@ -6509,7 +6509,7 @@ _dep_use() {   # option obsolète -> commande qui la remplace (affichée dans l'
   case "$1" in
     --stack) printf 'toutpanel stack apply --profile NAME';;
     --postgres) printf 'toutpanel stack apply --db postgresql';;
-    --mail) printf 'toutpanel stack apply --mail postfix';;
+    --mail) _me="${DEP_VAL[--mail]:-postfix}"; [[ " $_MAIL_ENGINES " == *" $_me "* ]] || _me=postfix; printf 'toutpanel stack apply --mail %s' "$_me";;
     --php-fallback) printf 'toutpanel stack plan --php VERSION';;
     --php-dry) printf 'toutpanel stack plan';;
     "--waf "*) printf 'toutpanel waf install %s' "${1#--waf }";;
@@ -7842,10 +7842,10 @@ pass_src_code() {
 # les paquets déjà présents sont mis à jour de façon NON interactive (aucune question, fichiers de configuration locaux conservés) et SANS redémarrage
 # (ni de la machine ni de services : needrestart en mode liste). Un redémarrage nécessaire est seulement SIGNALÉ (REBOOT_REQUIRED, avertissement, récapitulatif,
 # --result-json). Un échec ou un délai dépassé est un avertissement : l'installation continue avec les paquets présents. Journal : /var/log/toutpanel-system-update.log.
-# --skip-system-update (ou TOUTPANEL_SKIP_SYSTEM_UPDATE=1) évite l'étape ; une mise à jour du panel (--update) ne touche jamais aux paquets du système.
+# --skip-system-update (ou TOUTPANEL_SKIP_SYSTEM_UPDATE=1) évite l'étape ; elle a lieu aussi avant une mise à jour du panel (--update).
 # ------------------------------------------------------------------------------
 # BEGIN SYSTEM UPDATE
-sysupdate_enabled() { [[ $SKIP_SYSTEM_UPDATE -eq 0 && $UPDATE -eq 0 && -n "${FAMILY:-}" ]]; }
+sysupdate_enabled() { [[ $SKIP_SYSTEM_UPDATE -eq 0 && -n "${FAMILY:-}" ]]; }
 # commandes de la famille, une par ligne (mots séparés par des espaces, aucun métacaractère du shell)
 sysupdate_commands() {
   case "$FAMILY" in
@@ -8226,6 +8226,7 @@ if [[ $UNINSTALL -eq 1 ]]; then
   # base du panel : retirée de MariaDB (le serveur reste) seulement si son dump est dans l'archive ; sinon elle reste, et la réinstallation ne l'écrase jamais
   if [[ "${DB_DUMP_OK:-0}" -eq 1 && -x "$HOME_DIR/venv/bin/toutpanel" ]]; then TOUTPANEL_HOME="$HOME_DIR" "$HOME_DIR/venv/bin/toutpanel" db drop --yes >/dev/null 2>&1 || true; fi
   rm -f /usr/local/bin/toutpanel
+  rm -rf /usr/local/lib/toutpanel   # scripts internes du panel (APCu : tp-apcu.php) ; ce dossier n'appartient qu'au panel
   rm -f /var/log/toutpanel-system-update.log   # journal de la mise à jour du système (étape de l installateur et page Mises à jour)
   # Debian en fin de vie basculé sur archive.debian.org (apt_archive_fallback) : les sources RESTENT sur l'archive (rétablir les anciens miroirs casserait apt) et
   # le réglage « Check-Valid-Until » dont elles ont besoin est gardé sous un nom neutre ; le fichier « 99toutpanel-archive » du panel, lui, disparaît.
@@ -9291,11 +9292,9 @@ case "$SUPPORT" in
 esac
 
 # ------------------------------------------------------------------------------
-# Mise à jour du système (paquets déjà présents, sans redémarrage) : AVANT l'installation de tout paquet ; jamais bloquante
-if [[ $UPDATE -eq 0 ]]; then
-  step st_sysupdate
-  sysupdate_run
-fi
+# Mise à jour du système (paquets déjà présents, sans redémarrage) : AVANT l'installation de tout paquet, et aussi avant une mise à jour du panel (--update) ; jamais bloquante
+step st_sysupdate
+sysupdate_run
 
 # ------------------------------------------------------------------------------
 step st_deps

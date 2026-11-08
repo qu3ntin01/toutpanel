@@ -67,7 +67,7 @@ Aan het einde toont het script de URL van het paneel (met de **geheime ingang**)
 | **Databases** | MariaDB, MySQL (distributie, of 8.4 / 9.x van Oracle), Percona Server, PostgreSQL, MongoDB, SQLite, Redis / Memcached per account |
 | **FTP, DNS, mail** | FTP: ingebouwd, Pure-FTPd, ProFTPD, vsftpd, alleen SFTP · DNS: BIND, PowerDNS, Knot · mail: Postfix + Dovecot, Exim · telkens één engine tegelijk, omschakelen met terugdraaien · webmail Roundcube, SnappyMail, SOGo |
 | **Firewall en beveiliging** | beheerde firewall (nftables, ufw, firewalld, CSF, iptables) **of upstream**, vergrendelingsbeveiliging; Fail2ban; ingebouwde WAF, ModSecurity, ToutWAF; antimalware; isolatie van accounts (**gedeeltelijk equivalent** van CageFS) |
-| **CMS** | 746 CMS'en en applicaties in de catalogus (735 geverifieerd: 689 gratis, 46 commercieel), versie naar keuze, gevolgde installaties en updates |
+| **CMS** | <!--c:pub-->592<!--/c--> CMS'en en applicaties in de catalogus (<!--c:pub_verified-->592<!--/c--> geverifieerd: <!--c:pub_free-->591<!--/c--> gratis, <!--c:pub_paid-->1<!--/c--> commercieel), versie naar keuze, gevolgde installaties en updates |
 | **Interface** | **interface in 10 talen**, 13 lichte / donkere thema's (**Horizon** standaard), vrije accentkleur, **16 begeleide assistenten**, **Diagnose met 844 controles**, toegankelijkheid gericht op WCAG 2.1 AA (**niet geaudit**) |
 | **Documentatie** | geschreven in het Frans; vertaald naar het Engels, Duits, Spaans, Italiaans, Nederlands, Portugees, Russisch, Chinees en Arabisch: de 138 pagina's bestaan in elk van deze 9 talen en zijn op 6 november 2026 actueel ten opzichte van de Franse bron; de gegenereerde referentiepagina's laten nog niet vertaalde meldingen in het Frans |
 | **Installatieprogramma's** | `install.sh` en `install.ps1` in 10 talen (standaard Engels, `--lang` / `--fr`…, `TOUTPANEL_LANG`, taal van het systeem), installatie van alleen het paneel (de stack volgt met `toutpanel stack`), firewallopties, specifieke versie (`--version`), [installatieassistent](https://toutpanel.com/installation-assistant) die de opdracht genereert |
@@ -242,7 +242,7 @@ Het plan volgt de **20 secties** van een referentiekader voor een compleet hosti
 
 ### 9. Applicaties en deployment
 
-- **Installatieprogramma met één klik**: catalogus van **746 CMS'en en applicaties** (zie [CMS](#cms)), waaronder WordPress, Joomla, Drupal, PrestaShop, Nextcloud, Laravel, Symfony, Matomo, Dolibarr, Moodle, phpBB, MediaWiki, Ghost.
+- **Installatieprogramma met één klik**: catalogus van **<!--c:pub-->592<!--/c--> CMS'en en applicaties** (zie [CMS](#cms)), waaronder WordPress, Joomla, Drupal, PrestaShop, Nextcloud, Laravel, Symfony, Matomo, Dolibarr, Moodle, phpBB, MediaWiki, Ghost.
 - **WP Toolkit**: wp-cli, updates van de core, van plug-ins en van thema's, hardening, klonen, **detectie van kwetsbare installaties** (Wordfence Intelligence-feed), kritieke waarschuwing.
 - **Git-deployment**: clone en update (HTTPS met token of SSH met deploy key per site), branch, tag of commit, **ondertekende GitHub- / GitLab-webhooks**, **post-deploymentscripts**, geplande verversing, **atomaire deployment** (`releases/`, `shared/`, link `current`, terugdraaien).
 - **Composer, npm, pip** gestart vanuit een site (whitelist `install` / `ci` / `update`, onder de gebruiker van het account).
@@ -399,7 +399,7 @@ Het plan volgt de **20 secties** van een referentiekader voor een compleet hosti
 
 #### CMS
 
-- **CMS-pagina**: catalogus van **746 CMS'en en webapplicaties**, waarvan **735 geverifieerd** (bron van de versies bevraagd, downloadURL gecontroleerd): **689 gratis** en **46 commercieel**; zoeken, filters per categorie, type (PHP, Node.js, Python, Go, Java, .NET, statisch) en distributie, label "gereed" of "ontbrekende vereisten".
+- **CMS-pagina**: catalogus van **<!--c:pub-->592<!--/c--> CMS'en en webapplicaties**, waarvan **<!--c:pub_verified-->592<!--/c--> geverifieerd** (bron van de versies bevraagd, downloadURL gecontroleerd): **<!--c:pub_free-->591<!--/c--> gratis** en **<!--c:pub_paid-->1<!--/c--> commercieel**; zoeken, filters per categorie, type (PHP, Node.js, Python, Go, Java, .NET, statisch) en distributie, label "gereed" of "ontbrekende vereisten".
 - **Keuze van de versie**: standaard de laatste stabiele, alle gepubliceerde versies (pre-releases op verzoek); fiche met geverifieerde vereisten, bestaande of nieuwe site, submap, automatisch aangemaakte database, beheerdersaccount en taal, live opvolging.
 - **Gecentraliseerde installaties**: detectie op alle sites (ook buiten het paneel), geïnstalleerde versie en laatste versie, banner met updates; **back-up**, **update** met voorafgaande back-up en terugdraaien, **Alles bijwerken**, **klonen**, opnieuw installeren, verwijderen, logboek, automatische minor-updates per installatie.
 - **Commerciële software**: fiche met uitgever, richtprijs en aankoopinks; installatie vanuit het **door de uitgever geleverde pakket** (upload, pad of privé-URL) en zijn licentiesleutel.
@@ -427,10 +427,10 @@ Deze sectie vat samen, op basis van de herhaalbare rapporten in `scripts/lab/rep
 | **Gemeenschappelijke licentie ToutPanel + ToutWAF** | Code van de licentiesite op een wegwerpdatabase en een echte ToutWAF 0.4.3-dev: gratis Free+-sleutel geactiveerd, plan door beide producten herkend, één enkel activeringsaccount | Productie-licentieserver, echte sleutel, betaalde pakketten: niet getest |
 | **Certificaten** | Pebble (HTTP-01, DNS-01 met BIND, EAB, vernieuwing, intrekking); echte Let's Encrypt (staging) tot en met de validatie (account, bestelling, uitdaging geweigerd omdat de naam niet van ons is) | Geen volledige uitgifte bij een publieke autoriteit (een bereikbare publieke naam is nodig); ZeroSSL: twee rapporten spreken elkaar tegen over het aanmaken van het account (EAB), dus niet vastgesteld; Buypass verwijderd, de dienst is stopgezet |
 | **DNS** | Echte BIND, PowerDNS en Knot; PowerDNS-API tegen een echte PowerDNS; cluster van 2 tot 4 servers (TSIG, DNSSEC) met echte daemons in netwerknaamruimten, daarna op een Debian 12-virtuele machine | Route 53: emulator (moto); Cloudflare en OVH: officiële schema's van hun API's, geen echt account; nooit op afzonderlijke fysieke machines |
-| **Mail** | Postfix + Dovecot + OpenDKIM, Exim + Dovecot, Rspamd, ClamAV (EICAR-bestand), Roundcube, SOGo en Stalwart met echt verzenden en IMAP-lezen | Zimbra nooit geïnstalleerd („Validatie bezig”); Stalwart alleen onder Debian 12 herhaald; een betrouwbare mailserver vereist een publiek IP, reverse DNS en open poorten (hier niet controleerbaar) |
+| **Mail** | Postfix + Dovecot + OpenDKIM, Exim + Dovecot, Rspamd, ClamAV (EICAR-bestand), Roundcube, SOGo en Stalwart met echt verzenden en IMAP-lezen | Stalwart alleen onder Debian 12 herhaald; een betrouwbare mailserver vereist een publiek IP, reverse DNS en open poorten (hier niet controleerbaar) |
 | **Databases** | Echte MariaDB, MySQL, Percona Server en PostgreSQL; replicatie van MariaDB en PostgreSQL en Galera-cluster tussen echte instanties in netwerknaamruimten | Nooit tussen twee fysieke machines; replicatie van Oracle MySQL en Percona niet ondersteund |
 | **Back-ups** | restic naar map, REST, SFTP, WebDAV, SMB en S3 (officiële MinIO), rclone (S3, SFTP, WebDAV), Borg 1.2.8 en rsync via een echte `sshd`, ToutPanel Backup (Debian 12-virtuele machine) | Geen echt Amazon S3- of Backblaze B2-account (B2: S3-API tegen een emulator); rsync en Borg nooit naar een echte externe server; Borg 2.x niet getest |
-| **Applicaties (CMS)** | 746 applicaties uit de catalogus door de echte dienst van het paneel geïnstalleerd en via HTTP gecontroleerd: 412 geïnstalleerd en antwoordend, 114 met bereikbare installatiewizard, 89 mislukt, 131 hier niet testbaar | De overige 334 dragen in het paneel niet de badge „Gevalideerd” („Validatie bezig”) |
+| **Applicaties (CMS)** | <!--c:panel_total-->746<!--/c--> applicaties uit de catalogus door de echte dienst van het paneel geïnstalleerd en via HTTP gecontroleerd: <!--c:val_valide-->491<!--/c--> geïnstalleerd en antwoordend, <!--c:val_assistant-->101<!--/c--> met bereikbare installatiewizard, <!--c:val_echec-->36<!--/c--> mislukt, <!--c:val_nt-->118<!--/c--> hier niet testbaar | De overige <!--c:val_other-->255<!--/c--> dragen in het paneel niet de badge „Gevalideerd” („Validatie bezig”) |
 | **Marketplace** | 2391 modules, waarvan 1770 „Stabiel”: 63 echt (thema's in een echt paneel), 96 officieel (officiële software, image of emulator van de leverancier), 1611 contract (nepserver gebouwd uit de officiële specificatie) | „Stabiel · contract” = geen echt account; 621 modules niet gepromoveerd (bèta of gegenereerd uit de documentatie, nooit met de echte dienst uitgeprobeerd) |
 | **Betaling, SSO, 2FA** | Stripe tegen de officiële `stripe-mock`; PayPal tegen het officiële OpenAPI-schema; SSO tegen OpenLDAP, SimpleSAMLphp en Authelia; WebAuthn met een virtuele Chromium-authenticator | Geen echt Stripe- of PayPal-account, geen productie-identiteitsprovider, geen fysieke beveiligingssleutel |
 | **Hoge beschikbaarheid** | DNS-cluster en databasecluster (rijen hierboven) | VRRP-zwevend IP, GlusterFS, NFS en Dovecot-replicatie: nooit tussen twee echte machines getest |
@@ -473,7 +473,7 @@ De 13 belangrijkste schermen staan hieronder in het Nederlands (`screenshots/nl/
 | ![DNS](screenshots/dns.webp)<br>**DNS**: BIND-zones of providers, sjablonen, DNSSEC, cluster | ![SSL-certificaten](screenshots/certs.webp)<br>**Certificaten**: geldigheid, uitgever, verlenging, certificaat van het paneel |
 | ![Mailserver](screenshots/nl/mail.webp)<br>**Mailserver**: Postfix, Dovecot, OpenDKIM, poorten en tabbladen | ![Webmail](screenshots/webmail.webp)<br>**Webmail**: Roundcube of SnappyMail met één klik geïnstalleerd |
 | ![Databases](screenshots/nl/databases.webp)<br>**Databases**: MariaDB, PostgreSQL, MongoDB, SQLite, Redis | ![Bestanden](screenshots/files.webp)<br>**Bestanden**: editor, archieven, prullenbak, rechten, gebruik |
-| ![CMS](screenshots/cms.webp)<br>**CMS › Installeren**: 735 geverifieerde CMS'en en applicaties, zoeken, filters, label "gereed" | ![Installatiefiche](screenshots/cms-app.webp)<br>**Fiche van een CMS**: geverifieerde vereisten, keuze van de versie, doelsite, database |
+| ![CMS](screenshots/cms.webp)<br>**CMS › Installeren**: <!--c:pub_verified-->592<!--/c--> geverifieerde CMS'en en applicaties, zoeken, filters, label "gereed" | ![Installatiefiche](screenshots/cms-app.webp)<br>**Fiche van een CMS**: geverifieerde vereisten, keuze van de versie, doelsite, database |
 | ![CMS-installaties](screenshots/cms-installed.webp)<br>**CMS › Installaties**: versies, beschikbare updates, back-up, klonen | ![WAF › Engine](screenshots/waf-engine.webp)<br>**WAF › Engine**: ToutWAF aanbevolen, ingebouwde WAF, BunkerWeb, SafeLine |
 | ![Terminal](screenshots/terminal.webp)<br>**Terminal**: interactieve bash- / PowerShell-shell in de browser | ![Applicaties](screenshots/apps.webp)<br>**Applicaties**: WordPress, Joomla, Drupal, PrestaShop, Nextcloud… |
 | ![Store](screenshots/software.webp)<br>**Store**: serversoftware, modules en thema's met één klik | ![Beveiliging](screenshots/nl/security.webp)<br>**Beveiliging**: aanbevelingen, firewall, anti-DDoS, Fail2ban |
@@ -762,7 +762,7 @@ Er geldt telkens één wachtwoordbron (twee opties worden vóór elke wijziging 
 | `--db` | `mariadb` (`:10.6`, `:10.11`, `:11.4`, `:11.8`), `mysql` (`:8.4`, `:9.7`), `percona` (`:8.0`, `:8.4`), `postgresql` (`:13` tot `:18`), `none` |
 | `--accel` | `opcache`, `jit`, `apcu`, `redis`, `memcached`, `fastcgi-cache`, `varnish`, `brotli`, `zstd`, `http3`, `ioncube` |
 | `--ftp` | `builtin`, `pureftpd`, `proftpd`, `vsftpd`, `sftp`, `none` |
-| `--mail` | `postfix`, `postfix-clamav`, `postfix-light`, `exim`, `relay`, `none` |
+| `--mail` | `postfix`, `postfix-clamav`, `postfix-light`, `exim`, `stalwart`, `modoboa`, `mailcow`, `relay`, `none` |
 | `--dns` | `bind`, `powerdns`, `knot`, `external`, `none` |
 | `--security` | `firewall`, `fail2ban`, `modsecurity`, `clamav`, `toutwaf` |
 | `--runtime` / `--tools` | `nodejs`, `python`, `go`, `ruby`, `java`, `docker` / `certbot`, `git`, `composer`, `phpmyadmin`, `adminer`, `restic`, `goaccess` |
@@ -1004,7 +1004,7 @@ toutpanel diag list|run|fix|report|runs  Diagnose (--category, --profile, --json
 toutpanel cron list|add|del|run|backend  geplande taken en planner (intern, systemd-timers, cron)
 toutpanel backup list|run|restore|encryption|decrypt|extract|restore-server
 toutpanel dns engine [NAAM] | mail engine [NAAM]   DNS- / mail-engine (met --dry-run en --rollback)
-toutpanel update [--check] [--channel stable|dev|custom] [--rollback]
+toutpanel update [--check] [--channel stable|dev] [--rollback]
 toutpanel node enroll [--master URL] | status
 toutpanel licence status|activate SLEUTEL|deactivate|refresh
 toutpanel site|account|db|mail|dns|ftp|task …   bedrijfsopdrachten (--json)
@@ -1018,7 +1018,6 @@ Volledige referentie: [Opdrachtregel](https://toutpanel.com/docs/reference/cli/)
 |---|---|---|---|
 | **stable** (standaard) | laatst gepubliceerde versie, tag `vX.Y.Z` op de branch [`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main) | `install.sh` | Updates › Paneel of `toutpanel update` |
 | **dev** | branch [`dev`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/dev): nog niet gepubliceerde nieuwigheden, niet gegarandeerd | `install.sh --channel dev` | `toutpanel update --channel stable` om terug te keren |
-| **aangepast** | repository, branch of tag naar keuze | `TOUTPANEL_REPO=… install.sh --branch …` | `toutpanel update --channel custom --repo URL --branch NAAM` |
 
 ## Bekende beperkingen
 
