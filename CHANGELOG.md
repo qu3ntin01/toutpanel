@@ -6,6 +6,19 @@ Toutes les évolutions notables de ToutPanel sont consignées dans ce fichier. L
 avant une mise à jour (page **Mises à jour → Panel**).
 Une version suivie de « (canal dev) » dans son titre est publiée sur le canal développeur et n'est pas encore étiquetée stable.
 
+## [0.7.7] - 2026-11-09 (canal dev)
+
+### Modifié
+
+- **Installeur : la mise à jour des paquets du système a désormais lieu aussi avant une mise à jour du panel** (`install.sh --update`), sans question et sans redémarrage ; elle avait déjà lieu avant l'installation. `--skip-system-update` (ou `TOUTPANEL_SKIP_SYSTEM_UPDATE=1`) l'évite ; un échec reste un avertissement.
+- **Moteurs de courrier : Mailu, Modoboa et iRedMail passent « stable »**, chacun avec un rapport d'essai réel (`scripts/lab/reports/` : Mailu sur Ubuntu 24.04 avec Docker 56/56, Modoboa sur Debian 12 56/56, iRedMail sur Debian 12 52/52). Mailcow reste « En cours de validation » (essai bloqué par la machine d'essai). Treize défauts du code corrigés par ces essais (dont un Dovecot du panel resté actif à côté de celui de Modoboa, une clé DKIM refusée par OpenDKIM, le port 465 jamais ouvert, une base `vmail` jamais créée par iRedMail sur MariaDB 11).
+- **Applications : l'installation depuis Git honore `extract_dir`** (neuf applications servaient le dépôt entier, donc la page par défaut) ; catalogue publié : 592 applications, dont 491 validées et 101 avec assistant d'installation servi.
+
+### Ajouté
+
+- **Assistants d'installation rejoués dans Chromium** : 133 applications traitées, 40 validées de plus.
+- **Preuves en machine virtuelle sur AlmaLinux 10.2 (SELinux enforcing)** et corrections correspondantes (retrait de `/usr/local/lib/toutpanel` à la désinstallation, ProFTPD conservé avec les réglages FTP).
+
 ## [0.7.6] - 2026-11-07 (canal dev)
 
 ### Modifié
