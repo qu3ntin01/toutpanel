@@ -6,7 +6,25 @@ Toutes les évolutions notables de ToutPanel sont consignées dans ce fichier. L
 avant une mise à jour (page **Mises à jour → Panel**).
 Une version suivie de « (canal dev) » dans son titre est publiée sur le canal développeur et n'est pas encore étiquetée stable.
 
-## [0.7.7] - 2026-11-09 (canal dev)
+## [0.7.9] - 2026-11-09 (canal dev)
+
+### Sécurité
+
+- **Plus aucun administrateur créé en silence** (incident : après une mise à jour, le compte `admin` est apparu à la place du compte d'origine). `toutpanel info`, `run` et `passwd` ne fabriquent plus d'administrateur par défaut quand ils lisent une table d'utilisateurs vide : ils refusent avec un message clair. Seul `toutpanel init` sur un répertoire vierge crée le premier compte. Un fichier de réglage de la base (`db.json`) illisible ou corrompu arrête le panel et la ligne de commande avec un message, au lieu de retomber sur une base SQLite vide ; un fichier SQLite absent sur une machine qui porte des traces d'installation n'est plus recréé vide, et une migration ne crée plus de base MariaDB vide sans base d'origine (`TOUTPANEL_ALLOW_EMPTY_DB=1` force une base neuve volontaire).
+
+### Ajouté
+
+- **`toutpanel passwd --user NOM`** : vise un compte précis (par défaut l'administrateur local le plus ancien, jamais un compte technique comme `toutwaf`), affiche le compte modifié et lève le verrouillage de connexion.
+- **`toutpanel user list` / `user find` / `user restore NOM --from FICHIER`** et **`toutpanel unlock [--user NOM]`** : diagnostic en lecture seule, récupération d'un compte perdu, levée du verrouillage anti-force brute. Documentation : page Dépannage, « compte perdu ».
+- Le menu console SSH vise le même compte que `passwd`.
+
+## [0.7.8] - 2026-11-09
+
+### Corrigé
+
+- **Liaison ToutWAF : « Tester le lien » examine le jeton réellement remis à ToutWAF** (et non plus le jeton désigné de liaison) quand aucun jeton n'est précisé : un jeton remis aux droits insuffisants n'est plus annoncé « ok ». Essai réel de la liaison (ToutPanel 0.7.7 stable et ToutWAF 0.5.2 en conteneurs Debian 12) : jeton remis avec courrier et DNS, lecture et écriture du courrier depuis ToutWAF, `/api/system/overview` en 200, refus `403 scope_missing`, réparation d'un ancien jeton limité par `toutpanel token upgrade`, synchronisation et enrôlement antivirus sans application WAF (rapport `scripts/lab/reports/liaison-toutwaf-2026-11-09.md`).
+
+## [0.7.7] - 2026-11-09
 
 ### Modifié
 
@@ -19,7 +37,7 @@ Une version suivie de « (canal dev) » dans son titre est publiée sur le canal
 - **Assistants d'installation rejoués dans Chromium** : 133 applications traitées, 40 validées de plus.
 - **Preuves en machine virtuelle sur AlmaLinux 10.2 (SELinux enforcing)** et corrections correspondantes (retrait de `/usr/local/lib/toutpanel` à la désinstallation, ProFTPD conservé avec les réglages FTP).
 
-## [0.7.6] - 2026-11-07 (canal dev)
+## [0.7.6] - 2026-11-07
 
 ### Modifié
 
