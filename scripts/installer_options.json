@@ -116,6 +116,14 @@
       "title_key": "hs_waf"
     },
     {
+      "id": "restore",
+      "label": {
+        "en": "Disaster recovery",
+        "fr": "Reprise après sinistre"
+      },
+      "title_key": "hs_restore"
+    },
+    {
       "id": "misc",
       "label": {
         "en": "Miscellaneous",
@@ -3304,24 +3312,24 @@
         {
           "value": "bunkerweb",
           "label": {
-            "en": "BunkerWeb (Docker): deprecated, ignored; use toutpanel waf install bunkerweb",
-            "fr": "BunkerWeb (Docker) : obsolète, ignoré ; utilisez toutpanel waf install bunkerweb"
+            "en": "BunkerWeb (Docker): no longer supported, ignored; ToutWAF is the only compatible WAF, use toutpanel waf install toutwaf",
+            "fr": "BunkerWeb (Docker) : plus pris en charge, ignoré ; ToutWAF est le seul WAF compatible, utilisez toutpanel waf install toutwaf"
           },
           "deprecated": true,
           "deprecated_since": "0.5.7",
           "deprecated_behavior": "ignored",
-          "deprecated_use": "toutpanel waf install bunkerweb"
+          "deprecated_use": "toutpanel waf install toutwaf"
         },
         {
           "value": "safeline",
           "label": {
-            "en": "SafeLine (Docker): deprecated, ignored; use toutpanel waf install safeline",
-            "fr": "SafeLine (Docker) : obsolète, ignoré ; utilisez toutpanel waf install safeline"
+            "en": "SafeLine (Docker): no longer supported, ignored; ToutWAF is the only compatible WAF, use toutpanel waf install toutwaf",
+            "fr": "SafeLine (Docker) : plus pris en charge, ignoré ; ToutWAF est le seul WAF compatible, utilisez toutpanel waf install toutwaf"
           },
           "deprecated": true,
           "deprecated_since": "0.5.7",
           "deprecated_behavior": "ignored",
-          "deprecated_use": "toutpanel waf install safeline"
+          "deprecated_use": "toutpanel waf install toutwaf"
         },
         {
           "value": "none",
@@ -4264,6 +4272,342 @@
       "advanced": true,
       "example": "--console-menu off",
       "windows_refused": false
+    },
+    {
+      "id": "restore-from",
+      "long": "--restore-from",
+      "aliases": [],
+      "windows_name": null,
+      "env": null,
+      "type": "string",
+      "value_name": "SOURCE",
+      "value_optional": false,
+      "values": null,
+      "pattern": null,
+      "default": null,
+      "default_note": null,
+      "section": "restore",
+      "help_key": "h_restore_from",
+      "help": null,
+      "platforms": [
+        "linux"
+      ],
+      "windows_refused": false,
+      "applies_to": [
+        "install"
+      ],
+      "requires": [],
+      "conflicts": [],
+      "env_platforms": null,
+      "sensitive": false,
+      "deprecated": false,
+      "replaced_by": null,
+      "hidden": false,
+      "advanced": true,
+      "example": "--restore-from /root/serveur_20261128_031500.zip.enc --yes",
+      "note": {
+        "en": "A local file, a folder of archives (the newest serveur_* one is used), an already-extracted folder (native archive layout: panel/, config/, www/… at its root, e.g. made by toutpanel backup extract) or an https:// address. SFTP, S3, restic, Borg and ToutPanel Backup repositories are not read by the installer. Integrity is verified before anything is written; a panel already installed is never replaced without --restore-overwrite. Exit code 5 when the recovery is not complete.",
+        "fr": "Un fichier local, un dossier d'archives (la plus récente serveur_* est retenue), un dossier déjà extrait (disposition d'une archive native : panel/, config/, www/… à sa racine, par exemple obtenu par toutpanel backup extract) ou une adresse https://. Les dépôts SFTP, S3, restic, Borg et ToutPanel Backup ne sont pas lus par l'installeur. L'intégrité est vérifiée avant toute écriture ; un panel déjà installé n'est jamais remplacé sans --restore-overwrite. Code de sortie 5 si la reprise n'est pas complète."
+      }
+    },
+    {
+      "id": "restore-passphrase-file",
+      "long": "--restore-passphrase-file",
+      "aliases": [],
+      "windows_name": null,
+      "env": null,
+      "type": "string",
+      "value_name": "FILE",
+      "value_optional": false,
+      "values": null,
+      "pattern": null,
+      "default": null,
+      "default_note": null,
+      "section": "restore",
+      "help_key": "h_restore_passphrase_file",
+      "help": null,
+      "platforms": [
+        "linux"
+      ],
+      "windows_refused": false,
+      "applies_to": [
+        "install"
+      ],
+      "requires": [
+        {
+          "option": "restore-from"
+        }
+      ],
+      "conflicts": [],
+      "env_platforms": null,
+      "sensitive": false,
+      "deprecated": false,
+      "replaced_by": null,
+      "hidden": false,
+      "advanced": true,
+      "example": "--restore-from /root/serveur.zip.enc --restore-passphrase-file /root/backup.pass --yes"
+    },
+    {
+      "id": "restore-passphrase",
+      "long": "--restore-passphrase",
+      "aliases": [],
+      "windows_name": null,
+      "env": "TOUTPANEL_RESTORE_PASSPHRASE",
+      "type": "string",
+      "value_name": "PASSPHRASE",
+      "value_optional": false,
+      "values": null,
+      "pattern": null,
+      "default": null,
+      "default_note": null,
+      "section": "restore",
+      "help_key": "h_restore_passphrase_env",
+      "help": {
+        "en": "never accepted as an argument (visible in ps and the shell history): use the variable TOUTPANEL_RESTORE_PASSPHRASE (kept by sudo -E) or --restore-passphrase-file",
+        "fr": "jamais acceptée en argument (visible dans ps et l'historique) : utilisez la variable TOUTPANEL_RESTORE_PASSPHRASE (conservée par sudo -E) ou --restore-passphrase-file"
+      },
+      "platforms": [
+        "linux"
+      ],
+      "windows_refused": false,
+      "applies_to": [
+        "install"
+      ],
+      "requires": [
+        {
+          "option": "restore-from"
+        }
+      ],
+      "conflicts": [],
+      "env_platforms": null,
+      "sensitive": true,
+      "deprecated": false,
+      "replaced_by": null,
+      "hidden": true,
+      "advanced": false,
+      "example": null
+    },
+    {
+      "id": "restore-sha256",
+      "long": "--restore-sha256",
+      "aliases": [],
+      "windows_name": null,
+      "env": null,
+      "type": "string",
+      "value_name": "HEX",
+      "value_optional": false,
+      "values": null,
+      "pattern": "^(sha256:)?[0-9A-Fa-f]{64}$",
+      "default": null,
+      "default_note": null,
+      "section": "restore",
+      "help_key": "h_restore_sha256",
+      "help": null,
+      "platforms": [
+        "linux"
+      ],
+      "windows_refused": false,
+      "applies_to": [
+        "install"
+      ],
+      "requires": [
+        {
+          "option": "restore-from"
+        }
+      ],
+      "conflicts": [],
+      "env_platforms": null,
+      "sensitive": false,
+      "deprecated": false,
+      "replaced_by": null,
+      "hidden": false,
+      "advanced": true,
+      "example": "--restore-from https://exemple.test/serveur.zip.enc --restore-sha256 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef --yes"
+    },
+    {
+      "id": "restore-sections",
+      "long": "--restore-sections",
+      "aliases": [],
+      "windows_name": null,
+      "env": null,
+      "type": "string",
+      "value_name": "LIST",
+      "value_optional": false,
+      "values": null,
+      "pattern": null,
+      "default": null,
+      "default_note": null,
+      "section": "restore",
+      "help_key": "h_restore_sections",
+      "help": null,
+      "platforms": [
+        "linux"
+      ],
+      "windows_refused": false,
+      "applies_to": [
+        "install"
+      ],
+      "requires": [
+        {
+          "option": "restore-from"
+        }
+      ],
+      "conflicts": [],
+      "env_platforms": null,
+      "sensitive": false,
+      "deprecated": false,
+      "replaced_by": null,
+      "hidden": false,
+      "advanced": true,
+      "example": "--restore-from /root/serveur.zip.enc --restore-sections panel,sites,databases --yes"
+    },
+    {
+      "id": "restore-rewrite-dns",
+      "long": "--restore-rewrite-dns",
+      "aliases": [],
+      "windows_name": null,
+      "env": null,
+      "type": "string",
+      "value_name": "OLD=NEW",
+      "value_optional": false,
+      "values": null,
+      "pattern": null,
+      "default": null,
+      "default_note": null,
+      "section": "restore",
+      "help_key": "h_restore_rewrite_dns",
+      "help": null,
+      "platforms": [
+        "linux"
+      ],
+      "windows_refused": false,
+      "applies_to": [
+        "install"
+      ],
+      "requires": [
+        {
+          "option": "restore-from"
+        }
+      ],
+      "conflicts": [],
+      "env_platforms": null,
+      "sensitive": false,
+      "deprecated": false,
+      "replaced_by": null,
+      "hidden": false,
+      "advanced": true,
+      "example": "--restore-from /root/serveur.zip.enc --restore-rewrite-dns 203.0.113.10=198.51.100.7 --yes"
+    },
+    {
+      "id": "restore-no-stack",
+      "long": "--restore-no-stack",
+      "aliases": [],
+      "windows_name": null,
+      "env": null,
+      "type": "bool",
+      "value_name": null,
+      "value_optional": false,
+      "values": null,
+      "pattern": null,
+      "default": null,
+      "default_note": null,
+      "section": "restore",
+      "help_key": "h_restore_no_stack",
+      "help": null,
+      "platforms": [
+        "linux"
+      ],
+      "windows_refused": false,
+      "applies_to": [
+        "install"
+      ],
+      "requires": [
+        {
+          "option": "restore-from"
+        }
+      ],
+      "conflicts": [],
+      "env_platforms": null,
+      "sensitive": false,
+      "deprecated": false,
+      "replaced_by": null,
+      "hidden": false,
+      "advanced": true,
+      "example": "--restore-from /root/serveur.zip.enc --restore-no-stack --yes"
+    },
+    {
+      "id": "restore-overwrite",
+      "long": "--restore-overwrite",
+      "aliases": [],
+      "windows_name": null,
+      "env": null,
+      "type": "bool",
+      "value_name": null,
+      "value_optional": false,
+      "values": null,
+      "pattern": null,
+      "default": null,
+      "default_note": null,
+      "section": "restore",
+      "help_key": "h_restore_overwrite",
+      "help": null,
+      "platforms": [
+        "linux"
+      ],
+      "windows_refused": false,
+      "applies_to": [
+        "install"
+      ],
+      "requires": [
+        {
+          "option": "restore-from"
+        }
+      ],
+      "conflicts": [],
+      "env_platforms": null,
+      "sensitive": false,
+      "deprecated": false,
+      "replaced_by": null,
+      "hidden": false,
+      "advanced": true,
+      "example": "--restore-from /root/serveur.zip.enc --restore-overwrite --yes"
+    },
+    {
+      "id": "restore-dry-run",
+      "long": "--restore-dry-run",
+      "aliases": [],
+      "windows_name": null,
+      "env": null,
+      "type": "bool",
+      "value_name": null,
+      "value_optional": false,
+      "values": null,
+      "pattern": null,
+      "default": null,
+      "default_note": null,
+      "section": "restore",
+      "help_key": "h_restore_dry_run",
+      "help": null,
+      "platforms": [
+        "linux"
+      ],
+      "windows_refused": false,
+      "applies_to": [
+        "install"
+      ],
+      "requires": [
+        {
+          "option": "restore-from"
+        }
+      ],
+      "conflicts": [],
+      "env_platforms": null,
+      "sensitive": false,
+      "deprecated": false,
+      "replaced_by": null,
+      "hidden": false,
+      "advanced": true,
+      "example": "--restore-from /root/serveur.zip.enc --restore-dry-run"
     },
     {
       "id": "result-json",

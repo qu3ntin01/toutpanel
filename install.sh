@@ -24,8 +24,8 @@ set -euo pipefail
 if [[ $- == *x* ]]; then
   { set +x; } 2>/dev/null
   _xt_keep=1
-  if [[ -n "${TOUTPANEL_PASSWORD:-}" || -n "${TOUTPANEL_WAF_TOKEN:-}" ]]; then _xt_keep=0; fi
-  for _xa in "$@"; do case "$_xa" in --password|--password=*|--password-file|--password-file=*|--password-stdin|--waf-token-file|--waf-token-file=*|--waf-token-stdin) _xt_keep=0;; esac; done
+  if [[ -n "${TOUTPANEL_PASSWORD:-}" || -n "${TOUTPANEL_WAF_TOKEN:-}" || -n "${TOUTPANEL_RESTORE_PASSPHRASE:-}" ]]; then _xt_keep=0; fi
+  for _xa in "$@"; do case "$_xa" in --password|--password=*|--password-file|--password-file=*|--password-stdin|--waf-token-file|--waf-token-file=*|--waf-token-stdin|--restore-from|--restore-from=*|--restore-passphrase|--restore-passphrase=*|--restore-passphrase-file|--restore-passphrase-file=*) _xt_keep=0;; esac; done
   if [[ $_xt_keep -eq 1 ]]; then set -x; fi
 fi
 PASS_ENV="${TOUTPANEL_PASSWORD:-}"; PASS_ENV_SET=0; if [[ -n "$PASS_ENV" ]]; then PASS_ENV_SET=1; fi
@@ -6297,6 +6297,356 @@ nl|acl_failed|Kan %s niet beperken tot SYSTEM en Administrators (code %s): ander
 ru|acl_failed|Не удалось ограничить доступ к %s только SYSTEM и администраторам (код %s): другие локальные учётные записи могут его читать. Исправьте с помощью icacls.
 zh|acl_failed|无法将 %s 的权限限制为仅 SYSTEM 和管理员（代码 %s）：其他本地账户可能仍可读取。请使用 icacls 修复。
 ar|acl_failed|تعذّر قصر صلاحيات %s على SYSTEM والمسؤولين (الرمز %s): قد تتمكن حسابات محلية أخرى من قراءته. أصلحه باستخدام icacls.
+en|hs_restore|Disaster recovery (restore from a ToutPanel backup)
+fr|hs_restore|Reprise après sinistre (restaurer depuis une sauvegarde ToutPanel)
+de|hs_restore|Wiederherstellung nach Totalausfall (aus einer ToutPanel-Sicherung)
+es|hs_restore|Recuperación ante desastres (restaurar desde una copia de ToutPanel)
+it|hs_restore|Ripristino di emergenza (da un backup ToutPanel)
+pt|hs_restore|Recuperação de desastres (restaurar a partir de uma cópia do ToutPanel)
+nl|hs_restore|Herstel na een calamiteit (vanuit een ToutPanel-back-up)
+ru|hs_restore|Аварийное восстановление (из резервной копии ToutPanel)
+zh|hs_restore|灾难恢复（从 ToutPanel 备份还原）
+ar|hs_restore|الاسترداد بعد الكارثة (الاستعادة من نسخة ToutPanel الاحتياطية)
+en|h_restore_from|restore this server from a ToutPanel "Complete server" backup instead of a new setup (file, folder of archives, already-extracted folder, or https:// address)
+fr|h_restore_from|restaurer ce serveur depuis une sauvegarde ToutPanel « Serveur complet » au lieu d'une installation neuve (fichier, dossier d'archives, dossier déjà extrait ou adresse https://)
+de|h_restore_from|diesen Server aus einer ToutPanel-Sicherung „Kompletter Server“ wiederherstellen statt neu einzurichten (Datei, Ordner mit Archiven, bereits entpackter Ordner oder https://-Adresse)
+es|h_restore_from|restaurar este servidor desde una copia «Servidor completo» de ToutPanel en lugar de una instalación nueva (archivo, carpeta de archivos, carpeta ya extraída o dirección https://)
+it|h_restore_from|ripristinare questo server da un backup ToutPanel «Server completo» invece di una nuova installazione (file, cartella di archivi, cartella già estratta o indirizzo https://)
+pt|h_restore_from|restaurar este servidor a partir de uma cópia «Servidor completo» do ToutPanel em vez de uma instalação nova (ficheiro, pasta de arquivos, pasta já extraída ou endereço https://)
+nl|h_restore_from|deze server herstellen vanuit een ToutPanel-back-up „Volledige server” in plaats van een nieuwe installatie (bestand, map met archieven, al uitgepakte map of https://-adres)
+ru|h_restore_from|восстановить этот сервер из резервной копии ToutPanel «Полный сервер» вместо новой установки (файл, папка с архивами, уже распакованная папка или адрес https://)
+zh|h_restore_from|用 ToutPanel“完整服务器”备份还原此服务器，而非全新安装（文件、存档文件夹、已解压文件夹或 https:// 地址）
+ar|h_restore_from|استعادة هذا الخادم من نسخة ToutPanel «الخادم الكامل» بدل التثبيت الجديد (ملف أو مجلد أرشيفات أو مجلد مستخرج مسبقًا أو عنوان https://)
+en|h_restore_passphrase_file|file whose first line is the backup passphrase (chmod 600)
+fr|h_restore_passphrase_file|fichier dont la 1re ligne est la phrase secrète de la sauvegarde (chmod 600)
+de|h_restore_passphrase_file|Datei, deren erste Zeile die Passphrase der Sicherung ist (chmod 600)
+es|h_restore_passphrase_file|archivo cuya primera línea es la frase secreta de la copia (chmod 600)
+it|h_restore_passphrase_file|file la cui prima riga è la passphrase del backup (chmod 600)
+pt|h_restore_passphrase_file|ficheiro cuja primeira linha é a frase secreta da cópia (chmod 600)
+nl|h_restore_passphrase_file|bestand waarvan de eerste regel de wachtzin van de back-up is (chmod 600)
+ru|h_restore_passphrase_file|файл, первая строка которого — парольная фраза резервной копии (chmod 600)
+zh|h_restore_passphrase_file|文件的第一行为备份口令（chmod 600）
+ar|h_restore_passphrase_file|ملف سطره الأول هو عبارة مرور النسخة الاحتياطية (chmod 600)
+en|h_restore_passphrase_env|backup passphrase (keep it with sudo -E); never an argument
+fr|h_restore_passphrase_env|phrase secrète de la sauvegarde (à conserver avec sudo -E) ; jamais en argument
+de|h_restore_passphrase_env|Passphrase der Sicherung (mit sudo -E beibehalten); nie als Argument
+es|h_restore_passphrase_env|frase secreta de la copia (conservar con sudo -E); nunca como argumento
+it|h_restore_passphrase_env|passphrase del backup (da conservare con sudo -E); mai come argomento
+pt|h_restore_passphrase_env|frase secreta da cópia (manter com sudo -E); nunca como argumento
+nl|h_restore_passphrase_env|wachtzin van de back-up (behouden met sudo -E); nooit als argument
+ru|h_restore_passphrase_env|парольная фраза резервной копии (сохраняется через sudo -E); никогда не аргументом
+zh|h_restore_passphrase_env|备份口令（用 sudo -E 保留）；绝不作为参数
+ar|h_restore_passphrase_env|عبارة مرور النسخة (احتفظ بها مع sudo -E)؛ ليست وسيطًا أبدًا
+en|h_restore_sha256|expected sha256 of the archive, checked before anything is read
+fr|h_restore_sha256|empreinte sha256 attendue de l'archive, contrôlée avant toute lecture
+de|h_restore_sha256|erwarteter sha256 des Archivs, vor jedem Lesen geprüft
+es|h_restore_sha256|sha256 esperado del archivo, comprobado antes de leer nada
+it|h_restore_sha256|sha256 atteso dell'archivio, verificato prima di leggere qualsiasi cosa
+pt|h_restore_sha256|sha256 esperado do arquivo, verificado antes de ler o que quer que seja
+nl|h_restore_sha256|verwachte sha256 van het archief, gecontroleerd voordat iets gelezen wordt
+ru|h_restore_sha256|ожидаемый sha256 архива, проверяется до любого чтения
+zh|h_restore_sha256|归档的预期 sha256，在读取任何内容之前校验
+ar|h_restore_sha256|قيمة sha256 المتوقعة للأرشيف، يُتحقق منها قبل قراءة أي شيء
+en|h_restore_sections|comma-separated sections to restore (default: all the backup contains; see toutpanel reprise inspect)
+fr|h_restore_sections|sections à restaurer, séparées par des virgules (défaut : tout ce que la sauvegarde contient ; voir toutpanel reprise inspect)
+de|h_restore_sections|kommagetrennte Abschnitte zur Wiederherstellung (Standard: alles, was die Sicherung enthält; siehe toutpanel reprise inspect)
+es|h_restore_sections|secciones a restaurar, separadas por comas (por defecto: todo lo que contiene la copia; véase toutpanel reprise inspect)
+it|h_restore_sections|sezioni da ripristinare, separate da virgole (predefinito: tutto ciò che il backup contiene; vedere toutpanel reprise inspect)
+pt|h_restore_sections|secções a restaurar, separadas por vírgulas (por omissão: tudo o que a cópia contém; ver toutpanel reprise inspect)
+nl|h_restore_sections|te herstellen onderdelen, door komma's gescheiden (standaard: alles wat de back-up bevat; zie toutpanel reprise inspect)
+ru|h_restore_sections|разделы для восстановления через запятую (по умолчанию всё, что есть в копии; см. toutpanel reprise inspect)
+zh|h_restore_sections|要还原的部分，以逗号分隔（默认：备份包含的全部内容；见 toutpanel reprise inspect）
+ar|h_restore_sections|الأقسام المراد استعادتها مفصولة بفواصل (الافتراضي: كل ما تحتويه النسخة؛ راجع toutpanel reprise inspect)
+en|h_restore_rewrite_dns|rewrite the A / AAAA records of the restored zones: OLD_IP=NEW_IP (repeatable)
+fr|h_restore_rewrite_dns|réécrire les enregistrements A / AAAA des zones restaurées : ANCIENNE_IP=NOUVELLE_IP (répétable)
+de|h_restore_rewrite_dns|A-/AAAA-Einträge der wiederhergestellten Zonen umschreiben: ALTE_IP=NEUE_IP (wiederholbar)
+es|h_restore_rewrite_dns|reescribir los registros A / AAAA de las zonas restauradas: IP_ANTIGUA=IP_NUEVA (repetible)
+it|h_restore_rewrite_dns|riscrivere i record A / AAAA delle zone ripristinate: IP_VECCHIO=IP_NUOVO (ripetibile)
+pt|h_restore_rewrite_dns|reescrever os registos A / AAAA das zonas restauradas: IP_ANTIGO=IP_NOVO (repetível)
+nl|h_restore_rewrite_dns|A-/AAAA-records van de herstelde zones herschrijven: OUD_IP=NIEUW_IP (herhaalbaar)
+ru|h_restore_rewrite_dns|переписать записи A / AAAA восстановленных зон: СТАРЫЙ_IP=НОВЫЙ_IP (можно повторять)
+zh|h_restore_rewrite_dns|改写已还原区域的 A / AAAA 记录：旧IP=新IP（可重复）
+ar|h_restore_rewrite_dns|إعادة كتابة سجلات A / AAAA للمناطق المستعادة: IP_القديم=IP_الجديد (قابل للتكرار)
+en|h_restore_dry_run|simulate the recovery on an installed panel: verify and describe, write nothing
+fr|h_restore_dry_run|simuler la reprise sur un panel installé : vérifie et décrit, n'écrit rien
+de|h_restore_dry_run|Wiederherstellung auf einem installierten Panel simulieren: prüft und beschreibt, schreibt nichts
+es|h_restore_dry_run|simular la recuperación en un panel instalado: verifica y describe, no escribe nada
+it|h_restore_dry_run|simulare il ripristino su un pannello installato: verifica e descrive, non scrive nulla
+pt|h_restore_dry_run|simular a recuperação num painel instalado: verifica e descreve, não escreve nada
+nl|h_restore_dry_run|het herstel simuleren op een geïnstalleerd paneel: controleert en beschrijft, schrijft niets
+ru|h_restore_dry_run|имитировать восстановление на установленной панели: проверяет и описывает, ничего не записывает
+zh|h_restore_dry_run|在已安装的面板上模拟恢复：只验证和说明，不写入任何内容
+ar|h_restore_dry_run|محاكاة الاسترداد على لوحة مثبّتة: يتحقق ويصف دون كتابة أي شيء
+en|h_restore_overwrite|allow replacing a panel that is already configured (a safety copy is taken first)
+fr|h_restore_overwrite|autoriser le remplacement d'un panel déjà configuré (une copie de sécurité est prise avant)
+de|h_restore_overwrite|Ersetzen eines bereits konfigurierten Panels erlauben (vorher wird eine Sicherheitskopie erstellt)
+es|h_restore_overwrite|permitir reemplazar un panel ya configurado (antes se hace una copia de seguridad)
+it|h_restore_overwrite|consentire la sostituzione di un pannello già configurato (prima viene fatta una copia di sicurezza)
+pt|h_restore_overwrite|permitir substituir um painel já configurado (é feita antes uma cópia de segurança)
+nl|h_restore_overwrite|het vervangen van een al geconfigureerd paneel toestaan (eerst wordt een veiligheidskopie gemaakt)
+ru|h_restore_overwrite|разрешить замену уже настроенной панели (сначала создаётся страховочная копия)
+zh|h_restore_overwrite|允许替换已配置的面板（事先会做安全副本）
+ar|h_restore_overwrite|السماح باستبدال لوحة مهيأة مسبقًا (تؤخذ نسخة أمان أولًا)
+en|h_restore_no_stack|do not reinstall the software stack the backup attests (do it before with toutpanel stack apply)
+fr|h_restore_no_stack|ne pas réinstaller la pile logicielle que la sauvegarde atteste (à faire avant avec toutpanel stack apply)
+de|h_restore_no_stack|den von der Sicherung belegten Software-Stack nicht neu installieren (vorher mit toutpanel stack apply)
+es|h_restore_no_stack|no reinstalar la pila de software que atestigua la copia (hágalo antes con toutpanel stack apply)
+it|h_restore_no_stack|non reinstallare lo stack software attestato dal backup (farlo prima con toutpanel stack apply)
+pt|h_restore_no_stack|não reinstalar a pilha de software que a cópia atesta (fazer antes com toutpanel stack apply)
+nl|h_restore_no_stack|de softwarestack die de back-up aantoont niet opnieuw installeren (eerst met toutpanel stack apply)
+ru|h_restore_no_stack|не переустанавливать программный стек, указанный в копии (сделайте это заранее через toutpanel stack apply)
+zh|h_restore_no_stack|不重新安装备份所示的软件栈（请事先用 toutpanel stack apply 完成）
+ar|h_restore_no_stack|عدم إعادة تثبيت حزمة البرمجيات التي تثبتها النسخة (نفّذ ذلك قبلًا بـ toutpanel stack apply)
+en|restore_pass_arg_refused|The backup passphrase must never be passed as an argument (it would show in the process list and the shell history). Export TOUTPANEL_RESTORE_PASSPHRASE (keep it with sudo -E) or use --restore-passphrase-file FILE.
+fr|restore_pass_arg_refused|La phrase secrète de la sauvegarde ne doit jamais être passée en argument (elle serait visible dans la liste des processus et l'historique du shell). Exportez TOUTPANEL_RESTORE_PASSPHRASE (à conserver avec sudo -E) ou utilisez --restore-passphrase-file FICHIER.
+de|restore_pass_arg_refused|Die Passphrase der Sicherung darf nie als Argument übergeben werden (sie wäre in der Prozessliste und im Shell-Verlauf sichtbar). Exportieren Sie TOUTPANEL_RESTORE_PASSPHRASE (mit sudo -E beibehalten) oder nutzen Sie --restore-passphrase-file DATEI.
+es|restore_pass_arg_refused|La frase secreta de la copia nunca debe pasarse como argumento (sería visible en la lista de procesos y en el historial del shell). Exporte TOUTPANEL_RESTORE_PASSPHRASE (conservar con sudo -E) o use --restore-passphrase-file ARCHIVO.
+it|restore_pass_arg_refused|La passphrase del backup non deve mai essere passata come argomento (sarebbe visibile nell'elenco dei processi e nella cronologia della shell). Esportare TOUTPANEL_RESTORE_PASSPHRASE (da conservare con sudo -E) o usare --restore-passphrase-file FILE.
+pt|restore_pass_arg_refused|A frase secreta da cópia nunca deve ser passada como argumento (ficaria visível na lista de processos e no histórico da shell). Exporte TOUTPANEL_RESTORE_PASSPHRASE (manter com sudo -E) ou use --restore-passphrase-file FICHEIRO.
+nl|restore_pass_arg_refused|De wachtzin van de back-up mag nooit als argument worden doorgegeven (ze zou zichtbaar zijn in de proceslijst en de shellgeschiedenis). Exporteer TOUTPANEL_RESTORE_PASSPHRASE (behouden met sudo -E) of gebruik --restore-passphrase-file BESTAND.
+ru|restore_pass_arg_refused|Парольную фразу резервной копии нельзя передавать аргументом (она будет видна в списке процессов и истории оболочки). Экспортируйте TOUTPANEL_RESTORE_PASSPHRASE (сохраняется через sudo -E) или используйте --restore-passphrase-file ФАЙЛ.
+zh|restore_pass_arg_refused|绝不能把备份口令作为参数传递（它会出现在进程列表和 shell 历史中）。请导出 TOUTPANEL_RESTORE_PASSPHRASE（用 sudo -E 保留），或使用 --restore-passphrase-file 文件。
+ar|restore_pass_arg_refused|يجب ألا تُمرَّر عبارة مرور النسخة كوسيط أبدًا (ستظهر في قائمة العمليات وسجل الصدفة). صدّر TOUTPANEL_RESTORE_PASSPHRASE (احتفظ بها مع sudo -E) أو استخدم --restore-passphrase-file ملف.
+en|restore_needs_from|The --restore-* options need --restore-from SOURCE.
+fr|restore_needs_from|Les options --restore-* demandent --restore-from SOURCE.
+de|restore_needs_from|Die Optionen --restore-* benötigen --restore-from QUELLE.
+es|restore_needs_from|Las opciones --restore-* requieren --restore-from ORIGEN.
+it|restore_needs_from|Le opzioni --restore-* richiedono --restore-from ORIGINE.
+pt|restore_needs_from|As opções --restore-* exigem --restore-from ORIGEM.
+nl|restore_needs_from|De opties --restore-* vereisen --restore-from BRON.
+ru|restore_needs_from|Параметры --restore-* требуют --restore-from ИСТОЧНИК.
+zh|restore_needs_from|--restore-* 选项需要 --restore-from 来源。
+ar|restore_needs_from|تتطلب الخيارات --restore-* وجود --restore-from المصدر.
+en|restore_conflict|--restore-from cannot be combined with --update, --reinstall, --uninstall or --node: it restores a NEW server.
+fr|restore_conflict|--restore-from ne se combine pas avec --update, --reinstall, --uninstall ni --node : il restaure un serveur NEUF.
+de|restore_conflict|--restore-from lässt sich nicht mit --update, --reinstall, --uninstall oder --node kombinieren: es stellt einen NEUEN Server wieder her.
+es|restore_conflict|--restore-from no se combina con --update, --reinstall, --uninstall ni --node: restaura un servidor NUEVO.
+it|restore_conflict|--restore-from non si combina con --update, --reinstall, --uninstall né --node: ripristina un server NUOVO.
+pt|restore_conflict|--restore-from não se combina com --update, --reinstall, --uninstall nem --node: restaura um servidor NOVO.
+nl|restore_conflict|--restore-from kan niet worden gecombineerd met --update, --reinstall, --uninstall of --node: het herstelt een NIEUWE server.
+ru|restore_conflict|--restore-from нельзя сочетать с --update, --reinstall, --uninstall и --node: он восстанавливает НОВЫЙ сервер.
+zh|restore_conflict|--restore-from 不能与 --update、--reinstall、--uninstall 或 --node 同时使用：它还原的是一台全新服务器。
+ar|restore_conflict|لا يمكن الجمع بين --restore-from و--update أو --reinstall أو --uninstall أو --node: فهو يستعيد خادمًا جديدًا.
+en|restore_bad_source|Backup source not found: %s
+fr|restore_bad_source|Source de sauvegarde introuvable : %s
+de|restore_bad_source|Sicherungsquelle nicht gefunden: %s
+es|restore_bad_source|Origen de la copia no encontrado: %s
+it|restore_bad_source|Origine del backup non trovata: %s
+pt|restore_bad_source|Origem da cópia não encontrada: %s
+nl|restore_bad_source|Back-upbron niet gevonden: %s
+ru|restore_bad_source|Источник резервной копии не найден: %s
+zh|restore_bad_source|找不到备份来源：%s
+ar|restore_bad_source|مصدر النسخة الاحتياطية غير موجود: %s
+en|restore_bad_scheme|Unsupported backup source: only a local path or an https:// address is accepted (SFTP, S3, ToutPanel Backup: see the disaster recovery guide).
+fr|restore_bad_scheme|Source de sauvegarde non prise en charge : seuls un chemin local ou une adresse https:// sont acceptés (SFTP, S3, ToutPanel Backup : voir le guide de reprise après sinistre).
+de|restore_bad_scheme|Nicht unterstützte Sicherungsquelle: nur ein lokaler Pfad oder eine https://-Adresse ist erlaubt (SFTP, S3, ToutPanel Backup: siehe Leitfaden zur Wiederherstellung nach Totalausfall).
+es|restore_bad_scheme|Origen de copia no admitido: solo se acepta una ruta local o una dirección https:// (SFTP, S3, ToutPanel Backup: véase la guía de recuperación ante desastres).
+it|restore_bad_scheme|Origine del backup non supportata: sono accettati solo un percorso locale o un indirizzo https:// (SFTP, S3, ToutPanel Backup: vedere la guida al ripristino di emergenza).
+pt|restore_bad_scheme|Origem da cópia não suportada: só se aceita um caminho local ou um endereço https:// (SFTP, S3, ToutPanel Backup: ver o guia de recuperação de desastres).
+nl|restore_bad_scheme|Niet-ondersteunde back-upbron: alleen een lokaal pad of een https://-adres wordt geaccepteerd (SFTP, S3, ToutPanel Backup: zie de gids voor herstel na een calamiteit).
+ru|restore_bad_scheme|Источник копии не поддерживается: принимается только локальный путь или адрес https:// (SFTP, S3, ToutPanel Backup: см. руководство по аварийному восстановлению).
+zh|restore_bad_scheme|不支持的备份来源：仅接受本地路径或 https:// 地址（SFTP、S3、ToutPanel Backup：见灾难恢复指南）。
+ar|restore_bad_scheme|مصدر النسخة غير مدعوم: يُقبل مسار محلي أو عنوان https:// فقط (SFTP وS3 وToutPanel Backup: راجع دليل الاسترداد بعد الكارثة).
+en|restore_pass_file_bad|Backup passphrase file unreadable or empty: %s
+fr|restore_pass_file_bad|Fichier de phrase secrète de la sauvegarde illisible ou vide : %s
+de|restore_pass_file_bad|Passphrase-Datei der Sicherung nicht lesbar oder leer: %s
+es|restore_pass_file_bad|Archivo de frase secreta de la copia ilegible o vacío: %s
+it|restore_pass_file_bad|File della passphrase del backup illeggibile o vuoto: %s
+pt|restore_pass_file_bad|Ficheiro da frase secreta da cópia ilegível ou vazio: %s
+nl|restore_pass_file_bad|Wachtzinbestand van de back-up onleesbaar of leeg: %s
+ru|restore_pass_file_bad|Файл парольной фразы копии нечитаем или пуст: %s
+zh|restore_pass_file_bad|备份口令文件无法读取或为空：%s
+ar|restore_pass_file_bad|ملف عبارة مرور النسخة غير قابل للقراءة أو فارغ: %s
+en|restore_pass_perm|%s can be read by other accounts: run "chmod 600 %s" first.
+fr|restore_pass_perm|%s est lisible par d'autres comptes : lancez d'abord « chmod 600 %s ».
+de|restore_pass_perm|%s ist für andere Konten lesbar: führen Sie zuerst „chmod 600 %s“ aus.
+es|restore_pass_perm|%s es legible por otras cuentas: ejecute primero «chmod 600 %s».
+it|restore_pass_perm|%s è leggibile da altri account: eseguire prima «chmod 600 %s».
+pt|restore_pass_perm|%s é legível por outras contas: execute primeiro «chmod 600 %s».
+nl|restore_pass_perm|%s is leesbaar voor andere accounts: voer eerst „chmod 600 %s” uit.
+ru|restore_pass_perm|%s доступен для чтения другим учётным записям: сначала выполните «chmod 600 %s».
+zh|restore_pass_perm|%s 可被其他账户读取：请先执行“chmod 600 %s”。
+ar|restore_pass_perm|يمكن لحسابات أخرى قراءة %s: نفّذ أولًا «chmod 600 %s».
+en|restore_existing|A ToutPanel is already installed in %s: --restore-from restores a NEW server. To replace it anyway, add --restore-overwrite (a safety copy is taken first).
+fr|restore_existing|Un ToutPanel est déjà installé dans %s : --restore-from restaure un serveur NEUF. Pour le remplacer malgré tout, ajoutez --restore-overwrite (une copie de sécurité est prise avant).
+de|restore_existing|In %s ist bereits ein ToutPanel installiert: --restore-from stellt einen NEUEN Server wieder her. Zum Ersetzen trotzdem --restore-overwrite hinzufügen (vorher wird eine Sicherheitskopie erstellt).
+es|restore_existing|Ya hay un ToutPanel instalado en %s: --restore-from restaura un servidor NUEVO. Para reemplazarlo igualmente, añada --restore-overwrite (antes se hace una copia de seguridad).
+it|restore_existing|Un ToutPanel è già installato in %s: --restore-from ripristina un server NUOVO. Per sostituirlo comunque, aggiungere --restore-overwrite (prima viene fatta una copia di sicurezza).
+pt|restore_existing|Já existe um ToutPanel instalado em %s: --restore-from restaura um servidor NOVO. Para o substituir mesmo assim, adicione --restore-overwrite (é feita antes uma cópia de segurança).
+nl|restore_existing|Er is al een ToutPanel geïnstalleerd in %s: --restore-from herstelt een NIEUWE server. Om het toch te vervangen, voeg --restore-overwrite toe (eerst wordt een veiligheidskopie gemaakt).
+ru|restore_existing|В %s уже установлен ToutPanel: --restore-from восстанавливает НОВЫЙ сервер. Чтобы всё же заменить его, добавьте --restore-overwrite (сначала создаётся страховочная копия).
+zh|restore_existing|%s 中已安装 ToutPanel：--restore-from 还原的是全新服务器。若仍要替换，请加上 --restore-overwrite（事先会做安全副本）。
+ar|restore_existing|يوجد ToutPanel مثبّت في %s: يستعيد --restore-from خادمًا جديدًا. للاستبدال رغم ذلك أضف --restore-overwrite (تؤخذ نسخة أمان أولًا).
+en|restore_dry_needs_panel|--restore-dry-run needs an installed panel (it runs toutpanel reprise apply --dry-run): install first, or use the setup assistant.
+fr|restore_dry_needs_panel|--restore-dry-run demande un panel installé (il lance toutpanel reprise apply --dry-run) : installez d'abord, ou utilisez l'assistant de configuration.
+de|restore_dry_needs_panel|--restore-dry-run benötigt ein installiertes Panel (es führt toutpanel reprise apply --dry-run aus): erst installieren oder den Einrichtungsassistenten nutzen.
+es|restore_dry_needs_panel|--restore-dry-run requiere un panel instalado (ejecuta toutpanel reprise apply --dry-run): instale primero o use el asistente de configuración.
+it|restore_dry_needs_panel|--restore-dry-run richiede un pannello installato (esegue toutpanel reprise apply --dry-run): installare prima o usare la procedura guidata.
+pt|restore_dry_needs_panel|--restore-dry-run exige um painel instalado (executa toutpanel reprise apply --dry-run): instale primeiro ou use o assistente de configuração.
+nl|restore_dry_needs_panel|--restore-dry-run vereist een geïnstalleerd paneel (het voert toutpanel reprise apply --dry-run uit): installeer eerst of gebruik de configuratie-assistent.
+ru|restore_dry_needs_panel|--restore-dry-run требует установленной панели (запускает toutpanel reprise apply --dry-run): сначала установите или используйте мастер настройки.
+zh|restore_dry_needs_panel|--restore-dry-run 需要已安装的面板（它会运行 toutpanel reprise apply --dry-run）：请先安装，或使用配置向导。
+ar|restore_dry_needs_panel|يتطلب --restore-dry-run لوحة مثبّتة (يشغّل toutpanel reprise apply --dry-run): ثبّت أولًا أو استخدم معالج الإعداد.
+en|m_restore|Disaster recovery from a ToutPanel backup
+fr|m_restore|Reprise après sinistre depuis une sauvegarde ToutPanel
+de|m_restore|Wiederherstellung nach Totalausfall aus einer ToutPanel-Sicherung
+es|m_restore|Recuperación ante desastres desde una copia de ToutPanel
+it|m_restore|Ripristino di emergenza da un backup ToutPanel
+pt|m_restore|Recuperação de desastres a partir de uma cópia do ToutPanel
+nl|m_restore|Herstel na een calamiteit vanuit een ToutPanel-back-up
+ru|m_restore|Аварийное восстановление из резервной копии ToutPanel
+zh|m_restore|从 ToutPanel 备份进行灾难恢复
+ar|m_restore|الاسترداد بعد الكارثة من نسخة ToutPanel الاحتياطية
+en|m_restore_d|restore the panel, sites, databases, DNS and mail on this new server
+fr|m_restore_d|restaure le panel, les sites, les bases, le DNS et le courrier sur ce serveur neuf
+de|m_restore_d|stellt Panel, Sites, Datenbanken, DNS und Mail auf diesem neuen Server wieder her
+es|m_restore_d|restaura el panel, los sitios, las bases, el DNS y el correo en este servidor nuevo
+it|m_restore_d|ripristina pannello, siti, database, DNS e posta su questo nuovo server
+pt|m_restore_d|restaura o painel, os sites, as bases, o DNS e o correio neste servidor novo
+nl|m_restore_d|herstelt paneel, sites, databases, DNS en mail op deze nieuwe server
+ru|m_restore_d|восстанавливает панель, сайты, базы, DNS и почту на этом новом сервере
+zh|m_restore_d|在这台新服务器上还原面板、站点、数据库、DNS 和邮件
+ar|m_restore_d|يستعيد اللوحة والمواقع وقواعد البيانات وDNS والبريد على هذا الخادم الجديد
+en|restore_ask_source|Backup (file, folder or https:// address):
+fr|restore_ask_source|Sauvegarde (fichier, dossier ou adresse https://) :
+de|restore_ask_source|Sicherung (Datei, Ordner oder https://-Adresse):
+es|restore_ask_source|Copia (archivo, carpeta o dirección https://):
+it|restore_ask_source|Backup (file, cartella o indirizzo https://):
+pt|restore_ask_source|Cópia (ficheiro, pasta ou endereço https://):
+nl|restore_ask_source|Back-up (bestand, map of https://-adres):
+ru|restore_ask_source|Резервная копия (файл, папка или адрес https://):
+zh|restore_ask_source|备份（文件、文件夹或 https:// 地址）：
+ar|restore_ask_source|النسخة الاحتياطية (ملف أو مجلد أو عنوان https://):
+en|restore_ask_pass|Backup passphrase (empty if the archive is not encrypted):
+fr|restore_ask_pass|Phrase secrète de la sauvegarde (vide si l'archive n'est pas chiffrée) :
+de|restore_ask_pass|Passphrase der Sicherung (leer, wenn das Archiv nicht verschlüsselt ist):
+es|restore_ask_pass|Frase secreta de la copia (vacía si el archivo no está cifrado):
+it|restore_ask_pass|Passphrase del backup (vuota se l'archivio non è cifrato):
+pt|restore_ask_pass|Frase secreta da cópia (vazia se o arquivo não estiver cifrado):
+nl|restore_ask_pass|Wachtzin van de back-up (leeg als het archief niet versleuteld is):
+ru|restore_ask_pass|Парольная фраза копии (пусто, если архив не зашифрован):
+zh|restore_ask_pass|备份口令（若归档未加密则留空）：
+ar|restore_ask_pass|عبارة مرور النسخة (فارغة إن لم يكن الأرشيف مشفّرًا):
+en|restore_ask_confirm|The panel, sites, databases and settings of this server will come from the backup. Continue? %s
+fr|restore_ask_confirm|Le panel, les sites, les bases et les réglages de ce serveur viendront de la sauvegarde. Continuer ? %s
+de|restore_ask_confirm|Panel, Sites, Datenbanken und Einstellungen dieses Servers stammen aus der Sicherung. Fortfahren? %s
+es|restore_ask_confirm|El panel, los sitios, las bases y los ajustes de este servidor vendrán de la copia. ¿Continuar? %s
+it|restore_ask_confirm|Pannello, siti, database e impostazioni di questo server proverranno dal backup. Continuare? %s
+pt|restore_ask_confirm|O painel, os sites, as bases e as definições deste servidor virão da cópia. Continuar? %s
+nl|restore_ask_confirm|Paneel, sites, databases en instellingen van deze server komen uit de back-up. Doorgaan? %s
+ru|restore_ask_confirm|Панель, сайты, базы и настройки этого сервера будут взяты из копии. Продолжить? %s
+zh|restore_ask_confirm|此服务器的面板、站点、数据库和设置将来自备份。继续？%s
+ar|restore_ask_confirm|ستأتي لوحة هذا الخادم ومواقعه وقواعده وإعداداته من النسخة الاحتياطية. المتابعة؟ %s
+en|st_restore|Disaster recovery: restoring from the backup
+fr|st_restore|Reprise après sinistre : restauration depuis la sauvegarde
+de|st_restore|Wiederherstellung nach Totalausfall: Rückspielen der Sicherung
+es|st_restore|Recuperación ante desastres: restauración desde la copia
+it|st_restore|Ripristino di emergenza: ripristino dal backup
+pt|st_restore|Recuperação de desastres: restauro a partir da cópia
+nl|st_restore|Herstel na een calamiteit: terugzetten vanuit de back-up
+ru|st_restore|Аварийное восстановление: восстановление из копии
+zh|st_restore|灾难恢复：从备份还原
+ar|st_restore|الاسترداد بعد الكارثة: الاستعادة من النسخة الاحتياطية
+en|restore_start|Restoring from %s (integrity is verified before anything is written)
+fr|restore_start|Restauration depuis %s (l'intégrité est vérifiée avant toute écriture)
+de|restore_start|Wiederherstellung aus %s (die Integrität wird vor jedem Schreiben geprüft)
+es|restore_start|Restauración desde %s (la integridad se verifica antes de escribir nada)
+it|restore_start|Ripristino da %s (l'integrità viene verificata prima di scrivere qualsiasi cosa)
+pt|restore_start|Restauro a partir de %s (a integridade é verificada antes de escrever o que quer que seja)
+nl|restore_start|Herstellen vanuit %s (de integriteit wordt gecontroleerd voordat iets wordt geschreven)
+ru|restore_start|Восстановление из %s (целостность проверяется до любой записи)
+zh|restore_start|从 %s 还原（写入任何内容之前先校验完整性）
+ar|restore_start|الاستعادة من %s (يُتحقق من السلامة قبل كتابة أي شيء)
+en|restore_done|Recovery complete: panel, sites, databases and settings restored.
+fr|restore_done|Reprise terminée : panel, sites, bases et réglages restaurés.
+de|restore_done|Wiederherstellung abgeschlossen: Panel, Sites, Datenbanken und Einstellungen wiederhergestellt.
+es|restore_done|Recuperación terminada: panel, sitios, bases y ajustes restaurados.
+it|restore_done|Ripristino completato: pannello, siti, database e impostazioni ripristinati.
+pt|restore_done|Recuperação concluída: painel, sites, bases e definições restaurados.
+nl|restore_done|Herstel voltooid: paneel, sites, databases en instellingen hersteld.
+ru|restore_done|Восстановление завершено: панель, сайты, базы и настройки восстановлены.
+zh|restore_done|恢复完成：面板、站点、数据库和设置已还原。
+ar|restore_done|اكتمل الاسترداد: استُعيدت اللوحة والمواقع وقواعد البيانات والإعدادات.
+en|restore_partial|Recovery finished with failures: the panel is restored, some steps failed. See: toutpanel reprise report
+fr|restore_partial|Reprise terminée avec des échecs : le panel est restauré, certaines étapes ont échoué. Voir : toutpanel reprise report
+de|restore_partial|Wiederherstellung mit Fehlern beendet: Das Panel ist wiederhergestellt, einige Schritte sind fehlgeschlagen. Siehe: toutpanel reprise report
+es|restore_partial|Recuperación terminada con fallos: el panel está restaurado, algunos pasos fallaron. Véase: toutpanel reprise report
+it|restore_partial|Ripristino terminato con errori: il pannello è ripristinato, alcuni passaggi sono falliti. Vedere: toutpanel reprise report
+pt|restore_partial|Recuperação concluída com falhas: o painel está restaurado, alguns passos falharam. Ver: toutpanel reprise report
+nl|restore_partial|Herstel beëindigd met fouten: het paneel is hersteld, sommige stappen zijn mislukt. Zie: toutpanel reprise report
+ru|restore_partial|Восстановление завершено с ошибками: панель восстановлена, некоторые шаги не удались. См.: toutpanel reprise report
+zh|restore_partial|恢复已结束但有失败：面板已还原，部分步骤失败。见：toutpanel reprise report
+ar|restore_partial|انتهى الاسترداد بإخفاقات: استُعيدت اللوحة وفشلت بعض الخطوات. راجع: toutpanel reprise report
+en|restore_failed_fallback|Recovery failed (the previous state was kept): a new empty panel is configured instead. Fix the cause then run: toutpanel reprise apply SOURCE --overwrite (or use the setup assistant).
+fr|restore_failed_fallback|Reprise échouée (l'état d'avant est conservé) : un panel neuf et vide est configuré à la place. Corrigez la cause puis lancez : toutpanel reprise apply SOURCE --overwrite (ou utilisez l'assistant de configuration).
+de|restore_failed_fallback|Wiederherstellung fehlgeschlagen (der vorherige Zustand blieb erhalten): stattdessen wird ein neues, leeres Panel eingerichtet. Ursache beheben, dann: toutpanel reprise apply QUELLE --overwrite (oder den Einrichtungsassistenten nutzen).
+es|restore_failed_fallback|Recuperación fallida (se conserva el estado anterior): se configura en su lugar un panel nuevo y vacío. Corrija la causa y ejecute: toutpanel reprise apply ORIGEN --overwrite (o use el asistente de configuración).
+it|restore_failed_fallback|Ripristino fallito (lo stato precedente è conservato): viene configurato invece un pannello nuovo e vuoto. Correggere la causa, poi eseguire: toutpanel reprise apply ORIGINE --overwrite (o usare la procedura guidata).
+pt|restore_failed_fallback|Recuperação falhada (o estado anterior foi mantido): é configurado em vez disso um painel novo e vazio. Corrija a causa e execute: toutpanel reprise apply ORIGEM --overwrite (ou use o assistente de configuração).
+nl|restore_failed_fallback|Herstel mislukt (de vorige toestand is bewaard): in plaats daarvan wordt een nieuw leeg paneel ingesteld. Los de oorzaak op en voer uit: toutpanel reprise apply BRON --overwrite (of gebruik de configuratie-assistent).
+ru|restore_failed_fallback|Восстановление не удалось (прежнее состояние сохранено): вместо этого настроена новая пустая панель. Устраните причину и выполните: toutpanel reprise apply ИСТОЧНИК --overwrite (или используйте мастер настройки).
+zh|restore_failed_fallback|恢复失败（已保留之前的状态）：改为配置一个全新的空面板。排除原因后运行：toutpanel reprise apply 来源 --overwrite（或使用配置向导）。
+ar|restore_failed_fallback|فشل الاسترداد (حُفظت الحالة السابقة): جرى إعداد لوحة جديدة فارغة بدلًا منها. أصلح السبب ثم نفّذ: toutpanel reprise apply المصدر --overwrite (أو استخدم معالج الإعداد).
+en|restore_failed_nofallback|Recovery failed after the panel was replaced: nothing else is changed. See: toutpanel reprise status | report | log.
+fr|restore_failed_nofallback|Reprise échouée après le remplacement du panel : rien d'autre n'est modifié. Voir : toutpanel reprise status | report | log.
+de|restore_failed_nofallback|Wiederherstellung nach dem Ersetzen des Panels fehlgeschlagen: sonst wird nichts geändert. Siehe: toutpanel reprise status | report | log.
+es|restore_failed_nofallback|Recuperación fallida tras reemplazar el panel: no se modifica nada más. Véase: toutpanel reprise status | report | log.
+it|restore_failed_nofallback|Ripristino fallito dopo la sostituzione del pannello: nient'altro viene modificato. Vedere: toutpanel reprise status | report | log.
+pt|restore_failed_nofallback|Recuperação falhada após a substituição do painel: nada mais é alterado. Ver: toutpanel reprise status | report | log.
+nl|restore_failed_nofallback|Herstel mislukt na het vervangen van het paneel: er wordt niets anders gewijzigd. Zie: toutpanel reprise status | report | log.
+ru|restore_failed_nofallback|Восстановление не удалось после замены панели: больше ничего не изменено. См.: toutpanel reprise status | report | log.
+zh|restore_failed_nofallback|面板被替换后恢复失败：不再更改其他内容。见：toutpanel reprise status | report | log。
+ar|restore_failed_nofallback|فشل الاسترداد بعد استبدال اللوحة: لا يُعدَّل أي شيء آخر. راجع: toutpanel reprise status | report | log.
+en|restore_dry_done|Simulation finished: nothing was written.
+fr|restore_dry_done|Simulation terminée : rien n'a été écrit.
+de|restore_dry_done|Simulation beendet: Es wurde nichts geschrieben.
+es|restore_dry_done|Simulación terminada: no se escribió nada.
+it|restore_dry_done|Simulazione terminata: non è stato scritto nulla.
+pt|restore_dry_done|Simulação terminada: nada foi escrito.
+nl|restore_dry_done|Simulatie beëindigd: er is niets geschreven.
+ru|restore_dry_done|Имитация завершена: ничего не записано.
+zh|restore_dry_done|模拟结束：未写入任何内容。
+ar|restore_dry_done|انتهت المحاكاة: لم يُكتب أي شيء.
+en|restore_user_note|(account from the backup)
+fr|restore_user_note|(compte de la sauvegarde)
+de|restore_user_note|(Konto aus der Sicherung)
+es|restore_user_note|(cuenta de la copia)
+it|restore_user_note|(account del backup)
+pt|restore_user_note|(conta da cópia)
+nl|restore_user_note|(account uit de back-up)
+ru|restore_user_note|(учётная запись из копии)
+zh|restore_user_note|（来自备份的账户）
+ar|restore_user_note|(حساب من النسخة الاحتياطية)
+en|restore_pass_note|the one of the restored panel
+fr|restore_pass_note|celui du panel restauré
+de|restore_pass_note|das des wiederhergestellten Panels
+es|restore_pass_note|el del panel restaurado
+it|restore_pass_note|quella del pannello ripristinato
+pt|restore_pass_note|a do painel restaurado
+nl|restore_pass_note|dat van het herstelde paneel
+ru|restore_pass_note|пароль восстановленной панели
+zh|restore_pass_note|已还原面板的密码
+ar|restore_pass_note|كلمة مرور اللوحة المستعادة
+en|restore_next|To do by hand: DNS to the new IP, certificates, ToutWAF link, licence, SSH keys. See: toutpanel reprise report
+fr|restore_next|À faire à la main : DNS vers la nouvelle IP, certificats, liaison ToutWAF, licence, clés SSH. Voir : toutpanel reprise report
+de|restore_next|Von Hand zu erledigen: DNS auf die neue IP, Zertifikate, ToutWAF-Anbindung, Lizenz, SSH-Schlüssel. Siehe: toutpanel reprise report
+es|restore_next|A hacer a mano: DNS hacia la nueva IP, certificados, enlace con ToutWAF, licencia, claves SSH. Véase: toutpanel reprise report
+it|restore_next|Da fare a mano: DNS verso il nuovo IP, certificati, collegamento a ToutWAF, licenza, chiavi SSH. Vedere: toutpanel reprise report
+pt|restore_next|A fazer à mão: DNS para o novo IP, certificados, ligação ao ToutWAF, licença, chaves SSH. Ver: toutpanel reprise report
+nl|restore_next|Handmatig te doen: DNS naar het nieuwe IP, certificaten, ToutWAF-koppeling, licentie, SSH-sleutels. Zie: toutpanel reprise report
+ru|restore_next|Вручную: DNS на новый IP, сертификаты, связь с ToutWAF, лицензия, ключи SSH. См.: toutpanel reprise report
+zh|restore_next|需手动完成：DNS 指向新 IP、证书、ToutWAF 关联、许可证、SSH 密钥。见：toutpanel reprise report
+ar|restore_next|يدويًا: DNS إلى العنوان الجديد، الشهادات، ربط ToutWAF، الترخيص، مفاتيح SSH. راجع: toutpanel reprise report
+en|restore_exit_note|Exit code 5: the recovery is not complete.
+fr|restore_exit_note|Code de sortie 5 : la reprise n'est pas complète.
+de|restore_exit_note|Exit-Code 5: Die Wiederherstellung ist nicht vollständig.
+es|restore_exit_note|Código de salida 5: la recuperación no está completa.
+it|restore_exit_note|Codice di uscita 5: il ripristino non è completo.
+pt|restore_exit_note|Código de saída 5: a recuperação não está completa.
+nl|restore_exit_note|Afsluitcode 5: het herstel is niet volledig.
+ru|restore_exit_note|Код выхода 5: восстановление не завершено полностью.
+zh|restore_exit_note|退出码 5：恢复未完整完成。
+ar|restore_exit_note|رمز الخروج 5: الاسترداد غير مكتمل.
 TP_CATALOG
 }
 msg() {
@@ -6323,6 +6673,7 @@ for _a in "$@"; do
     --lang=*) LANG_OPT="${_a#--lang=}";;
     --en|--fr|--de|--es|--it|--pt|--nl|--ru|--zh|--ar) LANG_OPT="${_a#--}";;
     --port|--https-port|--version|--home|--stack|--waf|--master|--username|--password|--entrance|--source|--branch|--channel) _prev="$_a";;
+    --restore-from|--restore-passphrase|--restore-passphrase-file|--restore-sha256|--restore-sections|--restore-rewrite-dns) _prev="$_a";;
     --waf-console|--waf-origin-ip|--waf-origin-addr|--waf-cert-mode|--waf-ssl|--waf-server-id|--waf-fingerprint|--waf-token-file|--waf-token|--password-file|--result-json) _prev="$_a";;
     --firewall|--firewall-engine|--toutpanel-repo|--offline|--console-menu|--profile|--web|--php|--php-default|--php-ext|--db|--accel|--ftp|--dns|--security|--runtime|--tools|--install-mode|--roles|--stack-file) _prev="$_a";;
   esac
@@ -6426,6 +6777,16 @@ usage() {
   printf "$o" "(TOUTPANEL_WAF_TOKEN)" "$(msg h_waf_token_env)"
   printf "$o" "--waf-token-file FILE" "$(msg h_waf_token_file)"
   printf "$o" "--waf-token-stdin" "$(msg h_waf_token_stdin)"
+  printf '\n  %s\n' "$(msg hs_restore)"
+  printf "$o" "--restore-from SOURCE" "$(msg h_restore_from)"
+  printf "$o" "(TOUTPANEL_RESTORE_PASSPHRASE)" "$(msg h_restore_passphrase_env)"
+  printf "$o" "--restore-passphrase-file FILE" "$(msg h_restore_passphrase_file)"
+  printf "$o" "--restore-sha256 HEX" "$(msg h_restore_sha256)"
+  printf "$o" "--restore-sections LIST" "$(msg h_restore_sections)"
+  printf "$o" "--restore-rewrite-dns OLD=NEW" "$(msg h_restore_rewrite_dns)"
+  printf "$o" "--restore-no-stack" "$(msg h_restore_no_stack)"
+  printf "$o" "--restore-overwrite" "$(msg h_restore_overwrite)"
+  printf "$o" "--restore-dry-run" "$(msg h_restore_dry_run)"
   printf '\n  %s\n' "$(msg hs_misc)"
   printf "$o" "--skip-system-update" "$(msg h_skip_system_update)"
   printf "$o" "--yes, -y" "$(msg h_yes)"
@@ -6521,6 +6882,9 @@ WAF_DRY=0
 WAF_STRICT=0
 WAF_WARNINGS=""
 RESULT_JSON=""
+RESTORE_FROM=""; RESTORE_OPT=0; RESTORE_PASS_FILE=""; RESTORE_SHA=""; RESTORE_SECTIONS=""; RESTORE_DRY=0; RESTORE_OVERWRITE=0; RESTORE_NO_STACK=0
+RESTORE_DNS=(); RESTORE_PASS="${TOUTPANEL_RESTORE_PASSPHRASE:-}"; RESTORE_STATE=""; RESTORE_FALLBACK=0; RESTORE_ROLLED_BACK=0
+unset TOUTPANEL_RESTORE_PASSPHRASE
 ADMIN_USER=""
 ADMIN_PASS=""
 PASS_FILE=""; PASS_FILE_SET=0
@@ -6544,7 +6908,7 @@ VERSION="${TOUTPANEL_VERSION:-}"
 LIST_VERSIONS=0
 RESOLVE_ONLY=0
 
-_VALUE_OPTS=" --result-json --port --https-port --home --stack --waf --master --username --password --password-file --entrance --source --branch --channel --version --firewall --firewall-engine --toutpanel-repo --offline --console-menu --profile --web --php --php-default --php-ext --db --accel --ftp --dns --security --runtime --tools --install-mode --roles --stack-file "
+_VALUE_OPTS=" --restore-passphrase --restore-from --restore-passphrase-file --restore-sha256 --restore-sections --restore-rewrite-dns --result-json --port --https-port --home --stack --waf --master --username --password --password-file --entrance --source --branch --channel --version --firewall --firewall-engine --toutpanel-repo --offline --console-menu --profile --web --php --php-default --php-ext --db --accel --ftp --dns --security --runtime --tools --install-mode --roles --stack-file "
 _need() { if [[ $# -lt 2 ]]; then say opt_needs_value "$1"; exit 1; fi; }
 _MAIL_ENGINES="postfix postfix-clamav postfix-light exim stalwart mailcow modoboa mailu mox iredmail relay none"
 
@@ -6593,6 +6957,15 @@ while [[ $# -gt 0 ]]; do
     --waf-token-stdin) WAF_TOKEN_STDIN=1; WAF_OPT=1; WAF_REMOTE_OPTS+=" $1"; shift;;
     --waf-strict) WAF_STRICT=1; WAF_OPT=1; WAF_REMOTE_OPTS+=" $1"; shift;;
     --waf-dry) WAF_DRY=1; shift;;
+    --restore-from) _need "$@"; RESTORE_FROM="$2"; shift 2;;
+    --restore-passphrase-file) _need "$@"; RESTORE_PASS_FILE="$2"; RESTORE_OPT=1; shift 2;;
+    --restore-passphrase) say restore_pass_arg_refused; exit 1;;
+    --restore-sha256) _need "$@"; RESTORE_SHA="$2"; RESTORE_OPT=1; shift 2;;
+    --restore-sections) _need "$@"; RESTORE_SECTIONS="$2"; RESTORE_OPT=1; shift 2;;
+    --restore-rewrite-dns) _need "$@"; RESTORE_DNS+=("$2"); RESTORE_OPT=1; shift 2;;
+    --restore-dry-run) RESTORE_DRY=1; RESTORE_OPT=1; shift;;
+    --restore-overwrite) RESTORE_OVERWRITE=1; RESTORE_OPT=1; shift;;
+    --restore-no-stack) RESTORE_NO_STACK=1; RESTORE_OPT=1; shift;;
     --result-json) _need "$@"; RESULT_JSON="$2"; shift 2;;
     --node) NODE=1; shift;;
     --master) _need "$@"; MASTER_URL="$2"; shift 2;;
@@ -6644,6 +7017,45 @@ validate_options() {
   if [[ $HOME_SET -eq 1 && "$HOME_DIR" != /* ]]; then _bad --home "$HOME_DIR" "/var/toutpanel"; fi
 }
 validate_options
+
+restore_check_source() {
+  case "$1" in
+    https://*) return 0;;
+    *://*) say restore_bad_scheme; exit 1;;
+  esac
+  if [[ ! -e "$1" && $DRY_RUN -eq 0 ]]; then say restore_bad_source "$1"; exit 1; fi
+  return 0
+}
+restore_load_pass() {
+  local f="$RESTORE_PASS_FILE" mode uid line=""
+  [[ -n "$f" && $DRY_RUN -eq 0 ]] || return 0
+  if [[ ! -r "$f" || -d "$f" ]]; then say restore_pass_file_bad "$f"; exit 1; fi
+  if [[ -f "$f" ]]; then
+    mode=$(stat -c '%a' -- "$f" 2>/dev/null || stat -f '%Lp' -- "$f" 2>/dev/null || echo 777); uid=$(stat -c '%u' -- "$f" 2>/dev/null || stat -f '%u' -- "$f" 2>/dev/null || echo -1)
+    if (( 8#$mode & 8#077 )) || [[ "$uid" != 0 && "$uid" != "$EUID" && "$uid" != "${SUDO_UID:-x}" ]]; then say restore_pass_perm "$f" "$f"; exit 1; fi
+  fi
+  IFS= read -r line < "$f" || true
+  line="${line%$'\r'}"
+  if [[ -z "$line" ]]; then say restore_pass_file_bad "$f"; exit 1; fi
+  RESTORE_PASS="$line"
+}
+restore_validate() {
+  local d
+  if [[ -z "$RESTORE_FROM" ]]; then
+    if [[ $RESTORE_OPT -eq 1 ]]; then say restore_needs_from; exit 1; fi
+    return 0
+  fi
+  if [[ $UPDATE -eq 1 || $REINSTALL -eq 1 || $UNINSTALL -eq 1 || $NODE -eq 1 || $LIST_VERSIONS -eq 1 || $RESOLVE_ONLY -eq 1 ]]; then say restore_conflict; exit 1; fi
+  restore_check_source "$RESTORE_FROM"
+  restore_load_pass
+  if [[ -n "$RESTORE_SHA" && ! "$RESTORE_SHA" =~ ^(sha256:)?[0-9A-Fa-f]{64}$ ]]; then _bad --restore-sha256 "$RESTORE_SHA" "64 hex"; fi
+  if [[ -n "$RESTORE_SECTIONS" && ! "$RESTORE_SECTIONS" =~ ^[a-z_]+(,[a-z_]+)*$ ]]; then _bad --restore-sections "$RESTORE_SECTIONS" "panel,sites,databases,mail_data,ssl,dns"; fi
+  for d in "${RESTORE_DNS[@]+"${RESTORE_DNS[@]}"}"; do
+    if [[ ! "$d" =~ ^[0-9A-Fa-f:.]+=[0-9A-Fa-f:.]+$ ]]; then _bad --restore-rewrite-dns "$d" "OLD_IP=NEW_IP"; fi
+  done
+  return 0
+}
+restore_validate
 
 WAF_STATE=""
 WAF_PINNED=""
@@ -6731,7 +7143,7 @@ _dep_use() {
     --mail) _me="${DEP_VAL[--mail]:-postfix}"; [[ " $_MAIL_ENGINES " == *" $_me "* ]] || _me=postfix; printf 'toutpanel stack apply --mail %s' "$_me";;
     --php-fallback) printf 'toutpanel stack plan --php VERSION';;
     --php-dry) printf 'toutpanel stack plan';;
-    "--waf "*) printf 'toutpanel waf install %s' "${1#--waf }";;
+    "--waf "*) case "${1#--waf }" in bunkerweb|safeline) printf 'toutpanel waf install toutwaf';; *) printf 'toutpanel waf install %s' "${1#--waf }";; esac;;
     *) printf 'toutpanel stack apply %s …' "$1";;
   esac
 }
@@ -7258,6 +7670,7 @@ write_result_json() {
      RJ_HTTPS_PORT="$([[ ${HTTPS_ON:-1} -eq 1 ]] && printf '%s' "${HTTPS_PORT:-}" || true)" \
      RJ_HOME="${HOME_DIR:-}" RJ_UP="${PANEL_UP:-1}" RJ_HOST="$(hostname 2>/dev/null || true)" RJ_WAF_REMOTE="$WAF_REMOTE" RJ_WAF_STATE="$WAF_STATE" \
      RJ_WAF_CONSOLE="$([[ $WAF_REMOTE -eq 1 ]] && waf_console_base || true)" RJ_WAF_FP="$WAF_PINNED" RJ_WAF_SID="$WAF_SERVER_ID" \
+     RJ_RESTORE_REQ="$([[ -n "$RESTORE_FROM" ]] && printf 1 || printf 0)" RJ_RESTORE_STATE="$RESTORE_STATE" RJ_RESTORE_ROLLED="$RESTORE_ROLLED_BACK" \
      RJ_WAF_CHOICE="$WAF_CHOICE" RJ_WAF_BUILTIN="$WAF_BUILTIN" RJ_WAF_CHOICE_STATE="$WAF_CHOICE_STATE" \
      RJ_WAF_STRICT="$WAF_STRICT" RJ_WAF_WARNINGS="$([[ $WAF_REMOTE -eq 1 ]] && printf '%s' "$WAF_WARNINGS" || true)" \
      RJ_STACK_MODE="${STACK_MODE:-none}" RJ_STACK_STATE="${STACK_STATE:-none}" RJ_PHP_INST="${PHP_SEL_INSTALLED:-}" RJ_STACK_DETECTED="${STACK_DETECTED:-}" \
@@ -7278,7 +7691,8 @@ def num(v):
 strict = e.get("RJ_WAF_STRICT") == "1"
 remote = e.get("RJ_WAF_REMOTE") == "1"
 # schema : incrémenté à tout changement incompatible (voir le contrat au-dessus de write_result_json) ; ajouter une clé reste permis
-doc = {"schema": 1, "ok": not (strict and remote and e.get("RJ_WAF_STATE", "") != "linked"), "mode": e["RJ_MODE"], "written_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+rst = e.get("RJ_RESTORE_STATE", "")
+doc = {"schema": 1, "ok": not (strict and remote and e.get("RJ_WAF_STATE", "") != "linked") and not (e.get("RJ_RESTORE_REQ") == "1" and rst != "done"), "mode": e["RJ_MODE"], "written_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
        "panel": {"version": e.get("RJ_VERSION", ""), "url": url, "api_url": api, "entrance_set": bool(ent), "port": num(e.get("RJ_PORT", "")),
                  "https_port": num(e.get("RJ_HTTPS_PORT", "")), "home": e.get("RJ_HOME", ""), "up": e.get("RJ_UP", "1") == "1"},
        "server": {"hostname": e.get("RJ_HOST", "")},
@@ -7295,6 +7709,8 @@ doc = {"schema": 1, "ok": not (strict and remote and e.get("RJ_WAF_STATE", "") !
                          "default": "8.5", "reason": "none", "fallback": False},
                  "ignored_options": [o for o in e.get("RJ_IGNORED", "").split("|") if o],
                  "detected": [c.strip() for c in e.get("RJ_STACK_DETECTED", "").split("|") if c.strip()]}}
+# reprise après sinistre (ajout de clé, schema inchangé) : requested, state = done | partial | failed (vide : non demandée), rolled_back = etat precedent remis apres un echec bloquant
+doc["restore"] = {"requested": e.get("RJ_RESTORE_REQ") == "1", "state": rst, "rolled_back": e.get("RJ_RESTORE_ROLLED") == "1"}
 # pare-feu (ajout 0.5.3, schema inchangé) : port du panel ouvert ou non dans le pare-feu de CE serveur (null : non vérifié ou illisible)
 def tri(v):
     return True if v == "1" else False if v == "0" else None
@@ -8067,6 +8483,7 @@ dry_run_plan() {
   build_fw_setup_args; build_fw_enable_args
   sf=(setup --json --port "$PORT" --https-port "$HTTPS_PORT" "${FW_SETUP_ARGS[@]}")
   if [[ $UPDATE -eq 1 ]]; then sf=(); fi
+  if [[ -n "$RESTORE_FROM" && $UPDATE -eq 0 ]]; then sf=(reprise apply "$RESTORE_FROM" --yes --from-installer --no-start-panel --json --port "$PORT" --https-port "$HTTPS_PORT"); fi
   if [[ "$fmt" == "env" ]]; then
     printf 'HOME_DIR=%s\nHOME_LEGACY=%s\nHOME_SET=%s\nHOME_OTHER=%s\nWWW_ROOT=%s\n' "$HOME_DIR" "$HOME_LEGACY" "$HOME_SET" "$HOME_OTHER" "$WWW_ROOT"
     printf 'D_ID=%s\nD_VERSION=%s\nFAMILY=%s\nPM=%s\nINIT=%s\nARCH=%s\nSUPPORT=%s\nSUPPORT_CODES=%s\n' "$D_ID" "$D_VERSION" "$FAMILY" "$PM" "$INIT" "$ARCH" "$SUPPORT" "$SUPPORT_CODES"
@@ -8154,7 +8571,7 @@ if [[ $HOME_LEGACY -eq 1 && $UNINSTALL -eq 0 ]]; then printf "  %s\n\n" "$(msg h
 if [[ $HOME_LEGACY -eq 2 && $UNINSTALL -eq 0 ]]; then printf "  %s\n\n" "$(msg home_existing_kept "$HOME_DIR")"; fi
 if [[ -n "$HOME_OTHER" && $UNINSTALL -eq 0 ]]; then warn home_other_install "$HOME_OTHER" "$HOME_DIR"; fi
 
-if [[ $YES -eq 0 && $UPDATE -eq 0 && $REINSTALL -eq 0 && $UNINSTALL -eq 0 ]] && [[ -r /dev/tty && -w /dev/tty ]] && { exec 3</dev/tty; } 2>/dev/null; then
+if [[ $YES -eq 0 && $UPDATE -eq 0 && $REINSTALL -eq 0 && $UNINSTALL -eq 0 && -z "$RESTORE_FROM" ]] && [[ -r /dev/tty && -w /dev/tty ]] && { exec 3</dev/tty; } 2>/dev/null; then
   intro
   printf "${CW}  %s${C0}\n" "$(msg menu_title)"
   if [[ $EXISTING -eq 1 ]]; then
@@ -8165,12 +8582,22 @@ if [[ $YES -eq 0 && $UPDATE -eq 0 && $REINSTALL -eq 0 && $UNINSTALL -eq 0 ]] && 
     DEFAULT_CHOICE=1
   else
     printf "   ${CC}1${C0}) %s  ${CD}(%s)${C0}\n" "$(msg m_install)" "$(msg m_install_d_min)"
-    printf "   ${CC}2${C0}) %s\n" "$(msg m_quit)"
+    printf "   ${CC}2${C0}) %s  ${CD}(%s)${C0}\n" "$(msg m_restore)" "$(msg m_restore_d)"
+    printf "   ${CC}3${C0}) %s\n" "$(msg m_quit)"
     DEFAULT_CHOICE=1
   fi
   printf '  %s' "$(msg menu_choice "$DEFAULT_CHOICE")"
   read -r CHOICE <&3 || CHOICE=""
   CHOICE="${CHOICE:-$DEFAULT_CHOICE}"
+  if [[ $EXISTING -eq 0 && "$CHOICE" == "2" ]]; then
+    if [[ -z "$RESTORE_FROM" ]]; then printf '  %s ' "$(msg restore_ask_source)"; read -r RESTORE_FROM <&3 || RESTORE_FROM=""; fi
+    [[ -n "$RESTORE_FROM" ]] || { printf '  %s\n' "$(msg goodbye)"; exit 0; }
+    restore_check_source "$RESTORE_FROM"
+    if [[ -z "$RESTORE_PASS" ]]; then printf '  %s ' "$(msg restore_ask_pass)"; IFS= read -rs RESTORE_PASS <&3 || RESTORE_PASS=""; printf '\n'; fi
+    printf '  %s' "$(msg restore_ask_confirm "$(msg yn_hint)")"
+    read -r RESTORE_OK <&3 || RESTORE_OK=""
+    is_yes "$RESTORE_OK" || { printf '  %s\n' "$(msg goodbye)"; exit 0; }
+  fi
   if [[ $EXISTING -eq 0 && "$CHOICE" == "1" && $NODE -eq 0 ]]; then
     printf '  %s' "$(msg ask_node "$(msg yn_hint)")"
     read -r NODE_CHOICE <&3 || NODE_CHOICE=""
@@ -8188,9 +8615,23 @@ if [[ $YES -eq 0 && $UPDATE -eq 0 && $REINSTALL -eq 0 && $UNINSTALL -eq 0 ]] && 
   else
     case "$CHOICE" in
       1) ;;
+      2) ;;
       *) printf '  %s\n' "$(msg goodbye)"; exit 0;;
     esac
   fi
+fi
+
+if [[ -n "$RESTORE_FROM" && $UNINSTALL -eq 0 && $DRY_RUN -eq 0 ]]; then
+  if [[ $RESTORE_DRY -eq 1 ]]; then
+    if [[ ! -x "$HOME_DIR/venv/bin/toutpanel" ]]; then say restore_dry_needs_panel; exit 1; fi
+    _RD=0
+    TOUTPANEL_HOME="$HOME_DIR" TOUTPANEL_RESTORE_PASSPHRASE="$RESTORE_PASS" "$HOME_DIR/venv/bin/toutpanel" reprise apply "$RESTORE_FROM" --dry-run --yes ${RESTORE_SHA:+--sha256 "$RESTORE_SHA"} ${RESTORE_SECTIONS:+--sections "$RESTORE_SECTIONS"} || _RD=$?
+    RESTORE_PASS=""
+    if [[ $_RD -eq 0 ]]; then log restore_dry_done; fi
+    exit "$_RD"
+  fi
+  if [[ $EXISTING -eq 1 && $RESTORE_OVERWRITE -eq 0 ]]; then say restore_existing "$HOME_DIR"; exit 1; fi
+  RESTORE_ON=1
 fi
 
 if [[ $UNINSTALL -eq 1 ]]; then
@@ -8833,6 +9274,55 @@ do_admin() {
   return 0
 }
 
+do_restore() {
+  local -a A=(reprise apply "$RESTORE_FROM" --yes --from-installer --no-start-panel --json --port "$PORT" --https-port "$HTTPS_PORT")
+  local out="" rc=0 d info
+  [[ -n "$RESTORE_SHA" ]] && A+=(--sha256 "$RESTORE_SHA")
+  [[ -n "$RESTORE_SECTIONS" ]] && A+=(--sections "$RESTORE_SECTIONS")
+  [[ $RESTORE_OVERWRITE -eq 1 ]] && A+=(--overwrite)
+  [[ $RESTORE_NO_STACK -eq 1 ]] && A+=(--no-stack)
+  [[ -n "$ENTRANCE" ]] && A+=(--entrance "$ENTRANCE")
+  for d in "${RESTORE_DNS[@]+"${RESTORE_DNS[@]}"}"; do A+=(--rewrite-dns "$d"); done
+  log restore_start "$(basename "$RESTORE_FROM")"
+  { set +x; } 2>/dev/null
+  out=$(TOUTPANEL_HOME="$HOME_DIR" TOUTPANEL_RESTORE_PASSPHRASE="$RESTORE_PASS" "$TP" "${A[@]}") || rc=$?
+  RESTORE_PASS=""
+  info=$(printf '%s' "$out" | python3 -c '
+import json, sys
+try:
+    d = json.load(sys.stdin)
+except Exception:
+    d = {}
+ph = {p.get("key"): p.get("status") for p in d.get("phases") or []}
+print(d.get("status", "failed"))
+print(1 if d.get("rolled_back") else 0)
+print(ph.get("panel", ""))
+' 2>/dev/null || printf 'failed\n0\n\n')
+  RESTORE_STATE=$(printf '%s\n' "$info" | sed -n 1p); RESTORE_ROLLED_BACK=$(printf '%s\n' "$info" | sed -n 2p); local panel_phase; panel_phase=$(printf '%s\n' "$info" | sed -n 3p)
+  case "$RESTORE_STATE" in
+    done) log restore_done; ADMIN_USER="$(msg restore_user_note)"; PASS_SRC="restore"; SETUP_TOKEN="";;
+    partial) warn restore_partial; ADMIN_USER="$(msg restore_user_note)"; PASS_SRC="restore"; SETUP_TOKEN="";;
+    *)
+      if [[ "$panel_phase" == "ok" && "$RESTORE_ROLLED_BACK" != "1" ]]; then warn restore_failed_nofallback; ADMIN_USER="$(msg restore_user_note)"; PASS_SRC="restore"; SETUP_TOKEN=""
+      else RESTORE_FALLBACK=1; warn restore_failed_fallback; fi;;
+  esac
+  if [[ "$RESTORE_STATE" == "done" || "$RESTORE_STATE" == "partial" || "$panel_phase" == "ok" ]]; then
+    ENTRANCE=$(TOUTPANEL_HOME="$HOME_DIR" python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('security_entrance') or '')" "$HOME_DIR/data/settings.json" 2>/dev/null || echo "")
+  fi
+  return 0
+}
+admin_or_restore() {
+  if [[ $RESTORE_ON -eq 1 && $UPDATE -eq 0 ]]; then
+    step st_restore
+    do_restore
+    if [[ $RESTORE_FALLBACK -eq 1 ]]; then step st_admin; do_admin; fi
+  else
+    step st_admin
+    do_admin
+  fi
+}
+restore_strict_exit() { if [[ -n "$RESTORE_FROM" && $RESTORE_DRY -eq 0 && "$RESTORE_STATE" != "done" ]]; then printf '\033[1;31m[ToutPanel]\033[0m %s\n' "$(msg restore_exit_note)" >&2; exit 5; fi; return 0; }
+
 show_compat() {
   local out="" l1="" l2=""
   out=$("$TP" compat --json 2>/dev/null) || return 0
@@ -9062,7 +9552,7 @@ print_ports_block() {
   printf '%s\n' "$FW_PORTS_TEXT" | sed "s/^/$pre  /"
   return 0
 }
-pass_shown() { if [[ "$PASS_SRC" == "generated" ]]; then printf '%s' "$ADMIN_PASS"; else msg pass_set_by_you; fi; }
+pass_shown() { if [[ "$PASS_SRC" == "generated" ]]; then printf '%s' "$ADMIN_PASS"; elif [[ "$PASS_SRC" == "restore" ]]; then msg restore_pass_note; else msg pass_set_by_you; fi; }
 is_public_v4() {
   local ip="${1:-}" a b c d
   [[ "$ip" =~ ^(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]] || return 1
@@ -9248,6 +9738,7 @@ print(1 if ssl.cert_info(str(ssl.panel_cert()[0])).get('self_signed') else 0)" 2
     echo
   fi
   print_setup_links
+  if [[ "$PASS_SRC" == "restore" ]]; then printf '  %s\n' "$(msg restore_next)"; echo; fi
   print_ports_to_open
   if [[ $REBOOT_REQUIRED -eq 1 ]]; then echo; printf '\033[1;33m  %s\033[0m\n' "$(msg sysupdate_reboot "$REBOOT_REASON")"; fi
   fw_panel_warning
@@ -9400,12 +9891,12 @@ $HOME_DIR/logs/*.out {
 ROTATE
 }
 
+RESTORE_ON=${RESTORE_ON:-0}
 NODE_INFO=""; WAF_INFO=""; PANEL_UP=1
 if [[ $POST_DRY -eq 1 ]]; then
   [[ -n "${BK:-}" ]] || BK="$HOME_DIR/backup/test"
   mkdir -p "$HOME_DIR/data"
-  step st_admin
-  do_admin
+  admin_or_restore
   run_stack_step
   pkg_repo_apply
   if [[ $WAF_REMOTE -eq 1 ]]; then WAF_RESTRICT_OK=$WAF_RESTRICT; step st_waf_remote; waf_connect "$TP"; fi
@@ -9415,6 +9906,7 @@ if [[ $POST_DRY -eq 1 ]]; then
   print_summary
   waf_strict_exit
   pkg_repo_strict_exit
+  restore_strict_exit
   exit 0
 fi
 
@@ -9566,8 +10058,7 @@ if [[ -n "$CHANNEL" || "$REPO_PRIMARY" != "$REPO_DEFAULT" ]]; then
   "$HOME_DIR/venv/bin/toutpanel" update --channel "${CHANNEL:-stable}" --repo "$REPO_PRIMARY" --check >/dev/null 2>&1 || true
 fi
 
-step st_admin
-do_admin
+admin_or_restore
 
 if command -v getenforce >/dev/null && [[ "$(getenforce 2>/dev/null)" != "Disabled" ]]; then
   semanage fcontext -a -t bin_t "$HOME_DIR/venv/bin(/.*)?" 2>/dev/null || semanage fcontext -m -t bin_t "$HOME_DIR/venv/bin(/.*)?" 2>/dev/null || true
@@ -9726,4 +10217,5 @@ fi
 print_summary
 waf_strict_exit
 pkg_repo_strict_exit
+restore_strict_exit
 if [[ $UPDATE -eq 1 ]]; then exit 0; fi
