@@ -1,65 +1,6 @@
-<#
-  ToutPanel — installation Windows (installeur multilingue : en fr de es it pt nl ru zh ar)
-  Pris en charge : Windows 10 / 11, Windows Server 2016 / 2019 / 2022 / 2025 (PowerShell 5.1 ou plus, aucune dépendance à winget)
-
-  Usage (PowerShell en administrateur) :
-    Set-ExecutionPolicy Bypass -Scope Process -Force
-    iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | iex
-    ou : .\install.ps1 [-Version 0.3.1 | -ListVersions] [-Port 8888] [-HttpsPort 8443] [-Home C:\toutpanel] [-Stack] [-Username x] [-Password y] [-Entrance /x] [-Lang fr | -Fr]
-    liste des options : .\install.ps1 -Help
-
-  -Stack  : installe aussi Nginx (nginx.org), PHP 8.5 (windows.php.net, géré par le panel ; 3 essais, jamais de repli silencieux : repli 8.4 puis 8.3
-            seulement avec -PhpFallback ou TOUTPANEL_PHP_FALLBACK=1, jamais avec -PhpVersion explicite) et MariaDB (MSI officiel, service Windows).
-  Options propres à Linux (pare-feu -Firewall, composeur de pile -Profile -Web -Php -Db -Mail…, -Node, -Channel, -DryRun) : REFUSÉES avec un message clair
-  (le composeur de pile et la gestion du pare-feu par ToutPanel sont réservés à Linux ; scripts/installer_options.json les décrit toutes).
-  -Update : met à jour une installation existante (détecté automatiquement si <Home>\data\settings.json existe) :
-            sauvegarde des données, nouveau code, migration de la base, redémarrage de la tâche ; comptes et réglages conservés.
-  -Reinstall : force une installation complète.
-  -Uninstall : désinstalle le panel (tâches planifiées, dossier du panel) ; les sites et bases de données restent en place,
-               les données du panel sont archivées dans un zip.
-  -Yes : ne pose aucune question (menu et confirmations) : pour les installations automatisées.
-  -PkgRepo URL|none : dépôt de dépendances ToutPanel (défaut https://repo.qu3ntin.com/include/Toutpanel/Windows ; variable TOUTPANEL_PKG_REPO ; « none » le
-                désactive). Python, Nginx, MariaDB et le runtime Visual C++ viennent D'ABORD de ce dépôt (index manifest.json, SHA-256 vérifié, fichiers
-                volumineux recollés depuis leurs parties), puis, à défaut, de la source officielle de l'éditeur (upstream_url du manifeste) ; sans manifeste,
-                les adresses officielles intégrées au script servent directement. Chaque origine est journalisée dans <Home>\data\install-assets.log.
-                Le code du panel vient du GitLab public (https://repo.qu3ntin.com/toutpanel/toutpanel) ; GitHub n'est qu'un dépôt de SECOURS.
-  -WhatIf : simulation : n'installe, ne télécharge et ne modifie rien (aucun droit administrateur requis) ; affiche d'où viendrait chaque élément.
-  -Source DIR : installer depuis un dépôt local : sources (pyproject.toml présent, dépôt de développement) ou roues
-                précompilées (dossier dist\, copie du dépôt public).
-  -Waf builtin|toutwaf|none : choix du WAF (« panel » = builtin, défaut : WAF intégré du panel ; ModSecurity n'existe pas sous Windows). Enregistré par
-                « toutpanel stack waf » ; avec toutwaf, -NoBuiltinWaf désactive le WAF intégré (par défaut il reste actif en second niveau, défense en profondeur).
-  -Waf toutwaf -WafConsole https://IP:9443/<chemin-secret> : relie le panel à un ToutWAF installé sur un AUTRE serveur (aucun WAF local sous
-                Windows). Jeton d'API : $env:TOUTPANEL_WAF_TOKEN, -WafTokenFile ou -WafTokenStdin, jamais un argument. Autres options : -WafOriginIp,
-                -WafOriginAddr, -WafRestrict (avec -Yes), -WafCertMode import|acme, -WafSsl toutwaf|panel, -WafServerId, -WafFingerprint sha256:… (ou $env:TOUTPANEL_WAF_PIN),
-                -WafTrustFirstUse. Exemple (le script fichier reçoit les options, « iwr | iex » n'en accepte pas) :
-                  $env:TOUTPANEL_WAF_TOKEN = 'tw_…'; $env:TOUTPANEL_WAF_PIN = 'sha256:…'
-                  & ([scriptblock]::Create((iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1))) -Yes -Waf toutwaf -WafConsole 'https://<IP_WAF>:9443/<chemin_secret>' -WafOriginIp <IP_WAF>
-  Mot de passe administrateur sans le mettre dans la ligne de commande (historique, liste des processus) : $env:TOUTPANEL_PASSWORD (seule possibilité avec « iwr | iex »),
-                -PasswordFile FICHIER (1re ligne), -PasswordStdin (1re ligne de l'entrée standard) ou -PasswordSecure (SecureString). Une seule source à la fois ; l'option
-                l'emporte sur la variable ; sans source : question dans une console interactive, sinon mot de passe aléatoire affiché à la fin. -Password VALEUR reste
-                accepté (avertissement). Un mot de passe fourni n'est jamais affiché ni écrit ; une mise à jour ne le modifie jamais.
-
-  Langue (affichage de l'installeur et langue initiale du panel), par ordre de priorité :
-    1. -Lang xx ou commutateur -En -Fr -De -Es -It -Pt -Nl -Ru -Zh -Ar
-    2. variable d'environnement TOUTPANEL_LANG (seule possibilité avec « iwr | iex » : $env:TOUTPANEL_LANG = "fr")
-    3. variable $InstallerLang ci-dessous (code langue écrit dans ce fichier)
-    4. langue du système ((Get-Culture).TwoLetterISOLanguageName) si c'est l'une des 10 langues
-    5. anglais
-  Les textes viennent de scripts/installer_messages.json : « python3 scripts/installer_i18n.py » régénère le catalogue
-  embarqué plus bas (ASCII pur, \uXXXX : lisible par PowerShell 5.1 quel que soit l'encodage du fichier).
-
-  Lancé dans une console sans option, le script affiche un menu : installer, mettre à jour ou désinstaller.
-
-  Le dépôt public ne contient pas de code source : le panel y est publié sous forme de roues Python « bytecode seulement »
-  dans dist\ (toutpanel-<version>-cp3XY-none-any.whl, une par version de CPython 3.9 à 3.14). Le script télécharge l'archive
-  de la branche dans <Home>\src puis installe la roue correspondant au Python de l'environnement ; un dépôt contenant
-  pyproject.toml (développement) est installé depuis ses sources.
-#>
 param(
   [int]$Port = 8888,
   [int]$HttpsPort = 8443,
-  # $HOME est une variable automatique en lecture seule de PowerShell (« Cannot overwrite variable Home ») : le paramètre
-  # s'appelle $PanelHome, l'option -Home reste acceptée grâce à l'alias.
   [Alias("Home")][string]$PanelHome = "$env:SystemDrive\toutpanel",
   [switch]$Stack,
   [switch]$Update,
@@ -67,23 +8,21 @@ param(
   [switch]$Uninstall,
   [switch]$Yes,
   [string]$Username = "",
-  [string]$Password = "",          # déconseillé : visible dans la liste des processus et l'historique des commandes (voir -PasswordFile, -PasswordSecure, -PasswordStdin, $env:TOUTPANEL_PASSWORD)
-  [string]$PasswordFile = "",      # mot de passe lu (1re ligne) dans ce fichier
-  [switch]$PasswordStdin,          # mot de passe lu sur l'entrée standard (1re ligne)
-  [securestring]$PasswordSecure,   # mot de passe sous forme de SecureString (Read-Host -AsSecureString) : jamais visible dans la liste des processus
-  [switch]$PasswordDry,            # caché (tests) : valide les options du mot de passe puis lance seulement « toutpanel setup » du PATH
+  [string]$Password = "",
+  [string]$PasswordFile = "",
+  [switch]$PasswordStdin,
+  [securestring]$PasswordSecure,
+  [switch]$PasswordDry,
   [string]$Entrance = "",
   [string]$Source = "",
   [string]$Branch = "main",
   [string]$Version = "",
   [switch]$ListVersions,
-  [string]$PkgRepo = "",    # dépôt de dépendances ToutPanel (URL https://, dossier file:// ou local) ; « none » : sources officielles seules ; défaut : $env:TOUTPANEL_PKG_REPO puis le dépôt public
-  [switch]$WhatIf,          # simulation : affiche d'où viendrait chaque élément, sans rien télécharger ni modifier
-  # ToutWAF distant (panel relié à un ToutWAF installé sur un AUTRE serveur) ; le jeton n'est jamais un argument : $env:TOUTPANEL_WAF_TOKEN, -WafTokenFile ou -WafTokenStdin
-  # Choix du WAF : builtin (WAF intégré du panel, défaut ; « panel » = builtin) | toutwaf (WAF externe d'un AUTRE serveur, avec -WafConsole) | none ; ModSecurity n'existe pas sous Windows
+  [string]$PkgRepo = "",
+  [switch]$WhatIf,
   [string]$Waf = "",
-  [switch]$NoBuiltinWaf,    # -Waf toutwaf : désactive le WAF intégré (par défaut il reste actif en second niveau, défense en profondeur)
-  [switch]$BuiltinWaf,      # -Waf toutwaf : garde (ou réactive) le WAF intégré en second niveau (défaut)
+  [switch]$NoBuiltinWaf,
+  [switch]$BuiltinWaf,
   [string]$WafConsole = "",
   [string]$WafOriginIp = "",
   [string]$WafOriginAddr = "",
@@ -93,14 +32,11 @@ param(
   [string]$WafServerId = "",
   [string]$WafFingerprint = "",
   [switch]$WafTrustFirstUse,
-  [switch]$WafStrict,       # code de sortie 3 si la liaison à ToutWAF n'est pas « linked » (même sens que --waf-strict de install.sh ; pas de -ResultJson sous Windows)
+  [switch]$WafStrict,
   [string]$WafTokenFile = "",
   [switch]$WafTokenStdin,
-  [string]$WafToken = "",   # déclaré pour être REFUSÉ avec un message clair (le jeton en argument serait visible dans la liste des processus)
-  [switch]$WafDry,          # caché (tests) : valide les options puis lance seulement le raccordement avec le « toutpanel » du PATH
-  # Options de l'installeur Linux (pare-feu, composeur de pile, détection de la distribution, nœud, canal, simulation) : déclarées ici pour être REFUSÉES avec un message clair
-  # (sans déclaration, PowerShell accepterait « -Php » comme abréviation de -PhpVersion). Le composeur de pile est réservé à Linux : sous Windows, -Stack
-  # installe Nginx, PHP et MariaDB ; le pare-feu Windows n'est pas géré par ToutPanel.
+  [string]$WafToken = "",
+  [switch]$WafDry,
   [string]$Firewall = "", [string]$FirewallEngine = "", [string]$ToutpanelRepo = "", [string]$Offline = "",
   [Alias("Profile")][string]$StackProfile = "", [string]$Web = "", [string]$Php = "", [string]$PhpDefault = "", [string]$PhpExt = "",
   [string]$Db = "", [switch]$Redis, [string]$Accel = "", [string]$Ftp = "", [string]$Mail = "", [string]$Dns = "", [string]$Security = "",
@@ -108,11 +44,10 @@ param(
   [switch]$Postgres,
   [switch]$RandomPort, [switch]$Node, [string]$Master = "", [string]$Channel = "", [switch]$DryRun, [switch]$SkipSystemUpdate,
   [string]$PythonVersion = "3.12.10",
-  [string]$NginxVersion = "1.26.3",
-  [string]$MariaDBVersion = "11.4.5",
+  [string]$NginxVersion = "1.30.7",
+  [string]$MariaDBVersion = "11.4.14",
   [string]$PhpVersion = "8.5",
-  [switch]$PhpFallback,     # -Stack : PHP 8.5 impossible à installer après 3 essais → repli annoncé sur 8.4 puis 8.3 permis (sinon : avertissement, rien n'est remplacé)
-  # langue de l'installeur (et langue initiale du panel) : -Lang xx ou l'un des commutateurs -En … -Ar
+  [switch]$PhpFallback,
   [string]$Lang = "",
   [switch]$En, [switch]$Fr, [switch]$De, [switch]$Es, [switch]$It,
   [switch]$Pt, [switch]$Nl, [switch]$Ru, [switch]$Zh, [switch]$Ar,
@@ -121,11 +56,8 @@ param(
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-# Langue de l'installeur écrite dans ce fichier (ex. $InstallerLang = "fr") ; vide = choix automatique (voir plus haut).
 $InstallerLang = ""
 
-# --- Catalogue de messages (10 langues) ---------------------------------------
-# BEGIN CATALOG (generated by scripts/installer_i18n.py from scripts/installer_messages.json: do not edit)
 $script:Catalog = @{
   'en' = @{
     'lang_name' = 'English'
@@ -741,6 +673,52 @@ $script:Catalog = @{
     'offline_python_failed' = 'Python dependencies could not be installed from {0} without network (missing wheel for this Python?). The archive was built for Python {1}.'
     'offline_dep_skipped' = 'Package {0} is neither installed on this server nor in the offline archive: skipped (the panel does not need it to start).'
     'offline_path_bad' = 'The archive folder path may only contain letters, digits and the characters . _ ~ + @ % - / (found: {0}). Move the extracted archive to a simpler path such as /opt/toutpanel-offline.'
+    'dr_stack_freebsd' = 'experimental FreeBSD support (rc.d, pkg, pf): panel, nginx, PHP-FPM, MariaDB, pf and BIND; mail, WAF, VPN and Docker are not supported'
+    'dr_freebsd_eol' = 'FreeBSD 13 is no longer maintained: use FreeBSD 14 or 15'
+    'dr_freebsd_arch' = 'FreeBSD architecture {0}: only amd64 is targeted and this one is untested'
+    'fb_pip_deps' = 'FreeBSD: installing the Python dependencies (native ones come from the py312-* packages)'
+    'dry_sysupdate_freebsd' = 'no (FreeBSD: freebsd-update and pkgbase need a reboot and are left to you)'
+    'python_install_failed' = 'The Python installer failed (exit code {0}). Cause reported by its log: {1} Full log: {2}'
+    'python_log_hint' = 'Python installer log: {0}'
+    'python_log_empty' = 'no error line in the log (check that no antivirus or policy blocks the installer, then run again).'
+    'python_sig_bad' = 'The downloaded Python installer has no valid Python Software Foundation signature (state: {0}, signer: {1}): installation stopped, nothing was run.'
+    'python_sig_unverified' = 'Python installer signature could not be fully verified ({0}); continuing (the file''s SHA-256 is checked separately when the repository provides it).'
+    'acl_failed' = 'Could not restrict the rights of {0} to SYSTEM and Administrators (code {1}): other local accounts may still read it. Fix it with icacls.'
+    'hs_restore' = 'Disaster recovery (restore from a ToutPanel backup)'
+    'h_restore_from' = 'restore this server from a ToutPanel "Complete server" backup instead of a new setup (file, folder of archives, already-extracted folder, or https:// address)'
+    'h_restore_passphrase_file' = 'file whose first line is the backup passphrase (chmod 600)'
+    'h_restore_passphrase_env' = 'backup passphrase (keep it with sudo -E); never an argument'
+    'h_restore_sha256' = 'expected sha256 of the archive, checked before anything is read'
+    'h_restore_sections' = 'comma-separated sections to restore (default: all the backup contains; see toutpanel reprise inspect)'
+    'h_restore_rewrite_dns' = 'rewrite the A / AAAA records of the restored zones: OLD_IP=NEW_IP (repeatable)'
+    'h_restore_dry_run' = 'simulate the recovery on an installed panel: verify and describe, write nothing'
+    'h_restore_overwrite' = 'allow replacing a panel that is already configured (a safety copy is taken first)'
+    'h_restore_no_stack' = 'do not reinstall the software stack the backup attests (do it before with toutpanel stack apply)'
+    'restore_pass_arg_refused' = 'The backup passphrase must never be passed as an argument (it would show in the process list and the shell history). Export TOUTPANEL_RESTORE_PASSPHRASE (keep it with sudo -E) or use --restore-passphrase-file FILE.'
+    'restore_needs_from' = 'The --restore-* options need --restore-from SOURCE.'
+    'restore_conflict' = '--restore-from cannot be combined with --update, --reinstall, --uninstall or --node: it restores a NEW server.'
+    'restore_bad_source' = 'Backup source not found: {0}'
+    'restore_bad_scheme' = 'Unsupported backup source: only a local path or an https:// address is accepted (SFTP, S3, ToutPanel Backup: see the disaster recovery guide).'
+    'restore_pass_file_bad' = 'Backup passphrase file unreadable or empty: {0}'
+    'restore_pass_perm' = '{0} can be read by other accounts: run "chmod 600 {1}" first.'
+    'restore_existing' = 'A ToutPanel is already installed in {0}: --restore-from restores a NEW server. To replace it anyway, add --restore-overwrite (a safety copy is taken first).'
+    'restore_dry_needs_panel' = '--restore-dry-run needs an installed panel (it runs toutpanel reprise apply --dry-run): install first, or use the setup assistant.'
+    'm_restore' = 'Disaster recovery from a ToutPanel backup'
+    'm_restore_d' = 'restore the panel, sites, databases, DNS and mail on this new server'
+    'restore_ask_source' = 'Backup (file, folder or https:// address):'
+    'restore_ask_pass' = 'Backup passphrase (empty if the archive is not encrypted):'
+    'restore_ask_confirm' = 'The panel, sites, databases and settings of this server will come from the backup. Continue? {0}'
+    'st_restore' = 'Disaster recovery: restoring from the backup'
+    'restore_start' = 'Restoring from {0} (integrity is verified before anything is written)'
+    'restore_done' = 'Recovery complete: panel, sites, databases and settings restored.'
+    'restore_partial' = 'Recovery finished with failures: the panel is restored, some steps failed. See: toutpanel reprise report'
+    'restore_failed_fallback' = 'Recovery failed (the previous state was kept): a new empty panel is configured instead. Fix the cause then run: toutpanel reprise apply SOURCE --overwrite (or use the setup assistant).'
+    'restore_failed_nofallback' = 'Recovery failed after the panel was replaced: nothing else is changed. See: toutpanel reprise status | report | log.'
+    'restore_dry_done' = 'Simulation finished: nothing was written.'
+    'restore_user_note' = '(account from the backup)'
+    'restore_pass_note' = 'the one of the restored panel'
+    'restore_next' = 'To do by hand: DNS to the new IP, certificates, ToutWAF link, licence, SSH keys. See: toutpanel reprise report'
+    'restore_exit_note' = 'Exit code 5: the recovery is not complete.'
   }
   'fr' = @{
     'lang_name' = 'fran\u00e7ais'
@@ -1356,6 +1334,52 @@ $script:Catalog = @{
     'offline_python_failed' = 'Les d\u00e9pendances Python n''ont pas pu \u00eatre install\u00e9es depuis {0} sans r\u00e9seau (roue absente pour ce Python ?). L''archive a \u00e9t\u00e9 construite pour Python {1}.'
     'offline_dep_skipped' = 'Le paquet {0} n''est ni install\u00e9 sur ce serveur ni dans l''archive hors ligne : ignor\u00e9 (le panel n''en a pas besoin pour d\u00e9marrer).'
     'offline_path_bad' = 'Le chemin du dossier de l''archive ne peut contenir que des lettres, des chiffres et les caract\u00e8res . _ ~ + @ % - / (re\u00e7u : {0}). D\u00e9placez l''archive extraite vers un chemin plus simple, par exemple /opt/toutpanel-offline.'
+    'dr_stack_freebsd' = 'prise en charge exp\u00e9rimentale de FreeBSD (rc.d, pkg, pf) : panel, nginx, PHP-FPM, MariaDB, pf et BIND ; courrier, WAF, VPN et Docker non pris en charge'
+    'dr_freebsd_eol' = 'FreeBSD 13 n''est plus maintenu : utilisez FreeBSD 14 ou 15'
+    'dr_freebsd_arch' = 'architecture FreeBSD {0} : seule amd64 est vis\u00e9e et celle-ci n''est pas test\u00e9e'
+    'fb_pip_deps' = 'FreeBSD : installation des d\u00e9pendances Python (les d\u00e9pendances natives viennent des paquets py312-*)'
+    'dry_sysupdate_freebsd' = 'non (FreeBSD : freebsd-update et pkgbase exigent un red\u00e9marrage et restent \u00e0 votre charge)'
+    'python_install_failed' = 'L''installeur de Python a \u00e9chou\u00e9 (code de sortie {0}). Cause relev\u00e9e dans son journal : {1} Journal complet : {2}'
+    'python_log_hint' = 'Journal de l''installeur de Python : {0}'
+    'python_log_empty' = 'aucune ligne d''erreur dans le journal (v\u00e9rifiez qu''aucun antivirus ni aucune strat\u00e9gie ne bloque l''installeur, puis relancez).'
+    'python_sig_bad' = 'L''installeur de Python t\u00e9l\u00e9charg\u00e9 n''a pas de signature valide de la Python Software Foundation (\u00e9tat : {0}, signataire : {1}) : installation arr\u00eat\u00e9e, rien n''a \u00e9t\u00e9 ex\u00e9cut\u00e9.'
+    'python_sig_unverified' = 'La signature de l''installeur de Python n''a pas pu \u00eatre enti\u00e8rement v\u00e9rifi\u00e9e ({0}) ; poursuite (la somme SHA-256 du fichier est contr\u00f4l\u00e9e \u00e0 part quand le d\u00e9p\u00f4t la fournit).'
+    'acl_failed' = 'Impossible de r\u00e9server {0} \u00e0 SYSTEM et aux Administrateurs (code {1}) : d''autres comptes locaux peuvent encore le lire. Corrigez avec icacls.'
+    'hs_restore' = 'Reprise apr\u00e8s sinistre (restaurer depuis une sauvegarde ToutPanel)'
+    'h_restore_from' = 'restaurer ce serveur depuis une sauvegarde ToutPanel \u00ab Serveur complet \u00bb au lieu d''une installation neuve (fichier, dossier d''archives, dossier d\u00e9j\u00e0 extrait ou adresse https://)'
+    'h_restore_passphrase_file' = 'fichier dont la 1re ligne est la phrase secr\u00e8te de la sauvegarde (chmod 600)'
+    'h_restore_passphrase_env' = 'phrase secr\u00e8te de la sauvegarde (\u00e0 conserver avec sudo -E) ; jamais en argument'
+    'h_restore_sha256' = 'empreinte sha256 attendue de l''archive, contr\u00f4l\u00e9e avant toute lecture'
+    'h_restore_sections' = 'sections \u00e0 restaurer, s\u00e9par\u00e9es par des virgules (d\u00e9faut : tout ce que la sauvegarde contient ; voir toutpanel reprise inspect)'
+    'h_restore_rewrite_dns' = 'r\u00e9\u00e9crire les enregistrements A / AAAA des zones restaur\u00e9es : ANCIENNE_IP=NOUVELLE_IP (r\u00e9p\u00e9table)'
+    'h_restore_dry_run' = 'simuler la reprise sur un panel install\u00e9 : v\u00e9rifie et d\u00e9crit, n''\u00e9crit rien'
+    'h_restore_overwrite' = 'autoriser le remplacement d''un panel d\u00e9j\u00e0 configur\u00e9 (une copie de s\u00e9curit\u00e9 est prise avant)'
+    'h_restore_no_stack' = 'ne pas r\u00e9installer la pile logicielle que la sauvegarde atteste (\u00e0 faire avant avec toutpanel stack apply)'
+    'restore_pass_arg_refused' = 'La phrase secr\u00e8te de la sauvegarde ne doit jamais \u00eatre pass\u00e9e en argument (elle serait visible dans la liste des processus et l''historique du shell). Exportez TOUTPANEL_RESTORE_PASSPHRASE (\u00e0 conserver avec sudo -E) ou utilisez --restore-passphrase-file FICHIER.'
+    'restore_needs_from' = 'Les options --restore-* demandent --restore-from SOURCE.'
+    'restore_conflict' = '--restore-from ne se combine pas avec --update, --reinstall, --uninstall ni --node : il restaure un serveur NEUF.'
+    'restore_bad_source' = 'Source de sauvegarde introuvable : {0}'
+    'restore_bad_scheme' = 'Source de sauvegarde non prise en charge : seuls un chemin local ou une adresse https:// sont accept\u00e9s (SFTP, S3, ToutPanel Backup : voir le guide de reprise apr\u00e8s sinistre).'
+    'restore_pass_file_bad' = 'Fichier de phrase secr\u00e8te de la sauvegarde illisible ou vide : {0}'
+    'restore_pass_perm' = '{0} est lisible par d''autres comptes : lancez d''abord \u00ab chmod 600 {1} \u00bb.'
+    'restore_existing' = 'Un ToutPanel est d\u00e9j\u00e0 install\u00e9 dans {0} : --restore-from restaure un serveur NEUF. Pour le remplacer malgr\u00e9 tout, ajoutez --restore-overwrite (une copie de s\u00e9curit\u00e9 est prise avant).'
+    'restore_dry_needs_panel' = '--restore-dry-run demande un panel install\u00e9 (il lance toutpanel reprise apply --dry-run) : installez d''abord, ou utilisez l''assistant de configuration.'
+    'm_restore' = 'Reprise apr\u00e8s sinistre depuis une sauvegarde ToutPanel'
+    'm_restore_d' = 'restaure le panel, les sites, les bases, le DNS et le courrier sur ce serveur neuf'
+    'restore_ask_source' = 'Sauvegarde (fichier, dossier ou adresse https://) :'
+    'restore_ask_pass' = 'Phrase secr\u00e8te de la sauvegarde (vide si l''archive n''est pas chiffr\u00e9e) :'
+    'restore_ask_confirm' = 'Le panel, les sites, les bases et les r\u00e9glages de ce serveur viendront de la sauvegarde. Continuer ? {0}'
+    'st_restore' = 'Reprise apr\u00e8s sinistre : restauration depuis la sauvegarde'
+    'restore_start' = 'Restauration depuis {0} (l''int\u00e9grit\u00e9 est v\u00e9rifi\u00e9e avant toute \u00e9criture)'
+    'restore_done' = 'Reprise termin\u00e9e : panel, sites, bases et r\u00e9glages restaur\u00e9s.'
+    'restore_partial' = 'Reprise termin\u00e9e avec des \u00e9checs : le panel est restaur\u00e9, certaines \u00e9tapes ont \u00e9chou\u00e9. Voir : toutpanel reprise report'
+    'restore_failed_fallback' = 'Reprise \u00e9chou\u00e9e (l''\u00e9tat d''avant est conserv\u00e9) : un panel neuf et vide est configur\u00e9 \u00e0 la place. Corrigez la cause puis lancez : toutpanel reprise apply SOURCE --overwrite (ou utilisez l''assistant de configuration).'
+    'restore_failed_nofallback' = 'Reprise \u00e9chou\u00e9e apr\u00e8s le remplacement du panel : rien d''autre n''est modifi\u00e9. Voir : toutpanel reprise status | report | log.'
+    'restore_dry_done' = 'Simulation termin\u00e9e : rien n''a \u00e9t\u00e9 \u00e9crit.'
+    'restore_user_note' = '(compte de la sauvegarde)'
+    'restore_pass_note' = 'celui du panel restaur\u00e9'
+    'restore_next' = '\u00c0 faire \u00e0 la main : DNS vers la nouvelle IP, certificats, liaison ToutWAF, licence, cl\u00e9s SSH. Voir : toutpanel reprise report'
+    'restore_exit_note' = 'Code de sortie 5 : la reprise n''est pas compl\u00e8te.'
   }
   'de' = @{
     'lang_name' = 'Deutsch'
@@ -1971,6 +1995,52 @@ $script:Catalog = @{
     'offline_python_failed' = 'Die Python-Abh\u00e4ngigkeiten konnten aus {0} ohne Netz nicht installiert werden (fehlendes Wheel f\u00fcr dieses Python?). Das Archiv wurde f\u00fcr Python {1} erstellt.'
     'offline_dep_skipped' = 'Das Paket {0} ist weder auf diesem Server installiert noch im Offline-Archiv enthalten: \u00fcbersprungen (das Panel braucht es nicht zum Starten).'
     'offline_path_bad' = 'Der Pfad des Archivordners darf nur Buchstaben, Ziffern und die Zeichen . _ ~ + @ % - / enthalten (gefunden: {0}). Verschieben Sie das entpackte Archiv an einen einfacheren Pfad wie /opt/toutpanel-offline.'
+    'dr_stack_freebsd' = 'experimentelle FreeBSD-Unterst\u00fctzung (rc.d, pkg, pf): Panel, nginx, PHP-FPM, MariaDB, pf und BIND; E-Mail, WAF, VPN und Docker werden nicht unterst\u00fctzt'
+    'dr_freebsd_eol' = 'FreeBSD 13 wird nicht mehr gepflegt: verwenden Sie FreeBSD 14 oder 15'
+    'dr_freebsd_arch' = 'FreeBSD-Architektur {0}: nur amd64 wird angestrebt, diese ist ungetestet'
+    'fb_pip_deps' = 'FreeBSD: Python-Abh\u00e4ngigkeiten werden installiert (native kommen aus den py312-*-Paketen)'
+    'dry_sysupdate_freebsd' = 'nein (FreeBSD: freebsd-update und pkgbase erfordern einen Neustart und bleiben Ihnen \u00fcberlassen)'
+    'python_install_failed' = 'Das Python-Installationsprogramm ist fehlgeschlagen (Exit-Code {0}). Ursache laut Protokoll: {1} Vollst\u00e4ndiges Protokoll: {2}'
+    'python_log_hint' = 'Protokoll des Python-Installationsprogramms: {0}'
+    'python_log_empty' = 'keine Fehlerzeile im Protokoll (pr\u00fcfen Sie, dass weder Virenschutz noch Richtlinie das Installationsprogramm blockiert, und starten Sie erneut).'
+    'python_sig_bad' = 'Das heruntergeladene Python-Installationsprogramm hat keine g\u00fcltige Signatur der Python Software Foundation (Status: {0}, Signierer: {1}): Installation angehalten, nichts wurde ausgef\u00fchrt.'
+    'python_sig_unverified' = 'Die Signatur des Python-Installationsprogramms konnte nicht vollst\u00e4ndig gepr\u00fcft werden ({0}); es geht weiter (die SHA-256-Summe der Datei wird separat gepr\u00fcft, wenn das Depot sie liefert).'
+    'acl_failed' = 'Die Rechte f\u00fcr {0} konnten nicht auf SYSTEM und Administratoren beschr\u00e4nkt werden (Code {1}): andere lokale Konten k\u00f6nnen ihn eventuell noch lesen. Mit icacls korrigieren.'
+    'hs_restore' = 'Wiederherstellung nach Totalausfall (aus einer ToutPanel-Sicherung)'
+    'h_restore_from' = 'diesen Server aus einer ToutPanel-Sicherung \u201eKompletter Server\u201c wiederherstellen statt neu einzurichten (Datei, Ordner mit Archiven, bereits entpackter Ordner oder https://-Adresse)'
+    'h_restore_passphrase_file' = 'Datei, deren erste Zeile die Passphrase der Sicherung ist (chmod 600)'
+    'h_restore_passphrase_env' = 'Passphrase der Sicherung (mit sudo -E beibehalten); nie als Argument'
+    'h_restore_sha256' = 'erwarteter sha256 des Archivs, vor jedem Lesen gepr\u00fcft'
+    'h_restore_sections' = 'kommagetrennte Abschnitte zur Wiederherstellung (Standard: alles, was die Sicherung enth\u00e4lt; siehe toutpanel reprise inspect)'
+    'h_restore_rewrite_dns' = 'A-/AAAA-Eintr\u00e4ge der wiederhergestellten Zonen umschreiben: ALTE_IP=NEUE_IP (wiederholbar)'
+    'h_restore_dry_run' = 'Wiederherstellung auf einem installierten Panel simulieren: pr\u00fcft und beschreibt, schreibt nichts'
+    'h_restore_overwrite' = 'Ersetzen eines bereits konfigurierten Panels erlauben (vorher wird eine Sicherheitskopie erstellt)'
+    'h_restore_no_stack' = 'den von der Sicherung belegten Software-Stack nicht neu installieren (vorher mit toutpanel stack apply)'
+    'restore_pass_arg_refused' = 'Die Passphrase der Sicherung darf nie als Argument \u00fcbergeben werden (sie w\u00e4re in der Prozessliste und im Shell-Verlauf sichtbar). Exportieren Sie TOUTPANEL_RESTORE_PASSPHRASE (mit sudo -E beibehalten) oder nutzen Sie --restore-passphrase-file DATEI.'
+    'restore_needs_from' = 'Die Optionen --restore-* ben\u00f6tigen --restore-from QUELLE.'
+    'restore_conflict' = '--restore-from l\u00e4sst sich nicht mit --update, --reinstall, --uninstall oder --node kombinieren: es stellt einen NEUEN Server wieder her.'
+    'restore_bad_source' = 'Sicherungsquelle nicht gefunden: {0}'
+    'restore_bad_scheme' = 'Nicht unterst\u00fctzte Sicherungsquelle: nur ein lokaler Pfad oder eine https://-Adresse ist erlaubt (SFTP, S3, ToutPanel Backup: siehe Leitfaden zur Wiederherstellung nach Totalausfall).'
+    'restore_pass_file_bad' = 'Passphrase-Datei der Sicherung nicht lesbar oder leer: {0}'
+    'restore_pass_perm' = '{0} ist f\u00fcr andere Konten lesbar: f\u00fchren Sie zuerst \u201echmod 600 {1}\u201c aus.'
+    'restore_existing' = 'In {0} ist bereits ein ToutPanel installiert: --restore-from stellt einen NEUEN Server wieder her. Zum Ersetzen trotzdem --restore-overwrite hinzuf\u00fcgen (vorher wird eine Sicherheitskopie erstellt).'
+    'restore_dry_needs_panel' = '--restore-dry-run ben\u00f6tigt ein installiertes Panel (es f\u00fchrt toutpanel reprise apply --dry-run aus): erst installieren oder den Einrichtungsassistenten nutzen.'
+    'm_restore' = 'Wiederherstellung nach Totalausfall aus einer ToutPanel-Sicherung'
+    'm_restore_d' = 'stellt Panel, Sites, Datenbanken, DNS und Mail auf diesem neuen Server wieder her'
+    'restore_ask_source' = 'Sicherung (Datei, Ordner oder https://-Adresse):'
+    'restore_ask_pass' = 'Passphrase der Sicherung (leer, wenn das Archiv nicht verschl\u00fcsselt ist):'
+    'restore_ask_confirm' = 'Panel, Sites, Datenbanken und Einstellungen dieses Servers stammen aus der Sicherung. Fortfahren? {0}'
+    'st_restore' = 'Wiederherstellung nach Totalausfall: R\u00fcckspielen der Sicherung'
+    'restore_start' = 'Wiederherstellung aus {0} (die Integrit\u00e4t wird vor jedem Schreiben gepr\u00fcft)'
+    'restore_done' = 'Wiederherstellung abgeschlossen: Panel, Sites, Datenbanken und Einstellungen wiederhergestellt.'
+    'restore_partial' = 'Wiederherstellung mit Fehlern beendet: Das Panel ist wiederhergestellt, einige Schritte sind fehlgeschlagen. Siehe: toutpanel reprise report'
+    'restore_failed_fallback' = 'Wiederherstellung fehlgeschlagen (der vorherige Zustand blieb erhalten): stattdessen wird ein neues, leeres Panel eingerichtet. Ursache beheben, dann: toutpanel reprise apply QUELLE --overwrite (oder den Einrichtungsassistenten nutzen).'
+    'restore_failed_nofallback' = 'Wiederherstellung nach dem Ersetzen des Panels fehlgeschlagen: sonst wird nichts ge\u00e4ndert. Siehe: toutpanel reprise status | report | log.'
+    'restore_dry_done' = 'Simulation beendet: Es wurde nichts geschrieben.'
+    'restore_user_note' = '(Konto aus der Sicherung)'
+    'restore_pass_note' = 'das des wiederhergestellten Panels'
+    'restore_next' = 'Von Hand zu erledigen: DNS auf die neue IP, Zertifikate, ToutWAF-Anbindung, Lizenz, SSH-Schl\u00fcssel. Siehe: toutpanel reprise report'
+    'restore_exit_note' = 'Exit-Code 5: Die Wiederherstellung ist nicht vollst\u00e4ndig.'
   }
   'es' = @{
     'lang_name' = 'espa\u00f1ol'
@@ -2586,6 +2656,52 @@ $script:Catalog = @{
     'offline_python_failed' = 'No se pudieron instalar las dependencias de Python desde {0} sin red (\u00bffalta el wheel para este Python?). El archivo se construy\u00f3 para Python {1}.'
     'offline_dep_skipped' = 'El paquete {0} no est\u00e1 instalado en este servidor ni en el archivo sin conexi\u00f3n: omitido (el panel no lo necesita para arrancar).'
     'offline_path_bad' = 'La ruta de la carpeta del archivo solo puede contener letras, d\u00edgitos y los caracteres . _ ~ + @ % - / (recibido: {0}). Mueva el archivo extra\u00eddo a una ruta m\u00e1s simple, por ejemplo /opt/toutpanel-offline.'
+    'dr_stack_freebsd' = 'compatibilidad experimental con FreeBSD (rc.d, pkg, pf): panel, nginx, PHP-FPM, MariaDB, pf y BIND; correo, WAF, VPN y Docker no son compatibles'
+    'dr_freebsd_eol' = 'FreeBSD 13 ya no recibe mantenimiento: utilice FreeBSD 14 o 15'
+    'dr_freebsd_arch' = 'arquitectura FreeBSD {0}: solo se admite amd64 y esta no est\u00e1 probada'
+    'fb_pip_deps' = 'FreeBSD: instalando las dependencias de Python (las nativas provienen de los paquetes py312-*)'
+    'dry_sysupdate_freebsd' = 'no (FreeBSD: freebsd-update y pkgbase requieren reiniciar y quedan a su cargo)'
+    'python_install_failed' = 'El instalador de Python ha fallado (c\u00f3digo de salida {0}). Causa indicada en su registro: {1} Registro completo: {2}'
+    'python_log_hint' = 'Registro del instalador de Python: {0}'
+    'python_log_empty' = 'ninguna l\u00ednea de error en el registro (compruebe que ning\u00fan antivirus ni directiva bloquea el instalador y vuelva a ejecutar).'
+    'python_sig_bad' = 'El instalador de Python descargado no tiene una firma v\u00e1lida de la Python Software Foundation (estado: {0}, firmante: {1}): instalaci\u00f3n detenida, no se ha ejecutado nada.'
+    'python_sig_unverified' = 'No se pudo verificar por completo la firma del instalador de Python ({0}); se contin\u00faa (la suma SHA-256 del archivo se comprueba aparte cuando el repositorio la proporciona).'
+    'acl_failed' = 'No se pudo reservar {0} a SYSTEM y Administradores (c\u00f3digo {1}): otras cuentas locales a\u00fan podr\u00edan leerlo. Corr\u00edjalo con icacls.'
+    'hs_restore' = 'Recuperaci\u00f3n ante desastres (restaurar desde una copia de ToutPanel)'
+    'h_restore_from' = 'restaurar este servidor desde una copia \u00abServidor completo\u00bb de ToutPanel en lugar de una instalaci\u00f3n nueva (archivo, carpeta de archivos, carpeta ya extra\u00edda o direcci\u00f3n https://)'
+    'h_restore_passphrase_file' = 'archivo cuya primera l\u00ednea es la frase secreta de la copia (chmod 600)'
+    'h_restore_passphrase_env' = 'frase secreta de la copia (conservar con sudo -E); nunca como argumento'
+    'h_restore_sha256' = 'sha256 esperado del archivo, comprobado antes de leer nada'
+    'h_restore_sections' = 'secciones a restaurar, separadas por comas (por defecto: todo lo que contiene la copia; v\u00e9ase toutpanel reprise inspect)'
+    'h_restore_rewrite_dns' = 'reescribir los registros A / AAAA de las zonas restauradas: IP_ANTIGUA=IP_NUEVA (repetible)'
+    'h_restore_dry_run' = 'simular la recuperaci\u00f3n en un panel instalado: verifica y describe, no escribe nada'
+    'h_restore_overwrite' = 'permitir reemplazar un panel ya configurado (antes se hace una copia de seguridad)'
+    'h_restore_no_stack' = 'no reinstalar la pila de software que atestigua la copia (h\u00e1galo antes con toutpanel stack apply)'
+    'restore_pass_arg_refused' = 'La frase secreta de la copia nunca debe pasarse como argumento (ser\u00eda visible en la lista de procesos y en el historial del shell). Exporte TOUTPANEL_RESTORE_PASSPHRASE (conservar con sudo -E) o use --restore-passphrase-file ARCHIVO.'
+    'restore_needs_from' = 'Las opciones --restore-* requieren --restore-from ORIGEN.'
+    'restore_conflict' = '--restore-from no se combina con --update, --reinstall, --uninstall ni --node: restaura un servidor NUEVO.'
+    'restore_bad_source' = 'Origen de la copia no encontrado: {0}'
+    'restore_bad_scheme' = 'Origen de copia no admitido: solo se acepta una ruta local o una direcci\u00f3n https:// (SFTP, S3, ToutPanel Backup: v\u00e9ase la gu\u00eda de recuperaci\u00f3n ante desastres).'
+    'restore_pass_file_bad' = 'Archivo de frase secreta de la copia ilegible o vac\u00edo: {0}'
+    'restore_pass_perm' = '{0} es legible por otras cuentas: ejecute primero \u00abchmod 600 {1}\u00bb.'
+    'restore_existing' = 'Ya hay un ToutPanel instalado en {0}: --restore-from restaura un servidor NUEVO. Para reemplazarlo igualmente, a\u00f1ada --restore-overwrite (antes se hace una copia de seguridad).'
+    'restore_dry_needs_panel' = '--restore-dry-run requiere un panel instalado (ejecuta toutpanel reprise apply --dry-run): instale primero o use el asistente de configuraci\u00f3n.'
+    'm_restore' = 'Recuperaci\u00f3n ante desastres desde una copia de ToutPanel'
+    'm_restore_d' = 'restaura el panel, los sitios, las bases, el DNS y el correo en este servidor nuevo'
+    'restore_ask_source' = 'Copia (archivo, carpeta o direcci\u00f3n https://):'
+    'restore_ask_pass' = 'Frase secreta de la copia (vac\u00eda si el archivo no est\u00e1 cifrado):'
+    'restore_ask_confirm' = 'El panel, los sitios, las bases y los ajustes de este servidor vendr\u00e1n de la copia. \u00bfContinuar? {0}'
+    'st_restore' = 'Recuperaci\u00f3n ante desastres: restauraci\u00f3n desde la copia'
+    'restore_start' = 'Restauraci\u00f3n desde {0} (la integridad se verifica antes de escribir nada)'
+    'restore_done' = 'Recuperaci\u00f3n terminada: panel, sitios, bases y ajustes restaurados.'
+    'restore_partial' = 'Recuperaci\u00f3n terminada con fallos: el panel est\u00e1 restaurado, algunos pasos fallaron. V\u00e9ase: toutpanel reprise report'
+    'restore_failed_fallback' = 'Recuperaci\u00f3n fallida (se conserva el estado anterior): se configura en su lugar un panel nuevo y vac\u00edo. Corrija la causa y ejecute: toutpanel reprise apply ORIGEN --overwrite (o use el asistente de configuraci\u00f3n).'
+    'restore_failed_nofallback' = 'Recuperaci\u00f3n fallida tras reemplazar el panel: no se modifica nada m\u00e1s. V\u00e9ase: toutpanel reprise status | report | log.'
+    'restore_dry_done' = 'Simulaci\u00f3n terminada: no se escribi\u00f3 nada.'
+    'restore_user_note' = '(cuenta de la copia)'
+    'restore_pass_note' = 'el del panel restaurado'
+    'restore_next' = 'A hacer a mano: DNS hacia la nueva IP, certificados, enlace con ToutWAF, licencia, claves SSH. V\u00e9ase: toutpanel reprise report'
+    'restore_exit_note' = 'C\u00f3digo de salida 5: la recuperaci\u00f3n no est\u00e1 completa.'
   }
   'it' = @{
     'lang_name' = 'italiano'
@@ -3201,6 +3317,52 @@ $script:Catalog = @{
     'offline_python_failed' = 'Impossibile installare le dipendenze Python da {0} senza rete (wheel mancante per questo Python?). L''archivio \u00e8 stato costruito per Python {1}.'
     'offline_dep_skipped' = 'Il pacchetto {0} non \u00e8 installato su questo server n\u00e9 nell''archivio offline: saltato (il pannello non ne ha bisogno per avviarsi).'
     'offline_path_bad' = 'Il percorso della cartella dell''archivio pu\u00f2 contenere solo lettere, cifre e i caratteri . _ ~ + @ % - / (ricevuto: {0}). Spostare l''archivio estratto in un percorso pi\u00f9 semplice, ad esempio /opt/toutpanel-offline.'
+    'dr_stack_freebsd' = 'supporto sperimentale di FreeBSD (rc.d, pkg, pf): pannello, nginx, PHP-FPM, MariaDB, pf e BIND; posta, WAF, VPN e Docker non sono supportati'
+    'dr_freebsd_eol' = 'FreeBSD 13 non \u00e8 pi\u00f9 mantenuto: usate FreeBSD 14 o 15'
+    'dr_freebsd_arch' = 'architettura FreeBSD {0}: \u00e8 prevista solo amd64 e questa non \u00e8 testata'
+    'fb_pip_deps' = 'FreeBSD: installazione delle dipendenze Python (quelle native provengono dai pacchetti py312-*)'
+    'dry_sysupdate_freebsd' = 'no (FreeBSD: freebsd-update e pkgbase richiedono un riavvio e restano a vostro carico)'
+    'python_install_failed' = 'Il programma di installazione di Python non \u00e8 riuscito (codice di uscita {0}). Causa indicata nel suo registro: {1} Registro completo: {2}'
+    'python_log_hint' = 'Registro del programma di installazione di Python: {0}'
+    'python_log_empty' = 'nessuna riga di errore nel registro (verificare che nessun antivirus o criterio blocchi il programma di installazione e rilanciare).'
+    'python_sig_bad' = 'Il programma di installazione di Python scaricato non ha una firma valida della Python Software Foundation (stato: {0}, firmatario: {1}): installazione interrotta, nulla \u00e8 stato eseguito.'
+    'python_sig_unverified' = 'La firma del programma di installazione di Python non ha potuto essere verificata del tutto ({0}); si prosegue (la somma SHA-256 del file \u00e8 controllata a parte quando il repository la fornisce).'
+    'acl_failed' = 'Impossibile riservare {0} a SYSTEM e Administrators (codice {1}): altri account locali potrebbero ancora leggerlo. Correggere con icacls.'
+    'hs_restore' = 'Ripristino di emergenza (da un backup ToutPanel)'
+    'h_restore_from' = 'ripristinare questo server da un backup ToutPanel \u00abServer completo\u00bb invece di una nuova installazione (file, cartella di archivi, cartella gi\u00e0 estratta o indirizzo https://)'
+    'h_restore_passphrase_file' = 'file la cui prima riga \u00e8 la passphrase del backup (chmod 600)'
+    'h_restore_passphrase_env' = 'passphrase del backup (da conservare con sudo -E); mai come argomento'
+    'h_restore_sha256' = 'sha256 atteso dell''archivio, verificato prima di leggere qualsiasi cosa'
+    'h_restore_sections' = 'sezioni da ripristinare, separate da virgole (predefinito: tutto ci\u00f2 che il backup contiene; vedere toutpanel reprise inspect)'
+    'h_restore_rewrite_dns' = 'riscrivere i record A / AAAA delle zone ripristinate: IP_VECCHIO=IP_NUOVO (ripetibile)'
+    'h_restore_dry_run' = 'simulare il ripristino su un pannello installato: verifica e descrive, non scrive nulla'
+    'h_restore_overwrite' = 'consentire la sostituzione di un pannello gi\u00e0 configurato (prima viene fatta una copia di sicurezza)'
+    'h_restore_no_stack' = 'non reinstallare lo stack software attestato dal backup (farlo prima con toutpanel stack apply)'
+    'restore_pass_arg_refused' = 'La passphrase del backup non deve mai essere passata come argomento (sarebbe visibile nell''elenco dei processi e nella cronologia della shell). Esportare TOUTPANEL_RESTORE_PASSPHRASE (da conservare con sudo -E) o usare --restore-passphrase-file FILE.'
+    'restore_needs_from' = 'Le opzioni --restore-* richiedono --restore-from ORIGINE.'
+    'restore_conflict' = '--restore-from non si combina con --update, --reinstall, --uninstall n\u00e9 --node: ripristina un server NUOVO.'
+    'restore_bad_source' = 'Origine del backup non trovata: {0}'
+    'restore_bad_scheme' = 'Origine del backup non supportata: sono accettati solo un percorso locale o un indirizzo https:// (SFTP, S3, ToutPanel Backup: vedere la guida al ripristino di emergenza).'
+    'restore_pass_file_bad' = 'File della passphrase del backup illeggibile o vuoto: {0}'
+    'restore_pass_perm' = '{0} \u00e8 leggibile da altri account: eseguire prima \u00abchmod 600 {1}\u00bb.'
+    'restore_existing' = 'Un ToutPanel \u00e8 gi\u00e0 installato in {0}: --restore-from ripristina un server NUOVO. Per sostituirlo comunque, aggiungere --restore-overwrite (prima viene fatta una copia di sicurezza).'
+    'restore_dry_needs_panel' = '--restore-dry-run richiede un pannello installato (esegue toutpanel reprise apply --dry-run): installare prima o usare la procedura guidata.'
+    'm_restore' = 'Ripristino di emergenza da un backup ToutPanel'
+    'm_restore_d' = 'ripristina pannello, siti, database, DNS e posta su questo nuovo server'
+    'restore_ask_source' = 'Backup (file, cartella o indirizzo https://):'
+    'restore_ask_pass' = 'Passphrase del backup (vuota se l''archivio non \u00e8 cifrato):'
+    'restore_ask_confirm' = 'Pannello, siti, database e impostazioni di questo server proverranno dal backup. Continuare? {0}'
+    'st_restore' = 'Ripristino di emergenza: ripristino dal backup'
+    'restore_start' = 'Ripristino da {0} (l''integrit\u00e0 viene verificata prima di scrivere qualsiasi cosa)'
+    'restore_done' = 'Ripristino completato: pannello, siti, database e impostazioni ripristinati.'
+    'restore_partial' = 'Ripristino terminato con errori: il pannello \u00e8 ripristinato, alcuni passaggi sono falliti. Vedere: toutpanel reprise report'
+    'restore_failed_fallback' = 'Ripristino fallito (lo stato precedente \u00e8 conservato): viene configurato invece un pannello nuovo e vuoto. Correggere la causa, poi eseguire: toutpanel reprise apply ORIGINE --overwrite (o usare la procedura guidata).'
+    'restore_failed_nofallback' = 'Ripristino fallito dopo la sostituzione del pannello: nient''altro viene modificato. Vedere: toutpanel reprise status | report | log.'
+    'restore_dry_done' = 'Simulazione terminata: non \u00e8 stato scritto nulla.'
+    'restore_user_note' = '(account del backup)'
+    'restore_pass_note' = 'quella del pannello ripristinato'
+    'restore_next' = 'Da fare a mano: DNS verso il nuovo IP, certificati, collegamento a ToutWAF, licenza, chiavi SSH. Vedere: toutpanel reprise report'
+    'restore_exit_note' = 'Codice di uscita 5: il ripristino non \u00e8 completo.'
   }
   'pt' = @{
     'lang_name' = 'portugu\u00eas'
@@ -3816,6 +3978,52 @@ $script:Catalog = @{
     'offline_python_failed' = 'N\u00e3o foi poss\u00edvel instalar as depend\u00eancias Python a partir de {0} sem rede (falta o wheel para este Python?). O arquivo foi constru\u00eddo para Python {1}.'
     'offline_dep_skipped' = 'O pacote {0} n\u00e3o est\u00e1 instalado neste servidor nem no arquivo offline: ignorado (o painel n\u00e3o precisa dele para arrancar).'
     'offline_path_bad' = 'O caminho da pasta do arquivo s\u00f3 pode conter letras, d\u00edgitos e os caracteres . _ ~ + @ % - / (recebido: {0}). Mova o arquivo extra\u00eddo para um caminho mais simples, por exemplo /opt/toutpanel-offline.'
+    'dr_stack_freebsd' = 'suporte experimental ao FreeBSD (rc.d, pkg, pf): painel, nginx, PHP-FPM, MariaDB, pf e BIND; e-mail, WAF, VPN e Docker n\u00e3o s\u00e3o suportados'
+    'dr_freebsd_eol' = 'O FreeBSD 13 j\u00e1 n\u00e3o \u00e9 mantido: utilize o FreeBSD 14 ou 15'
+    'dr_freebsd_arch' = 'arquitetura FreeBSD {0}: apenas amd64 \u00e9 visada e esta n\u00e3o foi testada'
+    'fb_pip_deps' = 'FreeBSD: instalando as depend\u00eancias do Python (as nativas v\u00eam dos pacotes py312-*)'
+    'dry_sysupdate_freebsd' = 'n\u00e3o (FreeBSD: freebsd-update e pkgbase exigem rein\u00edcio e ficam por sua conta)'
+    'python_install_failed' = 'O instalador do Python falhou (c\u00f3digo de sa\u00edda {0}). Causa indicada no registo: {1} Registo completo: {2}'
+    'python_log_hint' = 'Registo do instalador do Python: {0}'
+    'python_log_empty' = 'nenhuma linha de erro no registo (verifique que nenhum antiv\u00edrus nem pol\u00edtica bloqueia o instalador e execute novamente).'
+    'python_sig_bad' = 'O instalador do Python descarregado n\u00e3o tem uma assinatura v\u00e1lida da Python Software Foundation (estado: {0}, signat\u00e1rio: {1}): instala\u00e7\u00e3o interrompida, nada foi executado.'
+    'python_sig_unverified' = 'N\u00e3o foi poss\u00edvel verificar por completo a assinatura do instalador do Python ({0}); a continuar (a soma SHA-256 do ficheiro \u00e9 verificada \u00e0 parte quando o reposit\u00f3rio a fornece).'
+    'acl_failed' = 'N\u00e3o foi poss\u00edvel reservar {0} a SYSTEM e Administradores (c\u00f3digo {1}): outras contas locais ainda podem l\u00ea-lo. Corrija com icacls.'
+    'hs_restore' = 'Recupera\u00e7\u00e3o de desastres (restaurar a partir de uma c\u00f3pia do ToutPanel)'
+    'h_restore_from' = 'restaurar este servidor a partir de uma c\u00f3pia \u00abServidor completo\u00bb do ToutPanel em vez de uma instala\u00e7\u00e3o nova (ficheiro, pasta de arquivos, pasta j\u00e1 extra\u00edda ou endere\u00e7o https://)'
+    'h_restore_passphrase_file' = 'ficheiro cuja primeira linha \u00e9 a frase secreta da c\u00f3pia (chmod 600)'
+    'h_restore_passphrase_env' = 'frase secreta da c\u00f3pia (manter com sudo -E); nunca como argumento'
+    'h_restore_sha256' = 'sha256 esperado do arquivo, verificado antes de ler o que quer que seja'
+    'h_restore_sections' = 'sec\u00e7\u00f5es a restaurar, separadas por v\u00edrgulas (por omiss\u00e3o: tudo o que a c\u00f3pia cont\u00e9m; ver toutpanel reprise inspect)'
+    'h_restore_rewrite_dns' = 'reescrever os registos A / AAAA das zonas restauradas: IP_ANTIGO=IP_NOVO (repet\u00edvel)'
+    'h_restore_dry_run' = 'simular a recupera\u00e7\u00e3o num painel instalado: verifica e descreve, n\u00e3o escreve nada'
+    'h_restore_overwrite' = 'permitir substituir um painel j\u00e1 configurado (\u00e9 feita antes uma c\u00f3pia de seguran\u00e7a)'
+    'h_restore_no_stack' = 'n\u00e3o reinstalar a pilha de software que a c\u00f3pia atesta (fazer antes com toutpanel stack apply)'
+    'restore_pass_arg_refused' = 'A frase secreta da c\u00f3pia nunca deve ser passada como argumento (ficaria vis\u00edvel na lista de processos e no hist\u00f3rico da shell). Exporte TOUTPANEL_RESTORE_PASSPHRASE (manter com sudo -E) ou use --restore-passphrase-file FICHEIRO.'
+    'restore_needs_from' = 'As op\u00e7\u00f5es --restore-* exigem --restore-from ORIGEM.'
+    'restore_conflict' = '--restore-from n\u00e3o se combina com --update, --reinstall, --uninstall nem --node: restaura um servidor NOVO.'
+    'restore_bad_source' = 'Origem da c\u00f3pia n\u00e3o encontrada: {0}'
+    'restore_bad_scheme' = 'Origem da c\u00f3pia n\u00e3o suportada: s\u00f3 se aceita um caminho local ou um endere\u00e7o https:// (SFTP, S3, ToutPanel Backup: ver o guia de recupera\u00e7\u00e3o de desastres).'
+    'restore_pass_file_bad' = 'Ficheiro da frase secreta da c\u00f3pia ileg\u00edvel ou vazio: {0}'
+    'restore_pass_perm' = '{0} \u00e9 leg\u00edvel por outras contas: execute primeiro \u00abchmod 600 {1}\u00bb.'
+    'restore_existing' = 'J\u00e1 existe um ToutPanel instalado em {0}: --restore-from restaura um servidor NOVO. Para o substituir mesmo assim, adicione --restore-overwrite (\u00e9 feita antes uma c\u00f3pia de seguran\u00e7a).'
+    'restore_dry_needs_panel' = '--restore-dry-run exige um painel instalado (executa toutpanel reprise apply --dry-run): instale primeiro ou use o assistente de configura\u00e7\u00e3o.'
+    'm_restore' = 'Recupera\u00e7\u00e3o de desastres a partir de uma c\u00f3pia do ToutPanel'
+    'm_restore_d' = 'restaura o painel, os sites, as bases, o DNS e o correio neste servidor novo'
+    'restore_ask_source' = 'C\u00f3pia (ficheiro, pasta ou endere\u00e7o https://):'
+    'restore_ask_pass' = 'Frase secreta da c\u00f3pia (vazia se o arquivo n\u00e3o estiver cifrado):'
+    'restore_ask_confirm' = 'O painel, os sites, as bases e as defini\u00e7\u00f5es deste servidor vir\u00e3o da c\u00f3pia. Continuar? {0}'
+    'st_restore' = 'Recupera\u00e7\u00e3o de desastres: restauro a partir da c\u00f3pia'
+    'restore_start' = 'Restauro a partir de {0} (a integridade \u00e9 verificada antes de escrever o que quer que seja)'
+    'restore_done' = 'Recupera\u00e7\u00e3o conclu\u00edda: painel, sites, bases e defini\u00e7\u00f5es restaurados.'
+    'restore_partial' = 'Recupera\u00e7\u00e3o conclu\u00edda com falhas: o painel est\u00e1 restaurado, alguns passos falharam. Ver: toutpanel reprise report'
+    'restore_failed_fallback' = 'Recupera\u00e7\u00e3o falhada (o estado anterior foi mantido): \u00e9 configurado em vez disso um painel novo e vazio. Corrija a causa e execute: toutpanel reprise apply ORIGEM --overwrite (ou use o assistente de configura\u00e7\u00e3o).'
+    'restore_failed_nofallback' = 'Recupera\u00e7\u00e3o falhada ap\u00f3s a substitui\u00e7\u00e3o do painel: nada mais \u00e9 alterado. Ver: toutpanel reprise status | report | log.'
+    'restore_dry_done' = 'Simula\u00e7\u00e3o terminada: nada foi escrito.'
+    'restore_user_note' = '(conta da c\u00f3pia)'
+    'restore_pass_note' = 'a do painel restaurado'
+    'restore_next' = 'A fazer \u00e0 m\u00e3o: DNS para o novo IP, certificados, liga\u00e7\u00e3o ao ToutWAF, licen\u00e7a, chaves SSH. Ver: toutpanel reprise report'
+    'restore_exit_note' = 'C\u00f3digo de sa\u00edda 5: a recupera\u00e7\u00e3o n\u00e3o est\u00e1 completa.'
   }
   'nl' = @{
     'lang_name' = 'Nederlands'
@@ -4431,6 +4639,52 @@ $script:Catalog = @{
     'offline_python_failed' = 'De Python-afhankelijkheden konden zonder netwerk niet uit {0} worden ge\u00efnstalleerd (ontbrekend wheel voor deze Python?). Het archief is gebouwd voor Python {1}.'
     'offline_dep_skipped' = 'Het pakket {0} is niet op deze server ge\u00efnstalleerd en zit niet in het offline-archief: overgeslagen (het paneel heeft het niet nodig om te starten).'
     'offline_path_bad' = 'Het pad van de archiefmap mag alleen letters, cijfers en de tekens . _ ~ + @ % - / bevatten (ontvangen: {0}). Verplaats het uitgepakte archief naar een eenvoudiger pad zoals /opt/toutpanel-offline.'
+    'dr_stack_freebsd' = 'experimentele FreeBSD-ondersteuning (rc.d, pkg, pf): paneel, nginx, PHP-FPM, MariaDB, pf en BIND; e-mail, WAF, VPN en Docker worden niet ondersteund'
+    'dr_freebsd_eol' = 'FreeBSD 13 wordt niet meer onderhouden: gebruik FreeBSD 14 of 15'
+    'dr_freebsd_arch' = 'FreeBSD-architectuur {0}: alleen amd64 wordt beoogd en deze is niet getest'
+    'fb_pip_deps' = 'FreeBSD: Python-afhankelijkheden worden ge\u00efnstalleerd (de native komen uit de py312-*-pakketten)'
+    'dry_sysupdate_freebsd' = 'nee (FreeBSD: freebsd-update en pkgbase vereisen een herstart en blijven aan u over)'
+    'python_install_failed' = 'Het Python-installatieprogramma is mislukt (afsluitcode {0}). Oorzaak volgens het logboek: {1} Volledig logboek: {2}'
+    'python_log_hint' = 'Logboek van het Python-installatieprogramma: {0}'
+    'python_log_empty' = 'geen foutregel in het logboek (controleer of geen antivirus of beleid het installatieprogramma blokkeert en start opnieuw).'
+    'python_sig_bad' = 'Het gedownloade Python-installatieprogramma heeft geen geldige handtekening van de Python Software Foundation (status: {0}, ondertekenaar: {1}): installatie gestopt, er is niets uitgevoerd.'
+    'python_sig_unverified' = 'De handtekening van het Python-installatieprogramma kon niet volledig worden gecontroleerd ({0}); doorgaan (de SHA-256-som van het bestand wordt apart gecontroleerd wanneer de repository die levert).'
+    'acl_failed' = 'Kan {0} niet beperken tot SYSTEM en Administrators (code {1}): andere lokale accounts kunnen het mogelijk nog lezen. Herstel met icacls.'
+    'hs_restore' = 'Herstel na een calamiteit (vanuit een ToutPanel-back-up)'
+    'h_restore_from' = 'deze server herstellen vanuit een ToutPanel-back-up \u201eVolledige server\u201d in plaats van een nieuwe installatie (bestand, map met archieven, al uitgepakte map of https://-adres)'
+    'h_restore_passphrase_file' = 'bestand waarvan de eerste regel de wachtzin van de back-up is (chmod 600)'
+    'h_restore_passphrase_env' = 'wachtzin van de back-up (behouden met sudo -E); nooit als argument'
+    'h_restore_sha256' = 'verwachte sha256 van het archief, gecontroleerd voordat iets gelezen wordt'
+    'h_restore_sections' = 'te herstellen onderdelen, door komma''s gescheiden (standaard: alles wat de back-up bevat; zie toutpanel reprise inspect)'
+    'h_restore_rewrite_dns' = 'A-/AAAA-records van de herstelde zones herschrijven: OUD_IP=NIEUW_IP (herhaalbaar)'
+    'h_restore_dry_run' = 'het herstel simuleren op een ge\u00efnstalleerd paneel: controleert en beschrijft, schrijft niets'
+    'h_restore_overwrite' = 'het vervangen van een al geconfigureerd paneel toestaan (eerst wordt een veiligheidskopie gemaakt)'
+    'h_restore_no_stack' = 'de softwarestack die de back-up aantoont niet opnieuw installeren (eerst met toutpanel stack apply)'
+    'restore_pass_arg_refused' = 'De wachtzin van de back-up mag nooit als argument worden doorgegeven (ze zou zichtbaar zijn in de proceslijst en de shellgeschiedenis). Exporteer TOUTPANEL_RESTORE_PASSPHRASE (behouden met sudo -E) of gebruik --restore-passphrase-file BESTAND.'
+    'restore_needs_from' = 'De opties --restore-* vereisen --restore-from BRON.'
+    'restore_conflict' = '--restore-from kan niet worden gecombineerd met --update, --reinstall, --uninstall of --node: het herstelt een NIEUWE server.'
+    'restore_bad_source' = 'Back-upbron niet gevonden: {0}'
+    'restore_bad_scheme' = 'Niet-ondersteunde back-upbron: alleen een lokaal pad of een https://-adres wordt geaccepteerd (SFTP, S3, ToutPanel Backup: zie de gids voor herstel na een calamiteit).'
+    'restore_pass_file_bad' = 'Wachtzinbestand van de back-up onleesbaar of leeg: {0}'
+    'restore_pass_perm' = '{0} is leesbaar voor andere accounts: voer eerst \u201echmod 600 {1}\u201d uit.'
+    'restore_existing' = 'Er is al een ToutPanel ge\u00efnstalleerd in {0}: --restore-from herstelt een NIEUWE server. Om het toch te vervangen, voeg --restore-overwrite toe (eerst wordt een veiligheidskopie gemaakt).'
+    'restore_dry_needs_panel' = '--restore-dry-run vereist een ge\u00efnstalleerd paneel (het voert toutpanel reprise apply --dry-run uit): installeer eerst of gebruik de configuratie-assistent.'
+    'm_restore' = 'Herstel na een calamiteit vanuit een ToutPanel-back-up'
+    'm_restore_d' = 'herstelt paneel, sites, databases, DNS en mail op deze nieuwe server'
+    'restore_ask_source' = 'Back-up (bestand, map of https://-adres):'
+    'restore_ask_pass' = 'Wachtzin van de back-up (leeg als het archief niet versleuteld is):'
+    'restore_ask_confirm' = 'Paneel, sites, databases en instellingen van deze server komen uit de back-up. Doorgaan? {0}'
+    'st_restore' = 'Herstel na een calamiteit: terugzetten vanuit de back-up'
+    'restore_start' = 'Herstellen vanuit {0} (de integriteit wordt gecontroleerd voordat iets wordt geschreven)'
+    'restore_done' = 'Herstel voltooid: paneel, sites, databases en instellingen hersteld.'
+    'restore_partial' = 'Herstel be\u00ebindigd met fouten: het paneel is hersteld, sommige stappen zijn mislukt. Zie: toutpanel reprise report'
+    'restore_failed_fallback' = 'Herstel mislukt (de vorige toestand is bewaard): in plaats daarvan wordt een nieuw leeg paneel ingesteld. Los de oorzaak op en voer uit: toutpanel reprise apply BRON --overwrite (of gebruik de configuratie-assistent).'
+    'restore_failed_nofallback' = 'Herstel mislukt na het vervangen van het paneel: er wordt niets anders gewijzigd. Zie: toutpanel reprise status | report | log.'
+    'restore_dry_done' = 'Simulatie be\u00ebindigd: er is niets geschreven.'
+    'restore_user_note' = '(account uit de back-up)'
+    'restore_pass_note' = 'dat van het herstelde paneel'
+    'restore_next' = 'Handmatig te doen: DNS naar het nieuwe IP, certificaten, ToutWAF-koppeling, licentie, SSH-sleutels. Zie: toutpanel reprise report'
+    'restore_exit_note' = 'Afsluitcode 5: het herstel is niet volledig.'
   }
   'ru' = @{
     'lang_name' = '\u0440\u0443\u0441\u0441\u043a\u0438\u0439'
@@ -5046,6 +5300,52 @@ $script:Catalog = @{
     'offline_python_failed' = '\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0438 Python \u0438\u0437 {0} \u0431\u0435\u0437 \u0441\u0435\u0442\u0438 (\u043d\u0435\u0442 wheel \u0434\u043b\u044f \u044d\u0442\u043e\u0433\u043e Python?). \u0410\u0440\u0445\u0438\u0432 \u0441\u043e\u0431\u0440\u0430\u043d \u0434\u043b\u044f Python {1}.'
     'offline_dep_skipped' = '\u041f\u0430\u043a\u0435\u0442 {0} \u043d\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d \u043d\u0430 \u044d\u0442\u043e\u043c \u0441\u0435\u0440\u0432\u0435\u0440\u0435 \u0438 \u043e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u0432 \u043e\u0444\u043b\u0430\u0439\u043d-\u0430\u0440\u0445\u0438\u0432\u0435: \u043f\u0440\u043e\u043f\u0443\u0449\u0435\u043d (\u043f\u0430\u043d\u0435\u043b\u0438 \u043e\u043d \u043d\u0435 \u043d\u0443\u0436\u0435\u043d \u0434\u043b\u044f \u0437\u0430\u043f\u0443\u0441\u043a\u0430).'
     'offline_path_bad' = '\u041f\u0443\u0442\u044c \u043a \u043f\u0430\u043f\u043a\u0435 \u0430\u0440\u0445\u0438\u0432\u0430 \u043c\u043e\u0436\u0435\u0442 \u0441\u043e\u0434\u0435\u0440\u0436\u0430\u0442\u044c \u0442\u043e\u043b\u044c\u043a\u043e \u0431\u0443\u043a\u0432\u044b, \u0446\u0438\u0444\u0440\u044b \u0438 \u0441\u0438\u043c\u0432\u043e\u043b\u044b . _ ~ + @ % - / (\u043f\u043e\u043b\u0443\u0447\u0435\u043d\u043e: {0}). \u041f\u0435\u0440\u0435\u043c\u0435\u0441\u0442\u0438\u0442\u0435 \u0440\u0430\u0441\u043f\u0430\u043a\u043e\u0432\u0430\u043d\u043d\u044b\u0439 \u0430\u0440\u0445\u0438\u0432 \u043f\u043e \u0431\u043e\u043b\u0435\u0435 \u043f\u0440\u043e\u0441\u0442\u043e\u043c\u0443 \u043f\u0443\u0442\u0438, \u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 /opt/toutpanel-offline.'
+    'dr_stack_freebsd' = '\u044d\u043a\u0441\u043f\u0435\u0440\u0438\u043c\u0435\u043d\u0442\u0430\u043b\u044c\u043d\u0430\u044f \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430 FreeBSD (rc.d, pkg, pf): \u043f\u0430\u043d\u0435\u043b\u044c, nginx, PHP-FPM, MariaDB, pf \u0438 BIND; \u043f\u043e\u0447\u0442\u0430, WAF, VPN \u0438 Docker \u043d\u0435 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044e\u0442\u0441\u044f'
+    'dr_freebsd_eol' = 'FreeBSD 13 \u0431\u043e\u043b\u044c\u0448\u0435 \u043d\u0435 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044f: \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439\u0442\u0435 FreeBSD 14 \u0438\u043b\u0438 15'
+    'dr_freebsd_arch' = '\u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430 FreeBSD {0}: \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e amd64, \u044d\u0442\u0430 \u043d\u0435 \u0442\u0435\u0441\u0442\u0438\u0440\u043e\u0432\u0430\u043b\u0430\u0441\u044c'
+    'fb_pip_deps' = 'FreeBSD: \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0435\u0439 Python (\u043d\u0430\u0442\u0438\u0432\u043d\u044b\u0435 \u0431\u0435\u0440\u0443\u0442\u0441\u044f \u0438\u0437 \u043f\u0430\u043a\u0435\u0442\u043e\u0432 py312-*)'
+    'dry_sysupdate_freebsd' = '\u043d\u0435\u0442 (FreeBSD: freebsd-update \u0438 pkgbase \u0442\u0440\u0435\u0431\u0443\u044e\u0442 \u043f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0438 \u0438 \u043e\u0441\u0442\u0430\u044e\u0442\u0441\u044f \u043d\u0430 \u0432\u0430\u0448\u0435\u0439 \u0441\u0442\u043e\u0440\u043e\u043d\u0435)'
+    'python_install_failed' = '\u0423\u0441\u0442\u0430\u043d\u043e\u0432\u0449\u0438\u043a Python \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043b\u0441\u044f \u0441 \u043e\u0448\u0438\u0431\u043a\u043e\u0439 (\u043a\u043e\u0434 \u0432\u044b\u0445\u043e\u0434\u0430 {0}). \u041f\u0440\u0438\u0447\u0438\u043d\u0430 \u0438\u0437 \u0435\u0433\u043e \u0436\u0443\u0440\u043d\u0430\u043b\u0430: {1} \u041f\u043e\u043b\u043d\u044b\u0439 \u0436\u0443\u0440\u043d\u0430\u043b: {2}'
+    'python_log_hint' = '\u0416\u0443\u0440\u043d\u0430\u043b \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0449\u0438\u043a\u0430 Python: {0}'
+    'python_log_empty' = '\u0432 \u0436\u0443\u0440\u043d\u0430\u043b\u0435 \u043d\u0435\u0442 \u0441\u0442\u0440\u043e\u043a\u0438 \u0441 \u043e\u0448\u0438\u0431\u043a\u043e\u0439 (\u043f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435, \u0447\u0442\u043e \u0430\u043d\u0442\u0438\u0432\u0438\u0440\u0443\u0441 \u0438\u043b\u0438 \u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0430 \u043d\u0435 \u0431\u043b\u043e\u043a\u0438\u0440\u0443\u044e\u0442 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0449\u0438\u043a, \u0438 \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u0435 \u0441\u043d\u043e\u0432\u0430).'
+    'python_sig_bad' = '\u0423 \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d\u043d\u043e\u0433\u043e \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0449\u0438\u043a\u0430 Python \u043d\u0435\u0442 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0439 \u043f\u043e\u0434\u043f\u0438\u0441\u0438 Python Software Foundation (\u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435: {0}, \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u0432\u0448\u0438\u0439: {1}): \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0430 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0430, \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u0437\u0430\u043f\u0443\u0441\u043a\u0430\u043b\u043e\u0441\u044c.'
+    'python_sig_unverified' = '\u041f\u043e\u0434\u043f\u0438\u0441\u044c \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0449\u0438\u043a\u0430 Python \u043d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u043f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e ({0}); \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0430\u0435\u043c (\u0441\u0443\u043c\u043c\u0430 SHA-256 \u0444\u0430\u0439\u043b\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u0442\u0441\u044f \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e, \u0435\u0441\u043b\u0438 \u0435\u0451 \u043f\u0440\u0435\u0434\u043e\u0441\u0442\u0430\u0432\u043b\u044f\u0435\u0442 \u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u0438\u0439).'
+    'acl_failed' = '\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0438\u0442\u044c \u0434\u043e\u0441\u0442\u0443\u043f \u043a {0} \u0442\u043e\u043b\u044c\u043a\u043e SYSTEM \u0438 \u0430\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440\u0430\u043c (\u043a\u043e\u0434 {1}): \u0434\u0440\u0443\u0433\u0438\u0435 \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0435 \u0443\u0447\u0451\u0442\u043d\u044b\u0435 \u0437\u0430\u043f\u0438\u0441\u0438 \u043c\u043e\u0433\u0443\u0442 \u0435\u0433\u043e \u0447\u0438\u0442\u0430\u0442\u044c. \u0418\u0441\u043f\u0440\u0430\u0432\u044c\u0442\u0435 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e icacls.'
+    'hs_restore' = '\u0410\u0432\u0430\u0440\u0438\u0439\u043d\u043e\u0435 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 (\u0438\u0437 \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u043e\u0439 \u043a\u043e\u043f\u0438\u0438 ToutPanel)'
+    'h_restore_from' = '\u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u044d\u0442\u043e\u0442 \u0441\u0435\u0440\u0432\u0435\u0440 \u0438\u0437 \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u043e\u0439 \u043a\u043e\u043f\u0438\u0438 ToutPanel \u00ab\u041f\u043e\u043b\u043d\u044b\u0439 \u0441\u0435\u0440\u0432\u0435\u0440\u00bb \u0432\u043c\u0435\u0441\u0442\u043e \u043d\u043e\u0432\u043e\u0439 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0438 (\u0444\u0430\u0439\u043b, \u043f\u0430\u043f\u043a\u0430 \u0441 \u0430\u0440\u0445\u0438\u0432\u0430\u043c\u0438, \u0443\u0436\u0435 \u0440\u0430\u0441\u043f\u0430\u043a\u043e\u0432\u0430\u043d\u043d\u0430\u044f \u043f\u0430\u043f\u043a\u0430 \u0438\u043b\u0438 \u0430\u0434\u0440\u0435\u0441 https://)'
+    'h_restore_passphrase_file' = '\u0444\u0430\u0439\u043b, \u043f\u0435\u0440\u0432\u0430\u044f \u0441\u0442\u0440\u043e\u043a\u0430 \u043a\u043e\u0442\u043e\u0440\u043e\u0433\u043e \u2014 \u043f\u0430\u0440\u043e\u043b\u044c\u043d\u0430\u044f \u0444\u0440\u0430\u0437\u0430 \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u043e\u0439 \u043a\u043e\u043f\u0438\u0438 (chmod 600)'
+    'h_restore_passphrase_env' = '\u043f\u0430\u0440\u043e\u043b\u044c\u043d\u0430\u044f \u0444\u0440\u0430\u0437\u0430 \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u043e\u0439 \u043a\u043e\u043f\u0438\u0438 (\u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f \u0447\u0435\u0440\u0435\u0437 sudo -E); \u043d\u0438\u043a\u043e\u0433\u0434\u0430 \u043d\u0435 \u0430\u0440\u0433\u0443\u043c\u0435\u043d\u0442\u043e\u043c'
+    'h_restore_sha256' = '\u043e\u0436\u0438\u0434\u0430\u0435\u043c\u044b\u0439 sha256 \u0430\u0440\u0445\u0438\u0432\u0430, \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u0442\u0441\u044f \u0434\u043e \u043b\u044e\u0431\u043e\u0433\u043e \u0447\u0442\u0435\u043d\u0438\u044f'
+    'h_restore_sections' = '\u0440\u0430\u0437\u0434\u0435\u043b\u044b \u0434\u043b\u044f \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f \u0447\u0435\u0440\u0435\u0437 \u0437\u0430\u043f\u044f\u0442\u0443\u044e (\u043f\u043e \u0443\u043c\u043e\u043b\u0447\u0430\u043d\u0438\u044e \u0432\u0441\u0451, \u0447\u0442\u043e \u0435\u0441\u0442\u044c \u0432 \u043a\u043e\u043f\u0438\u0438; \u0441\u043c. toutpanel reprise inspect)'
+    'h_restore_rewrite_dns' = '\u043f\u0435\u0440\u0435\u043f\u0438\u0441\u0430\u0442\u044c \u0437\u0430\u043f\u0438\u0441\u0438 A / AAAA \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u044b\u0445 \u0437\u043e\u043d: \u0421\u0422\u0410\u0420\u042b\u0419_IP=\u041d\u041e\u0412\u042b\u0419_IP (\u043c\u043e\u0436\u043d\u043e \u043f\u043e\u0432\u0442\u043e\u0440\u044f\u0442\u044c)'
+    'h_restore_dry_run' = '\u0438\u043c\u0438\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u043d\u0430 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u043e\u0439 \u043f\u0430\u043d\u0435\u043b\u0438: \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u0442 \u0438 \u043e\u043f\u0438\u0441\u044b\u0432\u0430\u0435\u0442, \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u0437\u0430\u043f\u0438\u0441\u044b\u0432\u0430\u0435\u0442'
+    'h_restore_overwrite' = '\u0440\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u044c \u0437\u0430\u043c\u0435\u043d\u0443 \u0443\u0436\u0435 \u043d\u0430\u0441\u0442\u0440\u043e\u0435\u043d\u043d\u043e\u0439 \u043f\u0430\u043d\u0435\u043b\u0438 (\u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u0441\u043e\u0437\u0434\u0430\u0451\u0442\u0441\u044f \u0441\u0442\u0440\u0430\u0445\u043e\u0432\u043e\u0447\u043d\u0430\u044f \u043a\u043e\u043f\u0438\u044f)'
+    'h_restore_no_stack' = '\u043d\u0435 \u043f\u0435\u0440\u0435\u0443\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0442\u044c \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u043d\u044b\u0439 \u0441\u0442\u0435\u043a, \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0432 \u043a\u043e\u043f\u0438\u0438 (\u0441\u0434\u0435\u043b\u0430\u0439\u0442\u0435 \u044d\u0442\u043e \u0437\u0430\u0440\u0430\u043d\u0435\u0435 \u0447\u0435\u0440\u0435\u0437 toutpanel stack apply)'
+    'restore_pass_arg_refused' = '\u041f\u0430\u0440\u043e\u043b\u044c\u043d\u0443\u044e \u0444\u0440\u0430\u0437\u0443 \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u043e\u0439 \u043a\u043e\u043f\u0438\u0438 \u043d\u0435\u043b\u044c\u0437\u044f \u043f\u0435\u0440\u0435\u0434\u0430\u0432\u0430\u0442\u044c \u0430\u0440\u0433\u0443\u043c\u0435\u043d\u0442\u043e\u043c (\u043e\u043d\u0430 \u0431\u0443\u0434\u0435\u0442 \u0432\u0438\u0434\u043d\u0430 \u0432 \u0441\u043f\u0438\u0441\u043a\u0435 \u043f\u0440\u043e\u0446\u0435\u0441\u0441\u043e\u0432 \u0438 \u0438\u0441\u0442\u043e\u0440\u0438\u0438 \u043e\u0431\u043e\u043b\u043e\u0447\u043a\u0438). \u042d\u043a\u0441\u043f\u043e\u0440\u0442\u0438\u0440\u0443\u0439\u0442\u0435 TOUTPANEL_RESTORE_PASSPHRASE (\u0441\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u0442\u0441\u044f \u0447\u0435\u0440\u0435\u0437 sudo -E) \u0438\u043b\u0438 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439\u0442\u0435 --restore-passphrase-file \u0424\u0410\u0419\u041b.'
+    'restore_needs_from' = '\u041f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b --restore-* \u0442\u0440\u0435\u0431\u0443\u044e\u0442 --restore-from \u0418\u0421\u0422\u041e\u0427\u041d\u0418\u041a.'
+    'restore_conflict' = '--restore-from \u043d\u0435\u043b\u044c\u0437\u044f \u0441\u043e\u0447\u0435\u0442\u0430\u0442\u044c \u0441 --update, --reinstall, --uninstall \u0438 --node: \u043e\u043d \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0435\u0442 \u041d\u041e\u0412\u042b\u0419 \u0441\u0435\u0440\u0432\u0435\u0440.'
+    'restore_bad_source' = '\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u043e\u0439 \u043a\u043e\u043f\u0438\u0438 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d: {0}'
+    'restore_bad_scheme' = '\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u043a\u043e\u043f\u0438\u0438 \u043d\u0435 \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044f: \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0439 \u043f\u0443\u0442\u044c \u0438\u043b\u0438 \u0430\u0434\u0440\u0435\u0441 https:// (SFTP, S3, ToutPanel Backup: \u0441\u043c. \u0440\u0443\u043a\u043e\u0432\u043e\u0434\u0441\u0442\u0432\u043e \u043f\u043e \u0430\u0432\u0430\u0440\u0438\u0439\u043d\u043e\u043c\u0443 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044e).'
+    'restore_pass_file_bad' = '\u0424\u0430\u0439\u043b \u043f\u0430\u0440\u043e\u043b\u044c\u043d\u043e\u0439 \u0444\u0440\u0430\u0437\u044b \u043a\u043e\u043f\u0438\u0438 \u043d\u0435\u0447\u0438\u0442\u0430\u0435\u043c \u0438\u043b\u0438 \u043f\u0443\u0441\u0442: {0}'
+    'restore_pass_perm' = '{0} \u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d \u0434\u043b\u044f \u0447\u0442\u0435\u043d\u0438\u044f \u0434\u0440\u0443\u0433\u0438\u043c \u0443\u0447\u0451\u0442\u043d\u044b\u043c \u0437\u0430\u043f\u0438\u0441\u044f\u043c: \u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u0432\u044b\u043f\u043e\u043b\u043d\u0438\u0442\u0435 \u00abchmod 600 {1}\u00bb.'
+    'restore_existing' = '\u0412 {0} \u0443\u0436\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d ToutPanel: --restore-from \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0435\u0442 \u041d\u041e\u0412\u042b\u0419 \u0441\u0435\u0440\u0432\u0435\u0440. \u0427\u0442\u043e\u0431\u044b \u0432\u0441\u0451 \u0436\u0435 \u0437\u0430\u043c\u0435\u043d\u0438\u0442\u044c \u0435\u0433\u043e, \u0434\u043e\u0431\u0430\u0432\u044c\u0442\u0435 --restore-overwrite (\u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u0441\u043e\u0437\u0434\u0430\u0451\u0442\u0441\u044f \u0441\u0442\u0440\u0430\u0445\u043e\u0432\u043e\u0447\u043d\u0430\u044f \u043a\u043e\u043f\u0438\u044f).'
+    'restore_dry_needs_panel' = '--restore-dry-run \u0442\u0440\u0435\u0431\u0443\u0435\u0442 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u043e\u0439 \u043f\u0430\u043d\u0435\u043b\u0438 (\u0437\u0430\u043f\u0443\u0441\u043a\u0430\u0435\u0442 toutpanel reprise apply --dry-run): \u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435 \u0438\u043b\u0438 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439\u0442\u0435 \u043c\u0430\u0441\u0442\u0435\u0440 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438.'
+    'm_restore' = '\u0410\u0432\u0430\u0440\u0438\u0439\u043d\u043e\u0435 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u0438\u0437 \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u043e\u0439 \u043a\u043e\u043f\u0438\u0438 ToutPanel'
+    'm_restore_d' = '\u0432\u043e\u0441\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0435\u0442 \u043f\u0430\u043d\u0435\u043b\u044c, \u0441\u0430\u0439\u0442\u044b, \u0431\u0430\u0437\u044b, DNS \u0438 \u043f\u043e\u0447\u0442\u0443 \u043d\u0430 \u044d\u0442\u043e\u043c \u043d\u043e\u0432\u043e\u043c \u0441\u0435\u0440\u0432\u0435\u0440\u0435'
+    'restore_ask_source' = '\u0420\u0435\u0437\u0435\u0440\u0432\u043d\u0430\u044f \u043a\u043e\u043f\u0438\u044f (\u0444\u0430\u0439\u043b, \u043f\u0430\u043f\u043a\u0430 \u0438\u043b\u0438 \u0430\u0434\u0440\u0435\u0441 https://):'
+    'restore_ask_pass' = '\u041f\u0430\u0440\u043e\u043b\u044c\u043d\u0430\u044f \u0444\u0440\u0430\u0437\u0430 \u043a\u043e\u043f\u0438\u0438 (\u043f\u0443\u0441\u0442\u043e, \u0435\u0441\u043b\u0438 \u0430\u0440\u0445\u0438\u0432 \u043d\u0435 \u0437\u0430\u0448\u0438\u0444\u0440\u043e\u0432\u0430\u043d):'
+    'restore_ask_confirm' = '\u041f\u0430\u043d\u0435\u043b\u044c, \u0441\u0430\u0439\u0442\u044b, \u0431\u0430\u0437\u044b \u0438 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u044d\u0442\u043e\u0433\u043e \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u0431\u0443\u0434\u0443\u0442 \u0432\u0437\u044f\u0442\u044b \u0438\u0437 \u043a\u043e\u043f\u0438\u0438. \u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c? {0}'
+    'st_restore' = '\u0410\u0432\u0430\u0440\u0438\u0439\u043d\u043e\u0435 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435: \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u0438\u0437 \u043a\u043e\u043f\u0438\u0438'
+    'restore_start' = '\u0412\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u0438\u0437 {0} (\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u044c \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u0442\u0441\u044f \u0434\u043e \u043b\u044e\u0431\u043e\u0439 \u0437\u0430\u043f\u0438\u0441\u0438)'
+    'restore_done' = '\u0412\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u043e: \u043f\u0430\u043d\u0435\u043b\u044c, \u0441\u0430\u0439\u0442\u044b, \u0431\u0430\u0437\u044b \u0438 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u044b.'
+    'restore_partial' = '\u0412\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u043e \u0441 \u043e\u0448\u0438\u0431\u043a\u0430\u043c\u0438: \u043f\u0430\u043d\u0435\u043b\u044c \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0430, \u043d\u0435\u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0448\u0430\u0433\u0438 \u043d\u0435 \u0443\u0434\u0430\u043b\u0438\u0441\u044c. \u0421\u043c.: toutpanel reprise report'
+    'restore_failed_fallback' = '\u0412\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u043d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c (\u043f\u0440\u0435\u0436\u043d\u0435\u0435 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u043e): \u0432\u043c\u0435\u0441\u0442\u043e \u044d\u0442\u043e\u0433\u043e \u043d\u0430\u0441\u0442\u0440\u043e\u0435\u043d\u0430 \u043d\u043e\u0432\u0430\u044f \u043f\u0443\u0441\u0442\u0430\u044f \u043f\u0430\u043d\u0435\u043b\u044c. \u0423\u0441\u0442\u0440\u0430\u043d\u0438\u0442\u0435 \u043f\u0440\u0438\u0447\u0438\u043d\u0443 \u0438 \u0432\u044b\u043f\u043e\u043b\u043d\u0438\u0442\u0435: toutpanel reprise apply \u0418\u0421\u0422\u041e\u0427\u041d\u0418\u041a --overwrite (\u0438\u043b\u0438 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439\u0442\u0435 \u043c\u0430\u0441\u0442\u0435\u0440 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438).'
+    'restore_failed_nofallback' = '\u0412\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u043d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043f\u043e\u0441\u043b\u0435 \u0437\u0430\u043c\u0435\u043d\u044b \u043f\u0430\u043d\u0435\u043b\u0438: \u0431\u043e\u043b\u044c\u0448\u0435 \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u043e. \u0421\u043c.: toutpanel reprise status | report | log.'
+    'restore_dry_done' = '\u0418\u043c\u0438\u0442\u0430\u0446\u0438\u044f \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0430: \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u0437\u0430\u043f\u0438\u0441\u0430\u043d\u043e.'
+    'restore_user_note' = '(\u0443\u0447\u0451\u0442\u043d\u0430\u044f \u0437\u0430\u043f\u0438\u0441\u044c \u0438\u0437 \u043a\u043e\u043f\u0438\u0438)'
+    'restore_pass_note' = '\u043f\u0430\u0440\u043e\u043b\u044c \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u043e\u0439 \u043f\u0430\u043d\u0435\u043b\u0438'
+    'restore_next' = '\u0412\u0440\u0443\u0447\u043d\u0443\u044e: DNS \u043d\u0430 \u043d\u043e\u0432\u044b\u0439 IP, \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u044b, \u0441\u0432\u044f\u0437\u044c \u0441 ToutWAF, \u043b\u0438\u0446\u0435\u043d\u0437\u0438\u044f, \u043a\u043b\u044e\u0447\u0438 SSH. \u0421\u043c.: toutpanel reprise report'
+    'restore_exit_note' = '\u041a\u043e\u0434 \u0432\u044b\u0445\u043e\u0434\u0430 5: \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u043d\u0435 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u043e \u043f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e.'
   }
   'zh' = @{
     'lang_name' = '\u4e2d\u6587'
@@ -5661,6 +5961,52 @@ $script:Catalog = @{
     'offline_python_failed' = '\u65e0\u6cd5\u5728\u65e0\u7f51\u7edc\u60c5\u51b5\u4e0b\u4ece {0} \u5b89\u88c5 Python \u4f9d\u8d56\uff08\u7f3a\u5c11\u9002\u7528\u4e8e\u6b64 Python \u7684 wheel\uff1f\uff09\u3002\u8be5\u5f52\u6863\u662f\u4e3a Python {1} \u6784\u5efa\u7684\u3002'
     'offline_dep_skipped' = '\u6b64\u670d\u52a1\u5668\u4e0a\u672a\u5b89\u88c5\u8f6f\u4ef6\u5305 {0}\uff0c\u79bb\u7ebf\u5f52\u6863\u4e2d\u4e5f\u6ca1\u6709\uff1a\u5df2\u8df3\u8fc7\uff08\u9762\u677f\u542f\u52a8\u4e0d\u9700\u8981\u5b83\uff09\u3002'
     'offline_path_bad' = '\u5f52\u6863\u76ee\u5f55\u8def\u5f84\u53ea\u80fd\u5305\u542b\u5b57\u6bcd\u3001\u6570\u5b57\u548c\u5b57\u7b26 . _ ~ + @ % - /\uff08\u6536\u5230\uff1a{0}\uff09\u3002\u8bf7\u628a\u89e3\u538b\u540e\u7684\u5f52\u6863\u79fb\u5230\u66f4\u7b80\u5355\u7684\u8def\u5f84\uff0c\u4f8b\u5982 /opt/toutpanel-offline\u3002'
+    'dr_stack_freebsd' = 'FreeBSD \u5b9e\u9a8c\u6027\u652f\u6301\uff08rc.d\u3001pkg\u3001pf\uff09\uff1a\u9762\u677f\u3001nginx\u3001PHP-FPM\u3001MariaDB\u3001pf \u548c BIND\uff1b\u90ae\u4ef6\u3001WAF\u3001VPN \u548c Docker \u4e0d\u53d7\u652f\u6301'
+    'dr_freebsd_eol' = 'FreeBSD 13 \u5df2\u4e0d\u518d\u7ef4\u62a4\uff1a\u8bf7\u4f7f\u7528 FreeBSD 14 \u6216 15'
+    'dr_freebsd_arch' = 'FreeBSD \u67b6\u6784 {0}\uff1a\u4ec5\u9762\u5411 amd64\uff0c\u6b64\u67b6\u6784\u672a\u7ecf\u6d4b\u8bd5'
+    'fb_pip_deps' = 'FreeBSD\uff1a\u6b63\u5728\u5b89\u88c5 Python \u4f9d\u8d56\uff08\u539f\u751f\u4f9d\u8d56\u6765\u81ea py312-* \u8f6f\u4ef6\u5305\uff09'
+    'dry_sysupdate_freebsd' = '\u5426\uff08FreeBSD\uff1afreebsd-update \u548c pkgbase \u9700\u8981\u91cd\u542f\uff0c\u7531\u60a8\u81ea\u884c\u5904\u7406\uff09'
+    'python_install_failed' = 'Python \u5b89\u88c5\u7a0b\u5e8f\u5931\u8d25\uff08\u9000\u51fa\u4ee3\u7801 {0}\uff09\u3002\u5176\u65e5\u5fd7\u4e2d\u7684\u539f\u56e0\uff1a{1} \u5b8c\u6574\u65e5\u5fd7\uff1a{2}'
+    'python_log_hint' = 'Python \u5b89\u88c5\u7a0b\u5e8f\u65e5\u5fd7\uff1a{0}'
+    'python_log_empty' = '\u65e5\u5fd7\u4e2d\u6ca1\u6709\u9519\u8bef\u884c\uff08\u8bf7\u68c0\u67e5\u6740\u6bd2\u8f6f\u4ef6\u6216\u7b56\u7565\u662f\u5426\u963b\u6b62\u4e86\u5b89\u88c5\u7a0b\u5e8f\uff0c\u7136\u540e\u91cd\u65b0\u8fd0\u884c\uff09\u3002'
+    'python_sig_bad' = '\u4e0b\u8f7d\u7684 Python \u5b89\u88c5\u7a0b\u5e8f\u6ca1\u6709\u6709\u6548\u7684 Python Software Foundation \u7b7e\u540d\uff08\u72b6\u6001\uff1a{0}\uff0c\u7b7e\u540d\u8005\uff1a{1}\uff09\uff1a\u5b89\u88c5\u5df2\u505c\u6b62\uff0c\u672a\u8fd0\u884c\u4efb\u4f55\u5185\u5bb9\u3002'
+    'python_sig_unverified' = '\u65e0\u6cd5\u5b8c\u6574\u9a8c\u8bc1 Python \u5b89\u88c5\u7a0b\u5e8f\u7684\u7b7e\u540d\uff08{0}\uff09\uff1b\u7ee7\u7eed\uff08\u4ed3\u5e93\u63d0\u4f9b SHA-256 \u65f6\u4f1a\u53e6\u884c\u6821\u9a8c\u6587\u4ef6\uff09\u3002'
+    'acl_failed' = '\u65e0\u6cd5\u5c06 {0} \u7684\u6743\u9650\u9650\u5236\u4e3a\u4ec5 SYSTEM \u548c\u7ba1\u7406\u5458\uff08\u4ee3\u7801 {1}\uff09\uff1a\u5176\u4ed6\u672c\u5730\u8d26\u6237\u53ef\u80fd\u4ecd\u53ef\u8bfb\u53d6\u3002\u8bf7\u4f7f\u7528 icacls \u4fee\u590d\u3002'
+    'hs_restore' = '\u707e\u96be\u6062\u590d\uff08\u4ece ToutPanel \u5907\u4efd\u8fd8\u539f\uff09'
+    'h_restore_from' = '\u7528 ToutPanel\u201c\u5b8c\u6574\u670d\u52a1\u5668\u201d\u5907\u4efd\u8fd8\u539f\u6b64\u670d\u52a1\u5668\uff0c\u800c\u975e\u5168\u65b0\u5b89\u88c5\uff08\u6587\u4ef6\u3001\u5b58\u6863\u6587\u4ef6\u5939\u3001\u5df2\u89e3\u538b\u6587\u4ef6\u5939\u6216 https:// \u5730\u5740\uff09'
+    'h_restore_passphrase_file' = '\u6587\u4ef6\u7684\u7b2c\u4e00\u884c\u4e3a\u5907\u4efd\u53e3\u4ee4\uff08chmod 600\uff09'
+    'h_restore_passphrase_env' = '\u5907\u4efd\u53e3\u4ee4\uff08\u7528 sudo -E \u4fdd\u7559\uff09\uff1b\u7edd\u4e0d\u4f5c\u4e3a\u53c2\u6570'
+    'h_restore_sha256' = '\u5f52\u6863\u7684\u9884\u671f sha256\uff0c\u5728\u8bfb\u53d6\u4efb\u4f55\u5185\u5bb9\u4e4b\u524d\u6821\u9a8c'
+    'h_restore_sections' = '\u8981\u8fd8\u539f\u7684\u90e8\u5206\uff0c\u4ee5\u9017\u53f7\u5206\u9694\uff08\u9ed8\u8ba4\uff1a\u5907\u4efd\u5305\u542b\u7684\u5168\u90e8\u5185\u5bb9\uff1b\u89c1 toutpanel reprise inspect\uff09'
+    'h_restore_rewrite_dns' = '\u6539\u5199\u5df2\u8fd8\u539f\u533a\u57df\u7684 A / AAAA \u8bb0\u5f55\uff1a\u65e7IP=\u65b0IP\uff08\u53ef\u91cd\u590d\uff09'
+    'h_restore_dry_run' = '\u5728\u5df2\u5b89\u88c5\u7684\u9762\u677f\u4e0a\u6a21\u62df\u6062\u590d\uff1a\u53ea\u9a8c\u8bc1\u548c\u8bf4\u660e\uff0c\u4e0d\u5199\u5165\u4efb\u4f55\u5185\u5bb9'
+    'h_restore_overwrite' = '\u5141\u8bb8\u66ff\u6362\u5df2\u914d\u7f6e\u7684\u9762\u677f\uff08\u4e8b\u5148\u4f1a\u505a\u5b89\u5168\u526f\u672c\uff09'
+    'h_restore_no_stack' = '\u4e0d\u91cd\u65b0\u5b89\u88c5\u5907\u4efd\u6240\u793a\u7684\u8f6f\u4ef6\u6808\uff08\u8bf7\u4e8b\u5148\u7528 toutpanel stack apply \u5b8c\u6210\uff09'
+    'restore_pass_arg_refused' = '\u7edd\u4e0d\u80fd\u628a\u5907\u4efd\u53e3\u4ee4\u4f5c\u4e3a\u53c2\u6570\u4f20\u9012\uff08\u5b83\u4f1a\u51fa\u73b0\u5728\u8fdb\u7a0b\u5217\u8868\u548c shell \u5386\u53f2\u4e2d\uff09\u3002\u8bf7\u5bfc\u51fa TOUTPANEL_RESTORE_PASSPHRASE\uff08\u7528 sudo -E \u4fdd\u7559\uff09\uff0c\u6216\u4f7f\u7528 --restore-passphrase-file \u6587\u4ef6\u3002'
+    'restore_needs_from' = '--restore-* \u9009\u9879\u9700\u8981 --restore-from \u6765\u6e90\u3002'
+    'restore_conflict' = '--restore-from \u4e0d\u80fd\u4e0e --update\u3001--reinstall\u3001--uninstall \u6216 --node \u540c\u65f6\u4f7f\u7528\uff1a\u5b83\u8fd8\u539f\u7684\u662f\u4e00\u53f0\u5168\u65b0\u670d\u52a1\u5668\u3002'
+    'restore_bad_source' = '\u627e\u4e0d\u5230\u5907\u4efd\u6765\u6e90\uff1a{0}'
+    'restore_bad_scheme' = '\u4e0d\u652f\u6301\u7684\u5907\u4efd\u6765\u6e90\uff1a\u4ec5\u63a5\u53d7\u672c\u5730\u8def\u5f84\u6216 https:// \u5730\u5740\uff08SFTP\u3001S3\u3001ToutPanel Backup\uff1a\u89c1\u707e\u96be\u6062\u590d\u6307\u5357\uff09\u3002'
+    'restore_pass_file_bad' = '\u5907\u4efd\u53e3\u4ee4\u6587\u4ef6\u65e0\u6cd5\u8bfb\u53d6\u6216\u4e3a\u7a7a\uff1a{0}'
+    'restore_pass_perm' = '{0} \u53ef\u88ab\u5176\u4ed6\u8d26\u6237\u8bfb\u53d6\uff1a\u8bf7\u5148\u6267\u884c\u201cchmod 600 {1}\u201d\u3002'
+    'restore_existing' = '{0} \u4e2d\u5df2\u5b89\u88c5 ToutPanel\uff1a--restore-from \u8fd8\u539f\u7684\u662f\u5168\u65b0\u670d\u52a1\u5668\u3002\u82e5\u4ecd\u8981\u66ff\u6362\uff0c\u8bf7\u52a0\u4e0a --restore-overwrite\uff08\u4e8b\u5148\u4f1a\u505a\u5b89\u5168\u526f\u672c\uff09\u3002'
+    'restore_dry_needs_panel' = '--restore-dry-run \u9700\u8981\u5df2\u5b89\u88c5\u7684\u9762\u677f\uff08\u5b83\u4f1a\u8fd0\u884c toutpanel reprise apply --dry-run\uff09\uff1a\u8bf7\u5148\u5b89\u88c5\uff0c\u6216\u4f7f\u7528\u914d\u7f6e\u5411\u5bfc\u3002'
+    'm_restore' = '\u4ece ToutPanel \u5907\u4efd\u8fdb\u884c\u707e\u96be\u6062\u590d'
+    'm_restore_d' = '\u5728\u8fd9\u53f0\u65b0\u670d\u52a1\u5668\u4e0a\u8fd8\u539f\u9762\u677f\u3001\u7ad9\u70b9\u3001\u6570\u636e\u5e93\u3001DNS \u548c\u90ae\u4ef6'
+    'restore_ask_source' = '\u5907\u4efd\uff08\u6587\u4ef6\u3001\u6587\u4ef6\u5939\u6216 https:// \u5730\u5740\uff09\uff1a'
+    'restore_ask_pass' = '\u5907\u4efd\u53e3\u4ee4\uff08\u82e5\u5f52\u6863\u672a\u52a0\u5bc6\u5219\u7559\u7a7a\uff09\uff1a'
+    'restore_ask_confirm' = '\u6b64\u670d\u52a1\u5668\u7684\u9762\u677f\u3001\u7ad9\u70b9\u3001\u6570\u636e\u5e93\u548c\u8bbe\u7f6e\u5c06\u6765\u81ea\u5907\u4efd\u3002\u7ee7\u7eed\uff1f{0}'
+    'st_restore' = '\u707e\u96be\u6062\u590d\uff1a\u4ece\u5907\u4efd\u8fd8\u539f'
+    'restore_start' = '\u4ece {0} \u8fd8\u539f\uff08\u5199\u5165\u4efb\u4f55\u5185\u5bb9\u4e4b\u524d\u5148\u6821\u9a8c\u5b8c\u6574\u6027\uff09'
+    'restore_done' = '\u6062\u590d\u5b8c\u6210\uff1a\u9762\u677f\u3001\u7ad9\u70b9\u3001\u6570\u636e\u5e93\u548c\u8bbe\u7f6e\u5df2\u8fd8\u539f\u3002'
+    'restore_partial' = '\u6062\u590d\u5df2\u7ed3\u675f\u4f46\u6709\u5931\u8d25\uff1a\u9762\u677f\u5df2\u8fd8\u539f\uff0c\u90e8\u5206\u6b65\u9aa4\u5931\u8d25\u3002\u89c1\uff1atoutpanel reprise report'
+    'restore_failed_fallback' = '\u6062\u590d\u5931\u8d25\uff08\u5df2\u4fdd\u7559\u4e4b\u524d\u7684\u72b6\u6001\uff09\uff1a\u6539\u4e3a\u914d\u7f6e\u4e00\u4e2a\u5168\u65b0\u7684\u7a7a\u9762\u677f\u3002\u6392\u9664\u539f\u56e0\u540e\u8fd0\u884c\uff1atoutpanel reprise apply \u6765\u6e90 --overwrite\uff08\u6216\u4f7f\u7528\u914d\u7f6e\u5411\u5bfc\uff09\u3002'
+    'restore_failed_nofallback' = '\u9762\u677f\u88ab\u66ff\u6362\u540e\u6062\u590d\u5931\u8d25\uff1a\u4e0d\u518d\u66f4\u6539\u5176\u4ed6\u5185\u5bb9\u3002\u89c1\uff1atoutpanel reprise status | report | log\u3002'
+    'restore_dry_done' = '\u6a21\u62df\u7ed3\u675f\uff1a\u672a\u5199\u5165\u4efb\u4f55\u5185\u5bb9\u3002'
+    'restore_user_note' = '\uff08\u6765\u81ea\u5907\u4efd\u7684\u8d26\u6237\uff09'
+    'restore_pass_note' = '\u5df2\u8fd8\u539f\u9762\u677f\u7684\u5bc6\u7801'
+    'restore_next' = '\u9700\u624b\u52a8\u5b8c\u6210\uff1aDNS \u6307\u5411\u65b0 IP\u3001\u8bc1\u4e66\u3001ToutWAF \u5173\u8054\u3001\u8bb8\u53ef\u8bc1\u3001SSH \u5bc6\u94a5\u3002\u89c1\uff1atoutpanel reprise report'
+    'restore_exit_note' = '\u9000\u51fa\u7801 5\uff1a\u6062\u590d\u672a\u5b8c\u6574\u5b8c\u6210\u3002'
   }
   'ar' = @{
     'lang_name' = '\u0627\u0644\u0639\u0631\u0628\u064a\u0629'
@@ -6276,11 +6622,55 @@ $script:Catalog = @{
     'offline_python_failed' = '\u062a\u0639\u0630\u0651\u0631 \u062a\u062b\u0628\u064a\u062a \u062a\u0628\u0639\u064a\u0627\u062a \u0628\u0627\u064a\u062b\u0648\u0646 \u0645\u0646 {0} \u062f\u0648\u0646 \u0634\u0628\u0643\u0629 (\u0647\u0644 \u064a\u0646\u0642\u0635 wheel \u0644\u0647\u0630\u0627 \u0627\u0644\u0625\u0635\u062f\u0627\u0631 \u0645\u0646 \u0628\u0627\u064a\u062b\u0648\u0646\u061f). \u0628\u064f\u0646\u064a \u0627\u0644\u0623\u0631\u0634\u064a\u0641 \u0644\u0628\u0627\u064a\u062b\u0648\u0646 {1}.'
     'offline_dep_skipped' = '\u0627\u0644\u062d\u0632\u0645\u0629 {0} \u063a\u064a\u0631 \u0645\u062b\u0628\u0651\u062a\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062e\u0627\u062f\u0645 \u0648\u063a\u064a\u0631 \u0645\u0648\u062c\u0648\u062f\u0629 \u0641\u064a \u0627\u0644\u0623\u0631\u0634\u064a\u0641 \u062f\u0648\u0646 \u0627\u062a\u0635\u0627\u0644: \u062a\u0645 \u062a\u062e\u0637\u064a\u0647\u0627 (\u0627\u0644\u0644\u0648\u062d\u0629 \u0644\u0627 \u062a\u062d\u062a\u0627\u062c\u0647\u0627 \u0644\u0644\u0625\u0642\u0644\u0627\u0639).'
     'offline_path_bad' = '\u064a\u062c\u0628 \u0623\u0644\u0627 \u064a\u062d\u062a\u0648\u064a \u0645\u0633\u0627\u0631 \u0645\u062c\u0644\u062f \u0627\u0644\u0623\u0631\u0634\u064a\u0641 \u0625\u0644\u0627 \u0639\u0644\u0649 \u062d\u0631\u0648\u0641 \u0648\u0623\u0631\u0642\u0627\u0645 \u0648\u0627\u0644\u0631\u0645\u0648\u0632 . _ ~ + @ % - / (\u0627\u0644\u0645\u0633\u062a\u0644\u0645: {0}). \u0627\u0646\u0642\u0644 \u0627\u0644\u0623\u0631\u0634\u064a\u0641 \u0627\u0644\u0645\u0641\u0643\u0648\u0643 \u0625\u0644\u0649 \u0645\u0633\u0627\u0631 \u0623\u0628\u0633\u0637 \u0645\u062b\u0644 /opt/toutpanel-offline.'
+    'dr_stack_freebsd' = '\u062f\u0639\u0645 \u062a\u062c\u0631\u064a\u0628\u064a \u0644\u0640 FreeBSD (\u200frc.d \u0648pkg \u0648pf): \u0627\u0644\u0644\u0648\u062d\u0629 \u0648nginx \u0648PHP-FPM \u0648MariaDB \u0648pf \u0648BIND\u061b \u0627\u0644\u0628\u0631\u064a\u062f \u0648WAF \u0648VPN \u0648Docker \u063a\u064a\u0631 \u0645\u062f\u0639\u0648\u0645\u0629'
+    'dr_freebsd_eol' = '\u0644\u0645 \u064a\u0639\u062f FreeBSD 13 \u0645\u062f\u0639\u0648\u0645\u064b\u0627 \u0645\u0646 \u0627\u0644\u0645\u0634\u0631\u0648\u0639: \u0627\u0633\u062a\u062e\u062f\u0645 FreeBSD 14 \u0623\u0648 15'
+    'dr_freebsd_arch' = '\u0645\u0639\u0645\u0627\u0631\u064a\u0629 FreeBSD \u200f{0}: \u0627\u0644\u0645\u0633\u062a\u0647\u062f\u0641\u0629 \u0647\u064a amd64 \u0641\u0642\u0637 \u0648\u0647\u0630\u0647 \u063a\u064a\u0631 \u0645\u062e\u062a\u0628\u0631\u0629'
+    'fb_pip_deps' = 'FreeBSD: \u062a\u062b\u0628\u064a\u062a \u062a\u0628\u0639\u064a\u0627\u062a Python (\u0627\u0644\u062a\u0628\u0639\u064a\u0627\u062a \u0627\u0644\u0623\u0635\u0644\u064a\u0629 \u062a\u0623\u062a\u064a \u0645\u0646 \u062d\u0632\u0645 py312-*)'
+    'dry_sysupdate_freebsd' = '\u0644\u0627 (FreeBSD: \u064a\u062a\u0637\u0644\u0628 freebsd-update \u0648pkgbase \u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u062a\u0634\u063a\u064a\u0644 \u0648\u064a\u064f\u062a\u0631\u0643\u0627\u0646 \u0644\u0643)'
+    'python_install_failed' = '\u0641\u0634\u0644 \u0645\u062b\u0628\u0651\u062a \u0628\u0627\u064a\u062b\u0648\u0646 (\u0631\u0645\u0632 \u0627\u0644\u062e\u0631\u0648\u062c {0}). \u0627\u0644\u0633\u0628\u0628 \u0627\u0644\u0648\u0627\u0631\u062f \u0641\u064a \u0633\u062c\u0644\u0647: {1} \u0627\u0644\u0633\u062c\u0644 \u0627\u0644\u0643\u0627\u0645\u0644: {2}'
+    'python_log_hint' = '\u0633\u062c\u0644 \u0645\u062b\u0628\u0651\u062a \u0628\u0627\u064a\u062b\u0648\u0646: {0}'
+    'python_log_empty' = '\u0644\u0627 \u064a\u0648\u062c\u062f \u0633\u0637\u0631 \u062e\u0637\u0623 \u0641\u064a \u0627\u0644\u0633\u062c\u0644 (\u062a\u062d\u0642\u0642 \u0645\u0646 \u0623\u0646 \u0623\u064a \u0645\u0636\u0627\u062f \u0641\u064a\u0631\u0648\u0633\u0627\u062a \u0623\u0648 \u0633\u064a\u0627\u0633\u0629 \u0644\u0627 \u062a\u062d\u062c\u0628 \u0627\u0644\u0645\u062b\u0628\u0651\u062a \u062b\u0645 \u0623\u0639\u062f \u0627\u0644\u062a\u0634\u063a\u064a\u0644).'
+    'python_sig_bad' = '\u0644\u0627 \u064a\u062d\u0645\u0644 \u0645\u062b\u0628\u0651\u062a \u0628\u0627\u064a\u062b\u0648\u0646 \u0627\u0644\u0630\u064a \u062a\u0645 \u062a\u0646\u0632\u064a\u0644\u0647 \u062a\u0648\u0642\u064a\u0639\u064b\u0627 \u0635\u0627\u0644\u062d\u064b\u0627 \u0645\u0646 Python Software Foundation (\u0627\u0644\u062d\u0627\u0644\u0629: {0}\u060c \u0627\u0644\u0645\u0648\u0642\u0651\u0639: {1}): \u062a\u0645 \u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u062a\u062b\u0628\u064a\u062a \u0648\u0644\u0645 \u064a\u064f\u0634\u063a\u064e\u0651\u0644 \u0623\u064a \u0634\u064a\u0621.'
+    'python_sig_unverified' = '\u062a\u0639\u0630\u0651\u0631 \u0627\u0644\u062a\u062d\u0642\u0642 \u0627\u0644\u0643\u0627\u0645\u0644 \u0645\u0646 \u062a\u0648\u0642\u064a\u0639 \u0645\u062b\u0628\u0651\u062a \u0628\u0627\u064a\u062b\u0648\u0646 ({0})\u061b \u0633\u064a\u062a\u0645 \u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629 (\u064a\u064f\u0641\u062d\u0635 \u0645\u062c\u0645\u0648\u0639 SHA-256 \u0644\u0644\u0645\u0644\u0641 \u0639\u0644\u0649 \u062d\u062f\u0629 \u0639\u0646\u062f\u0645\u0627 \u064a\u0648\u0641\u0631\u0647 \u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639).'
+    'acl_failed' = '\u062a\u0639\u0630\u0651\u0631 \u0642\u0635\u0631 \u0635\u0644\u0627\u062d\u064a\u0627\u062a {0} \u0639\u0644\u0649 SYSTEM \u0648\u0627\u0644\u0645\u0633\u0624\u0648\u0644\u064a\u0646 (\u0627\u0644\u0631\u0645\u0632 {1}): \u0642\u062f \u062a\u062a\u0645\u0643\u0646 \u062d\u0633\u0627\u0628\u0627\u062a \u0645\u062d\u0644\u064a\u0629 \u0623\u062e\u0631\u0649 \u0645\u0646 \u0642\u0631\u0627\u0621\u062a\u0647. \u0623\u0635\u0644\u062d\u0647 \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645 icacls.'
+    'hs_restore' = '\u0627\u0644\u0627\u0633\u062a\u0631\u062f\u0627\u062f \u0628\u0639\u062f \u0627\u0644\u0643\u0627\u0631\u062b\u0629 (\u0627\u0644\u0627\u0633\u062a\u0639\u0627\u062f\u0629 \u0645\u0646 \u0646\u0633\u062e\u0629 ToutPanel \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629)'
+    'h_restore_from' = '\u0627\u0633\u062a\u0639\u0627\u062f\u0629 \u0647\u0630\u0627 \u0627\u0644\u062e\u0627\u062f\u0645 \u0645\u0646 \u0646\u0633\u062e\u0629 ToutPanel \u00ab\u0627\u0644\u062e\u0627\u062f\u0645 \u0627\u0644\u0643\u0627\u0645\u0644\u00bb \u0628\u062f\u0644 \u0627\u0644\u062a\u062b\u0628\u064a\u062a \u0627\u0644\u062c\u062f\u064a\u062f (\u0645\u0644\u0641 \u0623\u0648 \u0645\u062c\u0644\u062f \u0623\u0631\u0634\u064a\u0641\u0627\u062a \u0623\u0648 \u0645\u062c\u0644\u062f \u0645\u0633\u062a\u062e\u0631\u062c \u0645\u0633\u0628\u0642\u064b\u0627 \u0623\u0648 \u0639\u0646\u0648\u0627\u0646 https://)'
+    'h_restore_passphrase_file' = '\u0645\u0644\u0641 \u0633\u0637\u0631\u0647 \u0627\u0644\u0623\u0648\u0644 \u0647\u0648 \u0639\u0628\u0627\u0631\u0629 \u0645\u0631\u0648\u0631 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629 (chmod 600)'
+    'h_restore_passphrase_env' = '\u0639\u0628\u0627\u0631\u0629 \u0645\u0631\u0648\u0631 \u0627\u0644\u0646\u0633\u062e\u0629 (\u0627\u062d\u062a\u0641\u0638 \u0628\u0647\u0627 \u0645\u0639 sudo -E)\u061b \u0644\u064a\u0633\u062a \u0648\u0633\u064a\u0637\u064b\u0627 \u0623\u0628\u062f\u064b\u0627'
+    'h_restore_sha256' = '\u0642\u064a\u0645\u0629 sha256 \u0627\u0644\u0645\u062a\u0648\u0642\u0639\u0629 \u0644\u0644\u0623\u0631\u0634\u064a\u0641\u060c \u064a\u064f\u062a\u062d\u0642\u0642 \u0645\u0646\u0647\u0627 \u0642\u0628\u0644 \u0642\u0631\u0627\u0621\u0629 \u0623\u064a \u0634\u064a\u0621'
+    'h_restore_sections' = '\u0627\u0644\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0645\u0631\u0627\u062f \u0627\u0633\u062a\u0639\u0627\u062f\u062a\u0647\u0627 \u0645\u0641\u0635\u0648\u0644\u0629 \u0628\u0641\u0648\u0627\u0635\u0644 (\u0627\u0644\u0627\u0641\u062a\u0631\u0627\u0636\u064a: \u0643\u0644 \u0645\u0627 \u062a\u062d\u062a\u0648\u064a\u0647 \u0627\u0644\u0646\u0633\u062e\u0629\u061b \u0631\u0627\u062c\u0639 toutpanel reprise inspect)'
+    'h_restore_rewrite_dns' = '\u0625\u0639\u0627\u062f\u0629 \u0643\u062a\u0627\u0628\u0629 \u0633\u062c\u0644\u0627\u062a A / AAAA \u0644\u0644\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0645\u0633\u062a\u0639\u0627\u062f\u0629: IP_\u0627\u0644\u0642\u062f\u064a\u0645=IP_\u0627\u0644\u062c\u062f\u064a\u062f (\u0642\u0627\u0628\u0644 \u0644\u0644\u062a\u0643\u0631\u0627\u0631)'
+    'h_restore_dry_run' = '\u0645\u062d\u0627\u0643\u0627\u0629 \u0627\u0644\u0627\u0633\u062a\u0631\u062f\u0627\u062f \u0639\u0644\u0649 \u0644\u0648\u062d\u0629 \u0645\u062b\u0628\u0651\u062a\u0629: \u064a\u062a\u062d\u0642\u0642 \u0648\u064a\u0635\u0641 \u062f\u0648\u0646 \u0643\u062a\u0627\u0628\u0629 \u0623\u064a \u0634\u064a\u0621'
+    'h_restore_overwrite' = '\u0627\u0644\u0633\u0645\u0627\u062d \u0628\u0627\u0633\u062a\u0628\u062f\u0627\u0644 \u0644\u0648\u062d\u0629 \u0645\u0647\u064a\u0623\u0629 \u0645\u0633\u0628\u0642\u064b\u0627 (\u062a\u0624\u062e\u0630 \u0646\u0633\u062e\u0629 \u0623\u0645\u0627\u0646 \u0623\u0648\u0644\u064b\u0627)'
+    'h_restore_no_stack' = '\u0639\u062f\u0645 \u0625\u0639\u0627\u062f\u0629 \u062a\u062b\u0628\u064a\u062a \u062d\u0632\u0645\u0629 \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u0627\u062a \u0627\u0644\u062a\u064a \u062a\u062b\u0628\u062a\u0647\u0627 \u0627\u0644\u0646\u0633\u062e\u0629 (\u0646\u0641\u0651\u0630 \u0630\u0644\u0643 \u0642\u0628\u0644\u064b\u0627 \u0628\u0640 toutpanel stack apply)'
+    'restore_pass_arg_refused' = '\u064a\u062c\u0628 \u0623\u0644\u0627 \u062a\u064f\u0645\u0631\u064e\u0651\u0631 \u0639\u0628\u0627\u0631\u0629 \u0645\u0631\u0648\u0631 \u0627\u0644\u0646\u0633\u062e\u0629 \u0643\u0648\u0633\u064a\u0637 \u0623\u0628\u062f\u064b\u0627 (\u0633\u062a\u0638\u0647\u0631 \u0641\u064a \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0639\u0645\u0644\u064a\u0627\u062a \u0648\u0633\u062c\u0644 \u0627\u0644\u0635\u062f\u0641\u0629). \u0635\u062f\u0651\u0631 TOUTPANEL_RESTORE_PASSPHRASE (\u0627\u062d\u062a\u0641\u0638 \u0628\u0647\u0627 \u0645\u0639 sudo -E) \u0623\u0648 \u0627\u0633\u062a\u062e\u062f\u0645 --restore-passphrase-file \u0645\u0644\u0641.'
+    'restore_needs_from' = '\u062a\u062a\u0637\u0644\u0628 \u0627\u0644\u062e\u064a\u0627\u0631\u0627\u062a --restore-* \u0648\u062c\u0648\u062f --restore-from \u0627\u0644\u0645\u0635\u062f\u0631.'
+    'restore_conflict' = '\u0644\u0627 \u064a\u0645\u0643\u0646 \u0627\u0644\u062c\u0645\u0639 \u0628\u064a\u0646 --restore-from \u0648--update \u0623\u0648 --reinstall \u0623\u0648 --uninstall \u0623\u0648 --node: \u0641\u0647\u0648 \u064a\u0633\u062a\u0639\u064a\u062f \u062e\u0627\u062f\u0645\u064b\u0627 \u062c\u062f\u064a\u062f\u064b\u0627.'
+    'restore_bad_source' = '\u0645\u0635\u062f\u0631 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629 \u063a\u064a\u0631 \u0645\u0648\u062c\u0648\u062f: {0}'
+    'restore_bad_scheme' = '\u0645\u0635\u062f\u0631 \u0627\u0644\u0646\u0633\u062e\u0629 \u063a\u064a\u0631 \u0645\u062f\u0639\u0648\u0645: \u064a\u064f\u0642\u0628\u0644 \u0645\u0633\u0627\u0631 \u0645\u062d\u0644\u064a \u0623\u0648 \u0639\u0646\u0648\u0627\u0646 https:// \u0641\u0642\u0637 (SFTP \u0648S3 \u0648ToutPanel Backup: \u0631\u0627\u062c\u0639 \u062f\u0644\u064a\u0644 \u0627\u0644\u0627\u0633\u062a\u0631\u062f\u0627\u062f \u0628\u0639\u062f \u0627\u0644\u0643\u0627\u0631\u062b\u0629).'
+    'restore_pass_file_bad' = '\u0645\u0644\u0641 \u0639\u0628\u0627\u0631\u0629 \u0645\u0631\u0648\u0631 \u0627\u0644\u0646\u0633\u062e\u0629 \u063a\u064a\u0631 \u0642\u0627\u0628\u0644 \u0644\u0644\u0642\u0631\u0627\u0621\u0629 \u0623\u0648 \u0641\u0627\u0631\u063a: {0}'
+    'restore_pass_perm' = '\u064a\u0645\u0643\u0646 \u0644\u062d\u0633\u0627\u0628\u0627\u062a \u0623\u062e\u0631\u0649 \u0642\u0631\u0627\u0621\u0629 {0}: \u0646\u0641\u0651\u0630 \u0623\u0648\u0644\u064b\u0627 \u00abchmod 600 {1}\u00bb.'
+    'restore_existing' = '\u064a\u0648\u062c\u062f ToutPanel \u0645\u062b\u0628\u0651\u062a \u0641\u064a {0}: \u064a\u0633\u062a\u0639\u064a\u062f --restore-from \u062e\u0627\u062f\u0645\u064b\u0627 \u062c\u062f\u064a\u062f\u064b\u0627. \u0644\u0644\u0627\u0633\u062a\u0628\u062f\u0627\u0644 \u0631\u063a\u0645 \u0630\u0644\u0643 \u0623\u0636\u0641 --restore-overwrite (\u062a\u0624\u062e\u0630 \u0646\u0633\u062e\u0629 \u0623\u0645\u0627\u0646 \u0623\u0648\u0644\u064b\u0627).'
+    'restore_dry_needs_panel' = '\u064a\u062a\u0637\u0644\u0628 --restore-dry-run \u0644\u0648\u062d\u0629 \u0645\u062b\u0628\u0651\u062a\u0629 (\u064a\u0634\u063a\u0651\u0644 toutpanel reprise apply --dry-run): \u062b\u0628\u0651\u062a \u0623\u0648\u0644\u064b\u0627 \u0623\u0648 \u0627\u0633\u062a\u062e\u062f\u0645 \u0645\u0639\u0627\u0644\u062c \u0627\u0644\u0625\u0639\u062f\u0627\u062f.'
+    'm_restore' = '\u0627\u0644\u0627\u0633\u062a\u0631\u062f\u0627\u062f \u0628\u0639\u062f \u0627\u0644\u0643\u0627\u0631\u062b\u0629 \u0645\u0646 \u0646\u0633\u062e\u0629 ToutPanel \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629'
+    'm_restore_d' = '\u064a\u0633\u062a\u0639\u064a\u062f \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u0627\u0644\u0645\u0648\u0627\u0642\u0639 \u0648\u0642\u0648\u0627\u0639\u062f \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648DNS \u0648\u0627\u0644\u0628\u0631\u064a\u062f \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062e\u0627\u062f\u0645 \u0627\u0644\u062c\u062f\u064a\u062f'
+    'restore_ask_source' = '\u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629 (\u0645\u0644\u0641 \u0623\u0648 \u0645\u062c\u0644\u062f \u0623\u0648 \u0639\u0646\u0648\u0627\u0646 https://):'
+    'restore_ask_pass' = '\u0639\u0628\u0627\u0631\u0629 \u0645\u0631\u0648\u0631 \u0627\u0644\u0646\u0633\u062e\u0629 (\u0641\u0627\u0631\u063a\u0629 \u0625\u0646 \u0644\u0645 \u064a\u0643\u0646 \u0627\u0644\u0623\u0631\u0634\u064a\u0641 \u0645\u0634\u0641\u0651\u0631\u064b\u0627):'
+    'restore_ask_confirm' = '\u0633\u062a\u0623\u062a\u064a \u0644\u0648\u062d\u0629 \u0647\u0630\u0627 \u0627\u0644\u062e\u0627\u062f\u0645 \u0648\u0645\u0648\u0627\u0642\u0639\u0647 \u0648\u0642\u0648\u0627\u0639\u062f\u0647 \u0648\u0625\u0639\u062f\u0627\u062f\u0627\u062a\u0647 \u0645\u0646 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629. \u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629\u061f {0}'
+    'st_restore' = '\u0627\u0644\u0627\u0633\u062a\u0631\u062f\u0627\u062f \u0628\u0639\u062f \u0627\u0644\u0643\u0627\u0631\u062b\u0629: \u0627\u0644\u0627\u0633\u062a\u0639\u0627\u062f\u0629 \u0645\u0646 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629'
+    'restore_start' = '\u0627\u0644\u0627\u0633\u062a\u0639\u0627\u062f\u0629 \u0645\u0646 {0} (\u064a\u064f\u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0642\u0628\u0644 \u0643\u062a\u0627\u0628\u0629 \u0623\u064a \u0634\u064a\u0621)'
+    'restore_done' = '\u0627\u0643\u062a\u0645\u0644 \u0627\u0644\u0627\u0633\u062a\u0631\u062f\u0627\u062f: \u0627\u0633\u062a\u064f\u0639\u064a\u062f\u062a \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u0627\u0644\u0645\u0648\u0627\u0642\u0639 \u0648\u0642\u0648\u0627\u0639\u062f \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a.'
+    'restore_partial' = '\u0627\u0646\u062a\u0647\u0649 \u0627\u0644\u0627\u0633\u062a\u0631\u062f\u0627\u062f \u0628\u0625\u062e\u0641\u0627\u0642\u0627\u062a: \u0627\u0633\u062a\u064f\u0639\u064a\u062f\u062a \u0627\u0644\u0644\u0648\u062d\u0629 \u0648\u0641\u0634\u0644\u062a \u0628\u0639\u0636 \u0627\u0644\u062e\u0637\u0648\u0627\u062a. \u0631\u0627\u062c\u0639: toutpanel reprise report'
+    'restore_failed_fallback' = '\u0641\u0634\u0644 \u0627\u0644\u0627\u0633\u062a\u0631\u062f\u0627\u062f (\u062d\u064f\u0641\u0638\u062a \u0627\u0644\u062d\u0627\u0644\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629): \u062c\u0631\u0649 \u0625\u0639\u062f\u0627\u062f \u0644\u0648\u062d\u0629 \u062c\u062f\u064a\u062f\u0629 \u0641\u0627\u0631\u063a\u0629 \u0628\u062f\u0644\u064b\u0627 \u0645\u0646\u0647\u0627. \u0623\u0635\u0644\u062d \u0627\u0644\u0633\u0628\u0628 \u062b\u0645 \u0646\u0641\u0651\u0630: toutpanel reprise apply \u0627\u0644\u0645\u0635\u062f\u0631 --overwrite (\u0623\u0648 \u0627\u0633\u062a\u062e\u062f\u0645 \u0645\u0639\u0627\u0644\u062c \u0627\u0644\u0625\u0639\u062f\u0627\u062f).'
+    'restore_failed_nofallback' = '\u0641\u0634\u0644 \u0627\u0644\u0627\u0633\u062a\u0631\u062f\u0627\u062f \u0628\u0639\u062f \u0627\u0633\u062a\u0628\u062f\u0627\u0644 \u0627\u0644\u0644\u0648\u062d\u0629: \u0644\u0627 \u064a\u064f\u0639\u062f\u064e\u0651\u0644 \u0623\u064a \u0634\u064a\u0621 \u0622\u062e\u0631. \u0631\u0627\u062c\u0639: toutpanel reprise status | report | log.'
+    'restore_dry_done' = '\u0627\u0646\u062a\u0647\u062a \u0627\u0644\u0645\u062d\u0627\u0643\u0627\u0629: \u0644\u0645 \u064a\u064f\u0643\u062a\u0628 \u0623\u064a \u0634\u064a\u0621.'
+    'restore_user_note' = '(\u062d\u0633\u0627\u0628 \u0645\u0646 \u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629)'
+    'restore_pass_note' = '\u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631 \u0627\u0644\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0633\u062a\u0639\u0627\u062f\u0629'
+    'restore_next' = '\u064a\u062f\u0648\u064a\u064b\u0627: DNS \u0625\u0644\u0649 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u062c\u062f\u064a\u062f\u060c \u0627\u0644\u0634\u0647\u0627\u062f\u0627\u062a\u060c \u0631\u0628\u0637 ToutWAF\u060c \u0627\u0644\u062a\u0631\u062e\u064a\u0635\u060c \u0645\u0641\u0627\u062a\u064a\u062d SSH. \u0631\u0627\u062c\u0639: toutpanel reprise report'
+    'restore_exit_note' = '\u0631\u0645\u0632 \u0627\u0644\u062e\u0631\u0648\u062c 5: \u0627\u0644\u0627\u0633\u062a\u0631\u062f\u0627\u062f \u063a\u064a\u0631 \u0645\u0643\u062a\u0645\u0644.'
   }
 }
-# END CATALOG
 
-# M CLÉ [arguments…] : texte traduit ({0}, {1}… remplacés par les arguments) ; clé absente : anglais, puis la clé elle-même
 function M([string]$Key) {
   $c = $script:Catalog[$script:UiLang]
   if ($c -and $c.ContainsKey($Key)) { $s = $c[$Key] }
@@ -6289,7 +6679,6 @@ function M([string]$Key) {
   return ([regex]::Unescape($s) -f [object[]]$args)
 }
 
-# --- Choix de la langue : option > TOUTPANEL_LANG > $InstallerLang > langue du système > anglais ---------------------
 $SupportedLangs = @('en', 'fr', 'de', 'es', 'it', 'pt', 'nl', 'ru', 'zh', 'ar')
 $script:UiLang = 'en'
 $script:LangSrc = 'default'
@@ -6309,29 +6698,27 @@ else {
   try { $sysLang = (Get-Culture).TwoLetterISOLanguageName } catch {}
   [void](Select-Lang $sysLang 'system')
 }
-# accents et écritures non latines : sortie console en UTF-8 (sans effet ou impossible dans certains hôtes : ignoré)
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch {}
 
 function Log($m) { Write-Host "[ToutPanel] $m" -ForegroundColor Green }
 function Warn($m) { Write-Host "[ToutPanel] $m" -ForegroundColor Yellow }
 function Step($m) { Write-Host "`n==> $m" -ForegroundColor Cyan }
-function Invoke-Schtasks {   # schtasks.exe sans jamais lever d'erreur : sous PowerShell 5.1 avec $ErrorActionPreference = "Stop", la sortie d'erreur d'une commande native (ex. /End d'une tache absente) devient une exception ; renvoie le code de sortie
+function Invoke-Schtasks {
   $old = $ErrorActionPreference; $ErrorActionPreference = "Continue"
   try { & schtasks.exe @args 2>&1 | Out-Null } catch {} finally { $ErrorActionPreference = $old }
   return $LASTEXITCODE
 }
-function Stop-NginxLauncher {   # le lanceur (start-nginx.cmd) relance nginx apres une erreur : il faut l'arreter AVANT de tuer nginx, sinon il le relance (doublon de maitres nginx)
+function Stop-NginxLauncher {
   Invoke-Schtasks /End /TN ToutPanel-Nginx | Out-Null
   try { Get-CimInstance Win32_Process -Filter "Name='cmd.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -like '*start-nginx.cmd*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } } catch {}
 }
-function Set-TaskLongRunning([string]$Name) {   # schtasks /Create pose "arreter apres 72 h" et "arreter sur batterie" : un service ne doit jamais etre coupe par le planificateur ; relance automatique en cas d'arret
+function Set-TaskLongRunning([string]$Name) {
   try {
     $set = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1)
     Set-ScheduledTask -TaskName $Name -Settings $set | Out-Null
   } catch { Warn ("Scheduled task " + $Name + ": could not remove the 72 h limit (" + $_.Exception.Message + ")") }
 }
 function Download($url, $dest) { Log (M 'downloading' $url); (New-Object Net.WebClient).DownloadFile($url, $dest) }
-# Largeur d'affichage (caractères chinois : 2 colonnes) pour aligner « libellé : valeur »
 function Get-DisplayWidth([string]$s) {
   $w = 0
   foreach ($ch in $s.ToCharArray()) {
@@ -6343,24 +6730,21 @@ function Get-DisplayWidth([string]$s) {
   return $w
 }
 function Kv([int]$Width, [string]$Label, [string]$Value) { return $Label + (' ' * [Math]::Max(1, $Width - (Get-DisplayWidth $Label))) + ': ' + $Value }
-# BEGIN ENDSUMMARY FUNCTIONS
-# Fin d'une installation NEUVE : seulement le lien de configuration (24 h, usage unique ; publique ET privée quand elles diffèrent) et les ports à ouvrir,
-# comme install.sh. Identifiants, pile, WAF, commandes : install-info.txt, jamais à l'écran.
 function Write-LinkLine([string]$Label, [string]$Url, [string]$Note) {
   Write-Host ("    " + (Kv 18 $Label $Url))
   if ($Note) { Write-Host ("    " + (' ' * 18) + "  ($Note)") }
 }
 function Show-EndSummaryLink([string]$SetupUrl, [string]$SetupUrlLocal, [bool]$PublicFound, [int]$LinkPort, [string]$InfoFile) {
-  if (-not $SetupUrl) { Write-Host ("  " + (M 'saved_in' $InfoFile)); return }     # jeton non obtenu : install-info.txt, seul endroit où figurent alors les identifiants
+  if (-not $SetupUrl) { Write-Host ("  " + (M 'saved_in' $InfoFile)); return }
   Write-Host ("  " + (M 'setup_link_title'))
   Write-Host ""
-  if ($SetupUrlLocal) {                      # adresse publique différente de l'adresse locale (NAT, pare-feu amont)
+  if ($SetupUrlLocal) {
     Write-LinkLine (M 'lbl_link_public') $SetupUrl (M 'link_use_public' $LinkPort)
     Write-Host ""
     Write-LinkLine (M 'lbl_link_private') $SetupUrlLocal (M 'link_use_private')
-  } elseif ($PublicFound) {                  # l'interface porte l'adresse publique : aucun NAT
+  } elseif ($PublicFound) {
     Write-LinkLine (M 'lbl_link_public') $SetupUrl ''
-  } else {                                   # aucune adresse publique trouvée : lien privé et la commande pour en obtenir un autre
+  } else {
     Write-LinkLine (M 'lbl_link_private') $SetupUrl (M 'link_use_private')
     Write-Host ""
     Write-Host ("    " + (M 'link_no_public'))
@@ -6370,8 +6754,6 @@ function Show-EndSummaryPorts([int[]]$Ports) {
   $list = (@($Ports | Where-Object { $_ -gt 0 } | ForEach-Object { "$_/tcp" }) -join ', ')
   if ($list) { Write-Host ""; Write-Host ("  " + (M 'ports_open_line' $list)) }
 }
-# END ENDSUMMARY FUNCTIONS
-# MW : comme M, mais les noms d'options de l'installeur Linux (--waf-console, --yes…) sont rendus en PowerShell (-WafConsole, -Yes…), les messages étant partagés
 function MW([string]$Key) {
   $t = M $Key @args
   $t = $t -replace '--waf-\*', '-Waf*'
@@ -6382,33 +6764,20 @@ function MW([string]$Key) {
 
 if ($LangBad) { Warn (M 'lang_unknown' $LangBad ($SupportedLangs -join ' ')) }
 
-# --- Dépôt de dépendances ToutPanel (Windows) : PRIORITAIRE ; sources officielles des éditeurs en repli ------------------------------------------------
-# Tout composant téléchargé par l'installeur (Python, Nginx, MariaDB, runtime Visual C++) passe par Get-ToutAsset, la seule fonction de téléchargement :
-#   1. le dépôt ToutPanel (https://repo.qu3ntin.com/include/Toutpanel/Windows, fichiers en <base>/-/raw/main/<chemin>) : son index manifest.json (schéma 1) donne,
-#      pour chaque élément, chemin, SHA-256 (du fichier entier) et, pour les gros fichiers, la liste ordonnée de leurs parties (parts: path, sha256, size) ;
-#      les parties sont toutes téléchargées, recollées dans l'ordre, et la somme du fichier entier est vérifiée AVANT tout usage ;
-#   2. à défaut (dépôt injoignable, élément absent, somme fausse) : l'adresse officielle de l'éditeur (upstream_url du manifeste, sinon l'adresse intégrée
-#      par l'appelant), vérifiée avec la même somme quand elle est connue ;
-#   3. à défaut : échec clair (message traduit) ; l'appelant décide d'arrêter ou d'ignorer le composant.
-# Sans manifest.json (dépôt pas encore garni, réseau coupé, -PkgRepo none), l'étape 1 est simplement sautée : aucune erreur. Ce dépôt n'a PAS de secours GitHub.
-# Chaque décision est journalisée (install-assets.log). Seules les fonctions entre BEGIN/END PKGREPO sont testées isolément (tests/test_installer_pkgrepo_win.py).
-# BEGIN PKGREPO FUNCTIONS
 $script:PkgRepoDefault = "https://repo.qu3ntin.com/include/Toutpanel/Windows"
 $script:PkgRepoBase = $script:PkgRepoDefault
-# Empreinte ÉPINGLÉE de la clé qui signe manifest.json (clé dédiée au dépôt Windows, créée le 2026-11-06). Les anciennes clés AC335FE7... et DA794B76... (clé privée perdue)
-# ne sont JAMAIS acceptées. TOUTPANEL_PKG_REPO_FPR la remplace (miroir HTTPS signé par une autre clé). Rotation : scripts/repo/rekey_windows.py + ce fichier + toutpanel/services/winrepo.py.
-$script:PkgRepoFingerprint = "4EC6E9373A64EADC04FE0143005B6CE1B3C9106B"
+$script:PkgRepoFingerprint = "2BE27EE7D03EF629F5B244138E97E154EF68F474"
 $script:PkgManifest = $null
-$script:PkgManifestState = ""     # "" : pas encore lu | ok | none (absent ou illisible) | off (désactivé)
+$script:PkgManifestState = ""
 $script:PkgArch = ""
-$script:PkgRetryWait = 2          # secondes entre deux essais d'un même téléchargement
+$script:PkgRetryWait = 2
 $script:AssetLogFile = ""
 
-function ConvertTo-PkgRepoBase([string]$Value) {   # base du dépôt : '' = désactivé (none), $null = adresse invalide
+function ConvertTo-PkgRepoBase([string]$Value) {
   $v = "$Value".Trim()
   if (-not $v) { return $script:PkgRepoDefault }
   if ($v.ToLower() -eq 'none') { return '' }
-  if ($v -match '^([A-Za-z]:[\\/]|/|\\\\)') {   # dossier local ou partage réseau -> file://
+  if ($v -match '^([A-Za-z]:[\\/]|/|\\\\)') {
     $q = ($v -replace '\\', '/') -replace ' ', '%20'
     if ($q.StartsWith('//')) { $v = "file:$q" } elseif ($q.StartsWith('/')) { $v = "file://$q" } else { $v = "file:///$q" }
   }
@@ -6416,7 +6785,7 @@ function ConvertTo-PkgRepoBase([string]$Value) {   # base du dépôt : '' = dés
   if ($v -match '^https://[^/\s]+(/[^\s?#]*)?$' -or $v -match '^file://\S+$') { return $v }
   return $null
 }
-function Get-PkgRawUrl([string]$Base, [string]$Path) {   # adresse brute d'un fichier du dépôt ; $null si le chemin est suspect
+function Get-PkgRawUrl([string]$Base, [string]$Path) {
   if (-not $Base -or -not $Path) { return $null }
   if ($Path -notmatch '^[A-Za-z0-9._+~-]+(/[A-Za-z0-9._+~-]+)*$' -or $Path -match '(^|/)\.\.?(/|$)') { return $null }
   $enc = (($Path -split '/') | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/'
@@ -6429,8 +6798,8 @@ function Get-PkgArch {
   if ($a -match 'ARM64') { return 'aarch64' }
   return 'x86_64'
 }
-function ConvertTo-PkgKey([string]$s) { return ("$s".ToLower() -replace '[\s_-]', '') }   # python, Python, vc_redist, vc-redist, vcredist : même clé
-function Compare-Dotted([string]$a, [string]$b) {   # compare des versions à points (8.5.1 > 8.5 ; 11.4.5 < 11.10.0)
+function ConvertTo-PkgKey([string]$s) { return ("$s".ToLower() -replace '[\s_-]', '') }
+function Compare-Dotted([string]$a, [string]$b) {
   $ka = @(); foreach ($x in ("$a" -split '[^0-9]+')) { if ($x -ne '') { $ka += [int64]$x } }
   $kb = @(); foreach ($x in ("$b" -split '[^0-9]+')) { if ($x -ne '') { $kb += [int64]$x } }
   $n = [Math]::Max($ka.Count, $kb.Count)
@@ -6441,7 +6810,7 @@ function Compare-Dotted([string]$a, [string]$b) {   # compare des versions à po
   }
   return 0
 }
-function Select-PkgItem($Manifest, [string]$Name, [string]$Version = "", [string]$Arch = "x86_64") {   # élément du manifeste ou $null ; version exacte, sinon préfixe (8.5 -> 8.5.x le plus récent), sinon la plus récente
+function Select-PkgItem($Manifest, [string]$Name, [string]$Version = "", [string]$Arch = "x86_64") {
   if (-not $Manifest -or -not $Manifest.items) { return $null }
   $want = ConvertTo-PkgKey $Name
   $c = @($Manifest.items | Where-Object {
@@ -6463,7 +6832,7 @@ function Select-PkgItem($Manifest, [string]$Name, [string]$Version = "", [string
   foreach ($i in $c) { if (-not $best -or (Compare-Dotted "$($i.version)" "$($best.version)") -gt 0) { $best = $i } }
   return $best
 }
-function Get-ErrorCode($Err) {   # code HTTP porté par l'exception ou par l'une de ses exceptions internes (WebClient enveloppe la WebException) ; 0 si aucun
+function Get-ErrorCode($Err) {
   $e = $Err.Exception
   for ($i = 0; $i -lt 5 -and $e; $i++) {
     try { $c = [int]$e.Response.StatusCode; if ($c -gt 0) { return $c } } catch {}
@@ -6471,7 +6840,7 @@ function Get-ErrorCode($Err) {   # code HTTP porté par l'exception ou par l'une
   }
   return 0
 }
-function Get-ErrorText($Err) {   # message court : « HTTP 404 » ou texte de l'exception la plus interne
+function Get-ErrorText($Err) {
   $code = Get-ErrorCode $Err
   if ($code -gt 0) { return "HTTP $code" }
   $e = $Err.Exception
@@ -6480,19 +6849,19 @@ function Get-ErrorText($Err) {   # message court : « HTTP 404 » ou texte de l'
   if ($t.Length -gt 160) { $t = $t.Substring(0, 160) }
   return $t
 }
-function Test-Retryable($Err, [string]$Url) {   # vrai pour une panne passagère (réseau, 5xx, 429), faux pour 4xx, fichier local ou somme fausse
+function Test-Retryable($Err, [string]$Url) {
   if ($Url -like 'file:*') { return $false }
   if ($Err.Exception -is [IO.InvalidDataException]) { return $false }
   $code = Get-ErrorCode $Err
   return ($code -eq 0 -or $code -eq 429 -or $code -ge 500)
 }
-function Save-Url([string]$Url, [string]$Dest) {   # télécharge (https) ou copie (file://) ; lève une erreur en cas d'échec
+function Save-Url([string]$Url, [string]$Dest) {
   if ($Url -like 'file:*') { Copy-Item -LiteralPath ([uri]$Url).LocalPath -Destination $Dest -Force -ErrorAction Stop; return }
   $wc = New-Object Net.WebClient
   $wc.Headers['User-Agent'] = 'toutpanel-installer'
   try { $wc.DownloadFile($Url, $Dest) } finally { $wc.Dispose() }
 }
-function Test-UrlReachable([string]$Url) {   # lecture seule (requête HEAD) ; sert uniquement à -WhatIf
+function Test-UrlReachable([string]$Url) {
   try {
     if ($Url -like 'file:*') { return (Test-Path -LiteralPath ([uri]$Url).LocalPath) }
     Invoke-WebRequest -Uri $Url -Method Head -UseBasicParsing -TimeoutSec 20 -Headers @{ 'User-Agent' = 'toutpanel-installer' } | Out-Null
@@ -6501,14 +6870,14 @@ function Test-UrlReachable([string]$Url) {   # lecture seule (requête HEAD) ; s
 }
 function Get-FileSha256([string]$Path) { return (Get-FileHash -Algorithm SHA256 -LiteralPath $Path).Hash.ToLower() }
 function Remove-Quiet([string]$Path) { if ($Path) { Remove-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue } }
-function Write-AssetLog([string]$Name, [string]$Version, [string]$Result, [string]$Source, [string]$Url, [string]$Detail = "") {   # journal : une ligne par décision (horodatage UTC, tabulations)
+function Write-AssetLog([string]$Name, [string]$Version, [string]$Result, [string]$Source, [string]$Url, [string]$Detail = "") {
   try {
     if (-not $script:AssetLogFile) { $d = [IO.Path]::GetTempPath(); if ($tmp) { $d = $tmp }; $script:AssetLogFile = Join-Path $d 'install-assets.log' }
     $line = @((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'), $Name, $Version, $Result, $Source, $Url, ($Detail -replace '[\r\n\t]+', ' ')) -join "`t"
     Add-Content -LiteralPath $script:AssetLogFile -Value $line -Encoding UTF8
   } catch {}
 }
-function Save-AssetLog([string]$Dir) {   # ajoute le journal temporaire à <dossier>\install-assets.log (le dossier du panel n'existe pas encore pendant l'étape Python)
+function Save-AssetLog([string]$Dir) {
   try {
     if (-not $script:AssetLogFile -or -not (Test-Path -LiteralPath $script:AssetLogFile)) { return }
     New-Item -ItemType Directory -Force -Path $Dir | Out-Null
@@ -6516,12 +6885,12 @@ function Save-AssetLog([string]$Dir) {   # ajoute le journal temporaire à <doss
     Remove-Item -LiteralPath $script:AssetLogFile -Force
   } catch {}
 }
-function ConvertTo-PkgFpr([string]$Value) {   # empreinte OpenPGP normalisée (40 hexadécimaux majuscules) ou ''
+function ConvertTo-PkgFpr([string]$Value) {
   $x = ("$Value" -replace '[\s:]', '').ToUpper()
   if ($x -match '^[0-9A-F]{40}$') { return $x }
   return ''
 }
-function Find-PkgGpg {   # gpg.exe (PATH, Gpg4win, Git for Windows) ou '' s'il n'y en a pas ; « gpg » sous PowerShell 7 hors Windows (essais sous Linux)
+function Find-PkgGpg {
   $c = Get-Command gpg.exe -ErrorAction SilentlyContinue | Select-Object -First 1
   if (-not $c -and ($IsLinux -or $IsMacOS)) { $c = Get-Command gpg -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1 }
   if ($c) { return "$($c.Source)" }
@@ -6530,7 +6899,7 @@ function Find-PkgGpg {   # gpg.exe (PATH, Gpg4win, Git for Windows) ou '' s'il n
   }
   return ''
 }
-function Test-PkgSignature([string]$ManifestFile) {   # '' si manifest.json.sig est une signature valide de CE manifeste faite par la clé épinglée ; sinon 'nogpg' ou le motif court du refus
+function Test-PkgSignature([string]$ManifestFile) {
   $raw = $script:PkgRepoFingerprint; if ($env:TOUTPANEL_PKG_REPO_FPR) { $raw = $env:TOUTPANEL_PKG_REPO_FPR }
   $want = ConvertTo-PkgFpr $raw
   if (-not $want) { return 'pinned fingerprint invalid' }
@@ -6546,7 +6915,6 @@ function Test-PkgSignature([string]$ManifestFile) {   # '' si manifest.json.sig 
       Save-Url (Get-PkgRawUrl $script:PkgRepoBase 'manifest.json.sig') $sig
       Save-Url (Get-PkgRawUrl $script:PkgRepoBase 'keys/toutpanel-pkgrepo.asc') $key
     } catch { return ('download ' + (Get-ErrorText $_)) }
-    # 1. la clé publiée par le dépôt lui-même ne prouve rien : c'est exactement UNE clé primaire, d'empreinte l'empreinte épinglée, ni expirée ni révoquée
     $pubs = 0; $prim = @(); $expect = $false; $state = ''
     foreach ($l in @(& $gpg --batch --no-tty --with-colons --fingerprint --show-keys $key 2>$null)) {
       $f = "$l" -split ':'
@@ -6557,14 +6925,13 @@ function Test-PkgSignature([string]$ManifestFile) {   # '' si manifest.json.sig 
     if ($pubs -ne 1 -or $prim.Count -ne 1) { return 'key: not exactly one primary key' }
     if ($prim[0] -ne $want) { return ('key: ' + $prim[0].Substring(24) + ' is not the pinned key') }
     if ($state) { return 'key: expired, revoked or disabled' }
-    # 2. la signature détachée du manifeste, vérifiée dans un trousseau jetable qui ne contient que cette clé
     & $gpg --batch --no-tty --homedir $gh --import $key 2>$null | Out-Null
     $good = $false; $valid = $false; $badTag = ''
     foreach ($l in @(& $gpg --batch --no-tty --homedir $gh --status-fd 1 --verify $sig $ManifestFile 2>$null)) {
       $t = "$l" -split ' '
       if ($t.Count -lt 2 -or $t[0] -ne '[GNUPG:]') { continue }
       if ($t[1] -eq 'GOODSIG') { $good = $true }
-      elseif ($t[1] -eq 'VALIDSIG') { if ($t.Count -ge 12 -and $t[11].ToUpper() -eq $want -and @('8', '9', '10', '11') -contains $t[9]) { $valid = $true } }   # SHA-2 seulement ; signataire = empreinte primaire épinglée
+      elseif ($t[1] -eq 'VALIDSIG') { if ($t.Count -ge 12 -and $t[11].ToUpper() -eq $want -and @('8', '9', '10', '11') -contains $t[9]) { $valid = $true } }
       elseif (@('BADSIG', 'ERRSIG', 'EXPSIG', 'EXPKEYSIG', 'REVKEYSIG') -contains $t[1]) { $badTag = $t[1] }
     }
     if ($badTag) { return "signature $badTag" }
@@ -6576,7 +6943,7 @@ function Test-PkgSignature([string]$ManifestFile) {   # '' si manifest.json.sig 
     Remove-Item -LiteralPath $dir -Recurse -Force -ErrorAction SilentlyContinue
   }
 }
-function Get-PkgManifest {   # manifeste du dépôt ToutPanel (lu une seule fois) ; $null s'il est désactivé, absent, illisible ou d'un autre schéma : ce n'est JAMAIS une erreur
+function Get-PkgManifest {
   if ($script:PkgManifestState) { return $script:PkgManifest }
   $script:PkgManifest = $null
   if (-not $script:PkgRepoBase) { $script:PkgManifestState = 'off'; Log (M 'pkg_repo_off'); return $null }
@@ -6590,8 +6957,6 @@ function Get-PkgManifest {   # manifeste du dépôt ToutPanel (lu une seule fois
       catch { $detail = Get-ErrorText $_; if (-not (Test-Retryable $_ $url)) { break }; Start-Sleep -Seconds $script:PkgRetryWait }
     }
     if ($got) {
-      # Authenticité AVANT toute lecture : https = signature OpenPGP obligatoire avec la clé épinglée (sans elle, le dépôt n'est pas utilisé, les éditeurs prennent le relais) ;
-      # dossier ou partage local (file://) = source choisie par l'administrateur, non signée.
       $sigErr = ''
       if ("$script:PkgRepoBase" -like 'file:*') { Log (M 'pkg_sig_local' $script:PkgRepoBase) }
       else {
@@ -6619,7 +6984,7 @@ function Get-PkgManifest {   # manifeste du dépôt ToutPanel (lu une seule fois
   }
   return $script:PkgManifest
 }
-function Receive-Verified([string]$Url, [string]$Dest, [string]$Sha256) {   # 2 essais ; somme vérifiée quand elle est connue ; le fichier fautif est supprimé ; lève une erreur courte
+function Receive-Verified([string]$Url, [string]$Dest, [string]$Sha256) {
   $last = ''
   for ($t = 1; $t -le 2; $t++) {
     try {
@@ -6638,7 +7003,7 @@ function Receive-Verified([string]$Url, [string]$Dest, [string]$Sha256) {   # 2 
   }
   throw $last
 }
-function Receive-PkgRepoItem($Item, [string]$Dest) {   # fichier du dépôt ToutPanel : en un seul morceau, ou en parties recollées dans l'ordre ; somme du fichier entier vérifiée
+function Receive-PkgRepoItem($Item, [string]$Dest) {
   $want = "$($Item.sha256)".ToLower()
   $parts = @(); if ($Item.parts) { $parts = @($Item.parts | Where-Object { $_ }) }
   if ($parts.Count -eq 0) {
@@ -6648,7 +7013,7 @@ function Receive-PkgRepoItem($Item, [string]$Dest) {   # fichier du dépôt Tout
     return
   }
   $order = $parts
-  if (@($parts | Where-Object { "$($_.path)" -notmatch '\.part\d+$' }).Count -eq 0) { $order = @($parts | Sort-Object { [int][regex]::Match("$($_.path)", '\.part(\d+)$').Groups[1].Value }) }   # .part001, .part002… dans l'ordre numérique
+  if (@($parts | Where-Object { "$($_.path)" -notmatch '\.part\d+$' }).Count -eq 0) { $order = @($parts | Sort-Object { [int][regex]::Match("$($_.path)", '\.part(\d+)$').Groups[1].Value }) }
   $files = @(); $n = 0
   try {
     foreach ($p in $order) {
@@ -6667,11 +7032,6 @@ function Receive-PkgRepoItem($Item, [string]$Dest) {   # fichier du dépôt Tout
   } catch { Remove-Quiet $Dest; throw } finally { foreach ($pf in $files) { Remove-Quiet $pf } }
 }
 function Get-ToutAsset {
-  # Obtient un composant : dépôt ToutPanel (manifeste, parties recollées, SHA-256 vérifié) puis source officielle, sinon échec clair.
-  #   -Name : nom du composant (python, nginx, mariadb, vc_redist…) ; -Version : version voulue (exacte, ou préfixe 8.5 ; vide : la plus récente du dépôt)
-  #   -Dest : fichier de destination ; -UpstreamUrl / -UpstreamSha256 : adresse officielle et somme connues de l'appelant (utilisées si le manifeste n'a pas l'élément)
-  #   -Plan : lecture seule, ne télécharge rien ; renvoie seulement d'où viendrait l'élément
-  # Renvoie {Name, Version, Source (toutpanel|upstream|none), Url, Path, Sha256, Verified, Fallback} ; lève une erreur traduite si aucune source ne répond.
   param([string]$Name, [string]$Version = "", [string]$Dest = "", [string]$UpstreamUrl = "", [string]$UpstreamSha256 = "", [switch]$Plan)
   if (-not $Name) { throw "Get-ToutAsset: -Name" }
   $item = $null
@@ -6685,7 +7045,7 @@ function Get-ToutAsset {
     $first = ""; if ($item.parts) { $first = "$(@($item.parts)[0].path)" }
     $rel = "$($item.path)"; if (-not $rel) { $rel = $first }
     $u = Get-PkgRawUrl $script:PkgRepoBase $rel
-    $probe = $u; if ($first) { $probe = Get-PkgRawUrl $script:PkgRepoBase $first }   # fichier en parties : seule la première partie existe sur le dépôt
+    $probe = $u; if ($first) { $probe = Get-PkgRawUrl $script:PkgRepoBase $first }
     if ($u -and $probe) { $cands += [pscustomobject]@{ Kind = 'toutpanel'; Url = $u; Probe = $probe; Sha = $itemSha } }
   }
   $upUrl = $UpstreamUrl; $upSha = "$UpstreamSha256".ToLower()
@@ -6727,33 +7087,26 @@ function Get-ToutAsset {
   Write-AssetLog $Name $ver 'error' 'none' '' ($fails -join ' | ')
   throw (M 'asset_win_failed' $label ($fails -join ' ; '))
 }
-# END PKGREPO FUNCTIONS
 $pkgIn = $PkgRepo; if (-not $pkgIn) { $pkgIn = $env:TOUTPANEL_PKG_REPO }
 $script:PkgRepoBase = ConvertTo-PkgRepoBase $pkgIn
 if ($null -eq $script:PkgRepoBase) { Write-Host ("  " + (M 'pkg_repo_bad' $pkgIn)) -ForegroundColor Red; exit 1 }
-$env:TOUTPANEL_PKG_REPO = $(if ($script:PkgRepoBase) { $script:PkgRepoBase } else { 'none' })   # transmis au panel (php install…) : même dépôt, même désactivation
-function Get-UpstreamUrl([string]$Name, [string]$Version) {   # adresses OFFICIELLES intégrées : repli quand le manifeste n'a pas l'élément ou n'existe pas encore
+$env:TOUTPANEL_PKG_REPO = $(if ($script:PkgRepoBase) { $script:PkgRepoBase } else { 'none' })
+function Get-UpstreamUrl([string]$Name, [string]$Version) {
   switch ($Name) {
     'python' { return "https://www.python.org/ftp/python/$Version/python-$Version-amd64.exe" }
     'nginx' { return "https://nginx.org/download/nginx-$Version.zip" }
     'mariadb' { return "https://archive.mariadb.org/mariadb-$Version/winx64-packages/mariadb-$Version-winx64.msi" }
-    'vc_redist' { return "https://aka.ms/vs/17/release/vc_redist.x64.exe" }
+    'vc_redist' { return "https://aka.ms/vs/18/release/vc_redist.x64.exe" }
   }
   return ""
 }
 
-# --- Version précise : -Version X.Y.Z (aussi vX.Y.Z, 0.4.0-beta.1, 0.4.0b1 ; variable TOUTPANEL_VERSION) et -ListVersions ----------
-# Chaque publication du dépôt public est UN commit dont le sujet est exactement « ToutPanel X.Y.Z » (convention de scripts/publish-public.sh,
-# à ne pas changer). Sans Git : le commit est retrouvé par l'API REST du dépôt (GitLab v4 pour le dépôt principal, GitHub pour le dépôt de secours ;
-# commits des branches main et dev, 300 au plus par branche), avec repli sur la liste des étiquettes vX.Y.Z (info/refs, sans API) puis sur l'archive
-# d'étiquette ; l'archive de ce commit est ensuite téléchargée. Redondance : GitLab est le dépôt principal ; s'il est injoignable (réseau, certificat,
-# 413/503, délai), le dépôt de secours GitHub (même contenu publié) prend le relais ; TOUTPANEL_REPO_FALLBACK le change (« none » : aucun).
 if (-not $Version -and $env:TOUTPANEL_VERSION) { $Version = $env:TOUTPANEL_VERSION }
 if (-not $ListVersions -and $env:TOUTPANEL_LIST_VERSIONS) { $ListVersions = $true }
 function ConvertTo-RepoUrl([string]$u) { return ($u.Trim().TrimEnd("/") -replace "\.git$", "") }
 $script:RepoDefault = "https://repo.qu3ntin.com/toutpanel/toutpanel"
-$script:RepoUrl = if ($env:TOUTPANEL_REPO) { ConvertTo-RepoUrl $env:TOUTPANEL_REPO } else { $script:RepoDefault }   # dépôt actif (peut passer au secours)
-$script:RepoPrimary = $script:RepoUrl                                                                              # dépôt choisi : celui que le panel suivra
+$script:RepoUrl = if ($env:TOUTPANEL_REPO) { ConvertTo-RepoUrl $env:TOUTPANEL_REPO } else { $script:RepoDefault }
+$script:RepoPrimary = $script:RepoUrl
 $script:RepoFallback = if ($env:TOUTPANEL_REPO_FALLBACK) { ConvertTo-RepoUrl $env:TOUTPANEL_REPO_FALLBACK } elseif ($script:RepoUrl -eq $script:RepoDefault) { "https://github.com/qu3ntin01/toutpanel" } else { "" }
 if ($script:RepoFallback -eq "none" -or $script:RepoFallback -eq $script:RepoPrimary) { $script:RepoFallback = "" }
 $script:NormVersion = ""
@@ -6765,12 +7118,16 @@ function ConvertTo-NormVersion([string]$v) {
   $k = switch ($Matches[2]) { 'alpha' { 'a' } 'a' { 'a' } 'beta' { 'b' } 'b' { 'b' } default { 'rc' } }
   return $Matches[1] + $k + $Matches[3]
 }
-function Get-VersionKey([string]$v) {   # clé de comparaison : numéros (4e composant facultatif : 0.8.0.1) puis rang de la préversion (a < b < rc < finale)
+function Get-VersionKey([string]$v) {
   if ($v -notmatch '^(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?(?:(a|b|rc)(\d+))?') { return @(0, 0, 0, 0, 0, 0) }
   $rank = switch ($Matches[5]) { 'a' { 0 } 'b' { 1 } 'rc' { 2 } default { 3 } }
   $d = 0; if ($Matches[4]) { $d = [int]$Matches[4] }
   $n = 0; if ($Matches[6]) { $n = [int]$Matches[6] }
   return @([int]$Matches[1], [int]$Matches[2], [int]$Matches[3], $d, $rank, $n)
+}
+function Get-VersionSortKey([string]$v) {
+  $k = Get-VersionKey $v
+  return ('{0:D6}{1:D6}{2:D6}{3:D6}{4}{5:D6}' -f $k[0], $k[1], $k[2], $k[3], $k[4], $k[5])
 }
 function Compare-Version([string]$a, [string]$b) {
   $ka = Get-VersionKey $a; $kb = Get-VersionKey $b
@@ -6779,11 +7136,10 @@ function Compare-Version([string]$a, [string]$b) {
 }
 $script:ApiProjectIds = @{}
 function Get-RepoKind([string]$repo) { if ($repo -match '^https://github\.com/') { return "github" } else { return "gitlab" } }
-function Get-ApiBase([string]$repo) {   # racine de l'API REST : GitLab v4 (dépôt principal) ou GitHub (dépôt de secours) ; $null si l'adresse n'est pas reconnue
+function Get-ApiBase([string]$repo) {
   if ($repo -match '^https://github\.com/([^/]+/[^/]+)$') { return "https://api.github.com/repos/$($Matches[1])" }
   if ($repo -match '^(https://[^/]+)/(.+/[^/]+)$') {
     $hostUrl = $Matches[1]; $path = $Matches[2]
-    # identifiant numérique du projet : derrière certains proxys, le chemin encodé (groupe%2Fprojet) est décodé et donne 404 ; l'identifiant n'a pas ce défaut
     if (-not $script:ApiProjectIds.ContainsKey($repo)) {
       $script:ApiProjectIds[$repo] = ""
       try {
@@ -6793,16 +7149,16 @@ function Get-ApiBase([string]$repo) {   # racine de l'API REST : GitLab v4 (dép
       } catch {}
     }
     $id = $script:ApiProjectIds[$repo]
-    if (-not $id) { $id = [uri]::EscapeDataString($path) }   # repli : chemin encodé (hôtes sans ce défaut, projets non listés)
+    if (-not $id) { $id = [uri]::EscapeDataString($path) }
     return "$hostUrl/api/v4/projects/$id"
   }
   return $null
 }
-function Get-ArchiveUrl([string]$repo, [string]$ref) {   # archive .zip d'un commit, d'une étiquette ou d'une branche
+function Get-ArchiveUrl([string]$repo, [string]$ref) {
   if ((Get-RepoKind $repo) -eq 'github') { return "$repo/archive/$ref.zip" }
   return "$repo/-/archive/$ref/toutpanel-$ref.zip"
 }
-function Invoke-WithRepoFallback([scriptblock]$Action) {   # $Action <dépôt> sur le dépôt actif puis, s'il échoue, sur l'autre ; le dépôt qui répond devient le dépôt actif
+function Invoke-WithRepoFallback([scriptblock]$Action) {
   $urls = @($script:RepoUrl)
   foreach ($u in @($script:RepoPrimary, $script:RepoFallback)) { if ($u -and ($urls -notcontains $u)) { $urls += $u } }
   $err = $null
@@ -6815,7 +7171,7 @@ function Invoke-WithRepoFallback([scriptblock]$Action) {   # $Action <dépôt> s
   }
   throw $err
 }
-function Invoke-RepoApi([string]$repo, [string]$url, [switch]$NullOn404) {   # JSON de l'API publique ; $null si 404 (avec -NullOn404) ; lève un message traduit (limite de débit, réseau)
+function Invoke-RepoApi([string]$repo, [string]$url, [switch]$NullOn404) {
   $h = @{ "User-Agent" = "toutpanel-installer" }
   $github = ((Get-RepoKind $repo) -eq 'github')
   if ($github) { $h["Accept"] = "application/vnd.github+json"; if ($env:GITHUB_TOKEN) { $h["Authorization"] = "Bearer $($env:GITHUB_TOKEN)" } }
@@ -6827,21 +7183,21 @@ function Invoke-RepoApi([string]$repo, [string]$url, [switch]$NullOn404) {   # J
     throw (M 'version_net_fail' $repo)
   }
 }
-function Get-RepoCommits([string]$repo, [string]$br, [int]$page, [switch]$NullOn404) {   # [{Sha, Subject, Date}] : une page de 100 commits de la branche
+function Get-RepoCommits([string]$repo, [string]$br, [int]$page, [switch]$NullOn404) {
   $api = Get-ApiBase $repo
   if (-not $api) { throw (M 'version_net_fail' $repo) }
   if ((Get-RepoKind $repo) -eq 'github') {
-    $items = @(Invoke-RepoApi $repo "$api/commits?sha=$br&per_page=100&page=$page" -NullOn404:$NullOn404 | ForEach-Object { $_ })   # aplatit le tableau JSON
+    $items = @(Invoke-RepoApi $repo "$api/commits?sha=$br&per_page=100&page=$page" -NullOn404:$NullOn404 | ForEach-Object { $_ })
     return @($items | Where-Object { $_ -and $_.commit } | ForEach-Object { [pscustomobject]@{ Sha = $_.sha; Subject = (($_.commit.message -split "`n")[0]).Trim(); Date = [datetime]$_.commit.committer.date } })
   }
   $items = @(Invoke-RepoApi $repo "$api/repository/commits?ref_name=$br&per_page=100&page=$page" -NullOn404:$NullOn404 | ForEach-Object { $_ })
   return @($items | Where-Object { $_ -and $_.id } | ForEach-Object { [pscustomobject]@{ Sha = $_.id; Subject = ("$($_.title)").Trim(); Date = [datetime]$_.committed_date } })
 }
-function Get-PublishedVersionsFrom([string]$repo) {   # [{Sha, Version, Branch, Date}] d'un dépôt, la plus récente d'abord ; main prime si une version est sur les deux branches
+function Get-PublishedVersionsFrom([string]$repo) {
   $all = @()
   foreach ($br in @("main", "dev")) {
     for ($page = 1; $page -le 3; $page++) {
-      $items = @(Get-RepoCommits $repo $br $page -NullOn404:($br -ne "main"))   # main absente = dépôt inutilisable (bascule) ; dev absente = simplement aucune préversion
+      $items = @(Get-RepoCommits $repo $br $page -NullOn404:($br -ne "main"))
       foreach ($c in $items) {
         if ($c.Subject -match '^ToutPanel (\d.*)$') { $all += [pscustomobject]@{ Sha = $c.Sha; Version = $Matches[1]; Branch = $br; Date = $c.Date } }
       }
@@ -6852,21 +7208,21 @@ function Get-PublishedVersionsFrom([string]$repo) {   # [{Sha, Version, Branch, 
   foreach ($e in ($all | Sort-Object { if ($_.Branch -eq 'main') { 0 } else { 1 } }, @{ Expression = 'Date'; Descending = $true })) {
     if (-not $seen.ContainsKey($e.Version)) { $seen[$e.Version] = $true; $out += $e }
   }
-  return @($out | Sort-Object Date -Descending)
+  return @($out | Sort-Object @{ Expression = { Get-VersionSortKey $_.Version }; Descending = $true }, @{ Expression = 'Date'; Descending = $true })
 }
-function Get-TagVersionsFrom([string]$repo) {   # versions étiquetées vX.Y.Z lues dans info/refs (protocole Git, sans API REST) : dernier recours quand l'API ne répond pas
+function Get-TagVersionsFrom([string]$repo) {
   $r = Invoke-WebRequest -Uri "$repo.git/info/refs?service=git-upload-pack" -UseBasicParsing -TimeoutSec 30 -Headers @{ "User-Agent" = "toutpanel-installer" }
   $text = if ($r.Content -is [byte[]]) { [Text.Encoding]::ASCII.GetString($r.Content) } else { [string]$r.Content }
   $found = @{}
   foreach ($m in [regex]::Matches($text, '([0-9a-f]{40}) refs/tags/v(\d+\.\d+\.\d+(?:\.\d+)?(?:[a-z]+\d+)?)(\^\{\})?')) {
     $v = $m.Groups[2].Value
-    if ($m.Groups[3].Success -or -not $found.ContainsKey($v)) {   # l'entrée « ^{} » (étiquette annotée) désigne le commit lui-même
+    if ($m.Groups[3].Success -or -not $found.ContainsKey($v)) {
       $found[$v] = [pscustomobject]@{ Sha = $m.Groups[1].Value; Version = $v; Branch = $(if ($v -match '(a|b|rc)\d+$') { 'dev' } else { 'main' }); Date = [datetime]'2000-01-01' }
     }
   }
-  return @($found.Values | Sort-Object { $k = Get-VersionKey $_.Version; '{0:D6}{1:D6}{2:D6}{3:D6}{4}{5:D6}' -f $k[0], $k[1], $k[2], $k[3], $k[4], $k[5] } -Descending)
+  return @($found.Values | Sort-Object { Get-VersionSortKey $_.Version } -Descending)
 }
-function Get-PublishedVersions {   # [{Sha, Version, Branch, Date}], la plus récente d'abord ; dépôt principal puis dépôt de secours ; ne dépend pas de l'API GitHub
+function Get-PublishedVersions {
   try { return @(Invoke-WithRepoFallback { param($repo) Get-PublishedVersionsFrom $repo }) }
   catch {
     $msg = $_.Exception.Message
@@ -6883,12 +7239,12 @@ function Write-VersionList($list) {
     Write-Host ("  " + $e.Version.PadRight(14) + " " + $label)
   }
 }
-function Resolve-PublishedVersion([string]$norm) {   # {Ref, Branch, Via} ; quitte avec un message clair si la version est introuvable
+function Resolve-PublishedVersion([string]$norm) {
   $list = @(); $apiError = ""
   try { $list = @(Get-PublishedVersions) } catch { $apiError = $_.Exception.Message }
   $hit = $list | Where-Object { $_.Version -eq $norm } | Select-Object -First 1
   if ($hit) { return [pscustomobject]@{ Ref = $hit.Sha; Branch = $hit.Branch; Via = "commit" } }
-  try {   # repli : archive de l'étiquette vX.Y.Z si elle existe (dépôt principal puis dépôt de secours)
+  try {
     Invoke-WithRepoFallback { param($repo) Invoke-WebRequest -Uri (Get-ArchiveUrl $repo "v$norm") -Method Head -UseBasicParsing -TimeoutSec 30 | Out-Null } | Out-Null
     $br = if ($norm -match '(a|b|rc)\d+$') { "dev" } else { "main" }
     return [pscustomobject]@{ Ref = "v$norm"; Branch = $br; Via = "tag" }
@@ -6898,10 +7254,10 @@ function Resolve-PublishedVersion([string]$norm) {   # {Ref, Branch, Via} ; quit
   Write-VersionList $list
   exit 1
 }
-function Save-SourceArchive([string]$ref, [string]$dest) {   # télécharge l'archive de $ref depuis le dépôt actif puis, en cas d'échec, depuis l'autre
+function Save-SourceArchive([string]$ref, [string]$dest) {
   Invoke-WithRepoFallback { param($repo) Download (Get-ArchiveUrl $repo $ref) $dest } | Out-Null
 }
-function Get-RepoDistInfo([string]$repo, [string]$ref) {   # {Names, Pythons} : roues de dist/ et Python de version.json au commit $ref (API du dépôt, sans rien télécharger)
+function Get-RepoDistInfo([string]$repo, [string]$ref) {
   $api = Get-ApiBase $repo
   if (-not $api) { throw (M 'version_net_fail' $repo) }
   $names = @(); $pys = ""
@@ -6923,7 +7279,7 @@ function Get-RepoDistInfo([string]$repo, [string]$ref) {   # {Names, Pythons} : 
   }
   return [pscustomobject]@{ Names = $names; Pythons = $pys }
 }
-function Test-VersionWheel($res, [string]$norm) {   # roue du Python local dans cette version (API du dépôt, sans rien télécharger) ; arrêt sinon
+function Test-VersionWheel($res, [string]$norm) {
   if (-not $script:py) { return }
   $tag = ""; $pyv = ""
   try {
@@ -6993,7 +7349,7 @@ function Show-Usage {
   & $o "-WafStrict" (MW 'h_waf_strict')
   & $o "(TOUTPANEL_WAF_TOKEN)" (M 'h_waf_token_env_win')
   & $o "-WafTokenFile FILE" (MW 'h_waf_token_file')
-  & $o "-WafTokenStdin" ((MW 'h_waf_token_stdin') -replace '\s*[\(\uFF08][^\)\uFF09]*curl[^\)\uFF09]*[\)\uFF09]', '')   # la mention « curl | bash » ne vaut que pour Linux
+  & $o "-WafTokenStdin" ((MW 'h_waf_token_stdin') -replace '\s*[\(\uFF08][^\)\uFF09]*curl[^\)\uFF09]*[\)\uFF09]', '')
   Write-Host ""; Write-Host ("  " + (M 'hs_misc'))
   & $o "-Yes" (M 'h_yes')
   & $o "-PkgRepo URL|none" (M 'h_pkg_repo_win')
@@ -7009,7 +7365,6 @@ function Show-Usage {
   Write-Host (M 'help_win_linux_only')
 }
 if ($Help) { Show-Usage; exit 0 }
-# options propres à Linux : refusées avec un message clair (avant toute modification)
 foreach ($n in @('Firewall', 'FirewallEngine', 'ToutpanelRepo', 'Offline', 'StackProfile', 'Web', 'Php', 'PhpDefault', 'PhpExt', 'Db', 'Redis', 'Accel', 'Ftp', 'Mail', 'Dns', 'Security', 'Runtime', 'Tools', 'InstallMode', 'Roles', 'StackFile', 'NoTuning', 'AcceptLitespeedLicense', 'Postgres', 'RandomPort', 'Node', 'Master', 'Channel', 'DryRun', 'SkipSystemUpdate')) {
   if ($PSBoundParameters.ContainsKey($n)) {
     $shown = if ($n -eq 'StackProfile') { '-Profile' } else { "-$n" }
@@ -7021,31 +7376,24 @@ if ($Version) {
   $script:NormVersion = ConvertTo-NormVersion $Version
   if (-not $script:NormVersion) { Write-Host ("  " + (M 'bad_version' $Version)) -ForegroundColor Red; exit 1 }
 }
-if ($ListVersions) {   # liste des versions publiées : aucun droit administrateur requis, rien n'est modifié
+if ($ListVersions) {
   try { $pub = @(Get-PublishedVersions) } catch { Write-Host ("  " + $_.Exception.Message) -ForegroundColor Red; exit 1 }
   Write-Host (M 'versions_title')
   Write-VersionList $pub
   exit 0
 }
 
-# --- ToutWAF distant : -Waf toutwaf -WafConsole https://IP:9443/<chemin-secret> (ou $env:TOUTPANEL_WAF_URL) ---------------------------
-# Le panel se relie à un ToutWAF installé sur un AUTRE serveur (aucun WAF local sous Windows) : une fois le panel démarré, « toutpanel waf connect toutwaf --json … »
-# (le panel teste l'API, épingle l'empreinte TLS, déclare les sites, restreint 80/443 si demandé). Le jeton d'API n'est JAMAIS un argument : $env:TOUTPANEL_WAF_TOKEN,
-# -WafTokenFile ou -WafTokenStdin ; il est gardé dans une variable du script, retiré de l'environnement dès la lecture, transmis uniquement à l'environnement du
-# processus « toutpanel waf connect », et n'est écrit ni dans install-info.txt ni dans la sortie (masqué si le panel le répétait). L'échec du raccordement ne fait
-# jamais échouer l'installation du panel.
-$script:WafBound = @($PSBoundParameters.Keys | Where-Object { $_ -like 'Waf?*' -and $_ -ne 'WafDry' })   # options -Waf* données explicitement (hors -Waf lui-même)
+$script:WafBound = @($PSBoundParameters.Keys | Where-Object { $_ -like 'Waf?*' -and $_ -ne 'WafDry' })
 $script:WafConsoleSet = $PSBoundParameters.ContainsKey('WafConsole')
 $script:WafFpSet = $PSBoundParameters.ContainsKey('WafFingerprint')
-$script:PhpVersionSet = $PSBoundParameters.ContainsKey('PhpVersion')   # -PhpVersion explicite : jamais de repli automatique
-# -PhpFallback (ou TOUTPANEL_PHP_FALLBACK=1) : seul cas où PHP 8.5 impossible à installer est remplacé (annoncé) par 8.4 puis 8.3 ; jamais avec -PhpVersion
+$script:PhpVersionSet = $PSBoundParameters.ContainsKey('PhpVersion')
 $script:PhpFallbackOk = ($PhpFallback -or ("$env:TOUTPANEL_PHP_FALLBACK".Trim().ToLower() -in @('1', 'true', 'yes', 'on'))) -and -not $script:PhpVersionSet
 $script:WafRemote = $false
-$script:WafChoice = ""; $script:WafChoiceState = ""   # choix du WAF (builtin | toutwaf | none) et son état (recorded | failed) : enregistré par « toutpanel stack waf »
+$script:WafChoice = ""; $script:WafChoiceState = ""
 $script:WafConsoleV = ""; $script:WafFpV = ""; $script:WafServerIdV = ""; $script:WafTokenVal = ""
 $script:WafRestrictOk = $false
 $script:WafState = ""; $script:WafPinned = ""; $script:WafFwIps = ""; $script:WafRc = 0
-$script:WafWarnings = @()   # codes stables (server_id_missing), comme waf.warnings de install.sh --result-json
+$script:WafWarnings = @()
 function Test-WafIp([string]$v) {
   $v = $v.Trim().TrimStart('[').TrimEnd(']')
   if ($v -match '^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$') {
@@ -7056,7 +7404,6 @@ function Test-WafIp([string]$v) {
   return ($v -match '^[0-9A-Fa-f:.]+$' -and $v.Contains(':') -and [System.Net.IPAddress]::TryParse($v, [ref]$ip))
 }
 function Test-WafInteractive { return ([Environment]::UserInteractive -and -not [Console]::IsInputRedirected) }
-# identifiant de serveur ToutWAF absent : ni heartbeat ni remise du jeton d'API du panel ; avertissement encadré, jamais bloquant
 function Show-WafServerIdWarning {
   $line = '!' * 70
   Write-Host ""
@@ -7065,7 +7412,6 @@ function Show-WafServerIdWarning {
   Write-Host $line -ForegroundColor Yellow
   Write-Host ""
 }
-# -WafStrict : après le récapitulatif, code de sortie 3 si la liaison n'est pas « linked » (partial, unlinked)
 function Exit-WafStrict {
   if ($WafStrict -and $script:WafRemote -and $script:WafState -ne 'linked') {
     $st = if ($script:WafState) { $script:WafState } else { 'unlinked' }
@@ -7074,7 +7420,7 @@ function Exit-WafStrict {
   }
 }
 function Confirm-WafOptions {
-  if ($WafToken) { Write-Host ("  " + (M 'waf_token_arg_refused_win')) -ForegroundColor Red; exit 1 }   # la valeur n'est ni lue ni affichée
+  if ($WafToken) { Write-Host ("  " + (M 'waf_token_arg_refused_win')) -ForegroundColor Red; exit 1 }
   $w = "$Waf".Trim().ToLower()
   if ($w -notin @('', 'none', 'builtin', 'panel', 'modsecurity', 'toutwaf', 'bunkerweb', 'safeline')) { Write-Host ("  " + (M 'bad_waf' $Waf)) -ForegroundColor Red; exit 1 }
   if ($w -eq 'modsecurity') { Write-Host ("  " + (M 'waf_win_modsec')) -ForegroundColor Red; exit 1 }
@@ -7103,7 +7449,6 @@ function Confirm-WafOptions {
   if (-not $script:WafServerIdV) { $script:WafWarnings = @('server_id_missing'); if (-not $Uninstall -and -not $ListVersions) { Show-WafServerIdWarning } }
   if ($script:WafFpV -and $WafTrustFirstUse) { Write-Host ("  " + (MW 'waf_tls_conflict')) -ForegroundColor Red; exit 1 }
   if ($WafRestrict -and -not $Yes -and ($WafDry -or -not (Test-WafInteractive))) { Write-Host ("  " + (MW 'waf_restrict_needs_yes')) -ForegroundColor Red; exit 1 }
-  # jeton : -WafTokenStdin, sinon -WafTokenFile, sinon $env:TOUTPANEL_WAF_TOKEN
   $t = ""
   if ($WafTokenStdin) { $t = "$([Console]::In.ReadLine())" }
   elseif ($WafTokenFile) {
@@ -7114,21 +7459,13 @@ function Confirm-WafOptions {
   if (-not $t -and ($WafTokenStdin -or $WafTokenFile)) { Write-Host ("  " + (M 'waf_token_file_bad' $(if ($WafTokenFile) { $WafTokenFile } else { 'stdin' }))) -ForegroundColor Red; exit 1 }
   $script:WafTokenVal = $t
   if (-not $t -and -not $Uninstall -and -not $ListVersions) {
-    # sans terminal (ou avec -Yes) on ne peut pas demander le jeton : échec AVANT toute modification ; sinon il est demandé plus loin, sans écho
     if ($WafDry -or $Yes -or -not (Test-WafInteractive)) { Write-Host ("  " + (M 'waf_token_missing_win')) -ForegroundColor Red; exit 1 }
   }
 }
 Confirm-WafOptions
 
-# --- Mot de passe administrateur (installation neuve) ------------------------------------------------------------------------------------------------------
-# Il ne doit apparaître ni dans la ligne de commande (liste des processus, historique), ni dans install-info.txt, ni dans le récapitulatif, ni dans les arguments de
-# « toutpanel setup » (il lui est transmis par l'environnement de ce seul processus). Sources, UNE seule option à la fois (deux options = erreur) ; priorité :
-#   1. l'option donnée : -PasswordStdin (1re ligne de l'entrée standard), -PasswordFile FICHIER (1re ligne), -PasswordSecure (SecureString), -Password VALEUR (déconseillé :
-#      avertissement, jamais refusé) ;  2. $env:TOUTPANEL_PASSWORD ;  3. sinon : question dans une console interactive (aléatoire recommandé, ou saisie sans écho avec
-#      confirmation) ; sans console ou avec -Yes : aléatoire (affiché au récapitulatif). Un mot de passe fourni n'est jamais affiché ni écrit. Mise à jour : jamais modifié.
-# Windows : aucun contrôle des droits du fichier (les ACL héritées varient : placez-le dans un dossier réservé à votre compte).
 $script:PassVal = ""; $script:PassSrc = "generated"; $script:PassGiven = $false; $script:PassMinLen = 8
-$script:PassSecureBound = $PSBoundParameters.ContainsKey('PasswordSecure')   # relevé au niveau du script : dans une fonction, $PSBoundParameters est celui de la fonction
+$script:PassSecureBound = $PSBoundParameters.ContainsKey('PasswordSecure')
 function Get-PasswordPolicyError([string]$p, [string]$user) {
   if ($p.Length -lt $script:PassMinLen) { return (M 'pass_err_short' $script:PassMinLen) }
   if ($p.Length -gt 256) { return (M 'pass_err_long') }
@@ -7148,7 +7485,7 @@ function Confirm-PasswordOptions {
   if ($n -gt 1) { Write-Host ("  " + (M 'pass_conflict_win')) -ForegroundColor Red; exit 1 }
   if ($PasswordStdin -and $WafTokenStdin) { Write-Host ("  " + (M 'pass_stdin_waf_win')) -ForegroundColor Red; exit 1 }
   $script:PassGiven = ($n -gt 0) -or [bool]"$env:TOUTPANEL_PASSWORD"
-  if ($Update) { return }   # mise à jour : le compte existant est conservé, rien n'est lu (avertissement plus loin)
+  if ($Update) { return }
   $p = ""
   if ($PasswordStdin) { $p = "$([Console]::In.ReadLine())"; $script:PassSrc = "stdin" }
   elseif ($PasswordFile) {
@@ -7169,10 +7506,8 @@ function Confirm-PasswordOptions {
   }
 }
 Confirm-PasswordOptions
-# les secrets ne restent pas dans l'environnement de l'installeur (pip, nginx, msiexec… ne les héritent pas)
 foreach ($n in @('TOUTPANEL_WAF_TOKEN', 'TOUTPANEL_WAF_URL', 'TOUTPANEL_WAF_PIN', 'TOUTPANEL_WAF_SERVER_ID', 'TOUTPANEL_PASSWORD', 'TOUTPANEL_SETUP_PASSWORD')) { Remove-Item "Env:$n" -ErrorAction SilentlyContinue }
 
-# mise à jour : le mot de passe fourni est ignoré ; installation neuve en console interactive sans source : question (aléatoire recommandé, ou saisie sans écho avec confirmation)
 function Invoke-PasswordPrompts {
   if ($Update) {
     if ($script:PassGiven) { Warn (M 'pass_update_ignored') }
@@ -7199,7 +7534,6 @@ function Invoke-PasswordPrompts {
   Write-Host ("  " + (M 'pass_prompt_failed')) -ForegroundColor Red
   exit 1
 }
-# « toutpanel setup » : le mot de passe fourni passe par l'environnement de ce seul processus (jamais en argument) ; refus de la politique du panel (code 3) : mot de passe aléatoire
 function Invoke-PanelSetup($tpExe, $setupArgs) {
   $out = $null
   if ($script:PassSrc -ne "generated" -and $script:PassVal) {
@@ -7214,12 +7548,11 @@ function Invoke-PanelSetup($tpExe, $setupArgs) {
     }
   } else { $out = & $tpExe @setupArgs }
   $j = $out | ConvertFrom-Json
-  if ($script:PassSrc -ne "generated") { $script:PassVal = "" }   # le mot de passe fourni n'est plus gardé en mémoire
+  if ($script:PassSrc -ne "generated") { $script:PassVal = "" }
   return $j
 }
 function Get-PasswordShown($setup) { if ($script:PassSrc -eq "generated") { return $setup.password } else { return (M 'pass_set_by_you') } }
 
-# questions du mode interactif (après le menu) : jeton sans écho, confirmation de la restriction du pare-feu
 function Invoke-WafPrompts {
   if (-not $script:WafTokenVal) {
     if ($Yes -or -not (Test-WafInteractive)) { Write-Host ("  " + (M 'waf_token_missing_win')) -ForegroundColor Red; exit 1 }
@@ -7237,14 +7570,11 @@ function Invoke-WafPrompts {
     }
   }
 }
-# https://IP:9443/<chemin-secret> -> https://IP:9443 (le chemin secret n'est jamais repris dans le récapitulatif)
 function Get-WafConsoleBase { return 'https://' + (($script:WafConsoleV -replace '^https://', '') -split '/')[0] }
-# masque le jeton (valeur connue, ou tout motif tw_...) dans un texte
 function Hide-WafToken([string]$t) {
   if ($script:WafTokenVal) { $t = $t.Replace($script:WafTokenVal, 'tw_***') }
   return ($t -replace 'tw_[A-Za-z0-9_-]{8,}', 'tw_***')
 }
-# options de « toutpanel waf connect » (sans --json ; l'URL, l'empreinte et l'identifiant passent par l'environnement du processus, pas par les arguments)
 function Get-WafConnectArgs([bool]$Retry = $false) {
   $a = @()
   if ($WafOriginIp) { $a += @('--waf-ip', $WafOriginIp) }
@@ -7256,19 +7586,16 @@ function Get-WafConnectArgs([bool]$Retry = $false) {
   elseif ($script:WafRestrictOk) { $a += @('--restrict-origin', '--yes') }
   return $a
 }
-# commandes à relancer à la main si le raccordement a échoué (le jeton est à définir : jamais en argument)
 function Get-WafRetryLines([string]$pre = '') {
   $e = "`$env:TOUTPANEL_WAF_TOKEN = 'tw_...'; `$env:TOUTPANEL_WAF_URL = '$($script:WafConsoleV)'"
   if ($script:WafFpV) { $e += "; `$env:TOUTPANEL_WAF_PIN = '$($script:WafFpV)'" }
   if ($script:WafServerIdV) { $e += "; `$env:TOUTPANEL_WAF_SERVER_ID = '$($script:WafServerIdV)'" }
   return @(($pre + '  ' + (M 'waf_retry')), ($pre + '    ' + $e), ($pre + '    toutpanel waf connect toutwaf ' + ((Get-WafConnectArgs $true) -join ' ')).TrimEnd())
 }
-# 80/443 ne sont plus ouverts qu'à ToutWAF : retire les règles « tout le monde » posées par l'installeur
 function Close-WafWebPorts {
   if ($WafDry) { return }
   foreach ($p in @(80, 443)) { netsh advfirewall firewall delete rule name="ToutPanel $p" | Out-Null }
 }
-# raccordement : « toutpanel waf connect toutwaf --json » ; le panel reste installé quoi qu'il arrive (l'état est dans $script:WafState)
 function Invoke-WafConnect([string]$Bin) {
   $args2 = @('waf', 'connect', 'toutwaf', '--json') + @(Get-WafConnectArgs)
   Log (M 'waf_connecting' (Get-WafConsoleBase))
@@ -7279,12 +7606,11 @@ function Invoke-WafConnect([string]$Bin) {
     $psi.Arguments = ($args2 -join ' ')
     $psi.UseShellExecute = $false; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true; $psi.CreateNoWindow = $true
     $psi.StandardOutputEncoding = [Text.Encoding]::UTF8; $psi.StandardErrorEncoding = [Text.Encoding]::UTF8
-    # l'environnement n'est transmis qu'à CE processus : ni arguments, ni historique, ni fichier
     $psi.EnvironmentVariables['TOUTPANEL_WAF_TOKEN'] = $script:WafTokenVal
     $psi.EnvironmentVariables['TOUTPANEL_WAF_URL'] = $script:WafConsoleV
     $psi.EnvironmentVariables['TOUTPANEL_WAF_PIN'] = $script:WafFpV
     $psi.EnvironmentVariables['TOUTPANEL_WAF_SERVER_ID'] = $script:WafServerIdV
-    $psi.EnvironmentVariables['TOUTPANEL_LANG'] = $script:UiLang   # langue des messages de « waf connect » (variable : un panel plus ancien l'ignore)
+    $psi.EnvironmentVariables['TOUTPANEL_LANG'] = $script:UiLang
     $p = [System.Diagnostics.Process]::Start($psi)
     $ot = $p.StandardOutput.ReadToEndAsync(); $et = $p.StandardError.ReadToEndAsync()
     $p.WaitForExit()
@@ -7300,7 +7626,6 @@ function Invoke-WafConnect([string]$Bin) {
     if ($d.fingerprint) { $fp = "$($d.fingerprint)" } elseif ($d.error -and $d.error.fingerprint) { $fp = "$($d.error.fingerprint)" }
     if ($d.error -and $d.error.message) { $emsg = "$($d.error.message)" -replace '\s+', ' ' }
     if ($d.restrict -and $d.restrict.active) { $ra = $true; $rips = (@($d.restrict.ips) -join ',') }
-    # identifiant retenu par le panel (celui d'un lien existant au même ToutWAF est conservé quand -WafServerId n'est pas donné)
     if ((-not $script:WafServerIdV) -and ($rc -in @(0, 7, 8)) -and ("$($d.server_id)" -match '^[A-Za-z0-9._:-]{1,80}$')) { $script:WafServerIdV = "$($d.server_id)" }
   }
   $detail = if ($emsg) { Hide-WafToken $emsg } else { "" }
@@ -7332,7 +7657,6 @@ function Invoke-WafConnect([string]$Bin) {
   else { $script:WafWarnings = @(@($script:WafWarnings | Where-Object { $_ -ne 'server_id_missing' }) + 'server_id_missing'); Show-WafServerIdWarning }
   $script:WafTokenVal = ""
 }
-# Choix du WAF : « toutpanel stack waf --waf CHOIX --json » (réglages seulement, rien n'est installé) ; ne fait jamais échouer l'installation du panel
 function Get-WafChoiceValue {
   $v = M "waf_name_$($script:WafChoice)"
   if ($script:WafChoice -eq 'toutwaf') { $v += " - " + (M $(if ($NoBuiltinWaf) { 'waf_depth_off' } else { 'waf_depth_on' })) }
@@ -7359,7 +7683,6 @@ function Invoke-WafChoose([string]$Bin) {
   else { $script:WafChoiceState = 'failed'; Warn (M 'waf_choice_failed' $script:WafChoice) }
   if ($script:WafChoice -eq 'toutwaf' -and -not $script:WafRemote) { Log (M 'waf_toutwaf_later') }
 }
-# lignes « libellé : valeur » du récapitulatif (console et install-info.txt) : jamais le jeton ni le chemin secret de la console
 function Get-WafInfoLines([string]$pre = '', [bool]$withRetry = $false) {
   if (-not $script:WafRemote) { return @() }
   $st = switch ($script:WafState) { 'linked' { M 'waf_st_linked' } 'partial' { M 'waf_st_partial' } default { M 'waf_st_unlinked' } }
@@ -7372,8 +7695,6 @@ function Get-WafInfoLines([string]$pre = '', [bool]$withRetry = $false) {
   if ($script:WafState -eq 'unlinked' -and $withRetry) { $lines += Get-WafRetryLines $pre }
   return $lines
 }
-# -WafDry (caché, pour les tests) : options déjà validées ; lance SEULEMENT le raccordement avec le « toutpanel » du PATH, puis affiche le récapitulatif ToutWAF
-# et l'écrit dans <Home>\data\install-info.txt. Ni installation, ni pare-feu, ni droit administrateur.
 if ($WafDry) {
   if (-not $script:WafRemote) { Write-Host ("  " + (MW 'waf_opts_need_console' '-WafDry')) -ForegroundColor Red; exit 1 }
   $script:WafRestrictOk = [bool]$WafRestrict
@@ -7387,8 +7708,6 @@ if ($WafDry) {
   exit 0
 }
 
-# -PasswordDry (caché, pour les tests) : options du mot de passe déjà validées ; lance SEULEMENT « toutpanel setup » du PATH, puis affiche le compte et l'écrit dans
-# <Home>\data\install-info.txt comme le récapitulatif final. Ni installation, ni question, ni droit administrateur.
 if ($PasswordDry) {
   $cmd = Get-Command toutpanel -ErrorAction SilentlyContinue | Select-Object -First 1
   $dryArgs = @("setup", "--json", "--port", "$Port", "--https-port", "$HttpsPort")
@@ -7404,15 +7723,13 @@ if ($PasswordDry) {
 }
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
-if (-not $isAdmin -and -not $WhatIf) { Write-Error (M 'need_admin'); exit 1 }   # -WhatIf ne modifie rien : aucun droit requis
+if (-not $isAdmin -and -not $WhatIf) { Write-Error (M 'need_admin'); exit 1 }
 $build = [Environment]::OSVersion.Version.Build
 if ($build -lt 14393 -and -not $WhatIf) { Write-Error (M 'win_build' $build); exit 1 }
 $tmp = Join-Path $env:TEMP "toutpanel-install"; New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 
-# --- Présentation, état et menu ---------------------------------------------------
 function Banner {
   Write-Host ""
-  # dessin en ASCII dans le fichier (lisible par PowerShell 5.1 sans BOM), caractères de bloc restitués à l'affichage
   $art = @(
     "  ########q ######q ##q   ##q########q######q  #####q ###q   ##q#######q##q     ",
     "  b==##p==d##p===##q##I   ##Ib==##p==d##p==##q##p==##q####q  ##I##p====d##I     ",
@@ -7474,7 +7791,6 @@ if ($interactive) {
   }
 }
 
-# --- Désinstallation -------------------------------------------------------------
 if ($Uninstall) {
   Step (M 'st_uninstall')
   if (-not (Test-Path $PanelHome)) { Write-Host ("  " + (M 'un_nothing' $PanelHome)); exit 0 }
@@ -7482,7 +7798,6 @@ if ($Uninstall) {
   Write-Host ("  " + (M 'un_keep_win' "$PanelHome\wwwroot"))
   if ($WhatIf) { Write-Host ""; Write-Host ("  " + (M 'whatif_done')); exit 0 }
   if (-not $Yes) {
-    # le mot affiché dans la langue choisie, ou « yes » / « oui » quelle que soit la langue
     $word = M 'confirm_word'
     $confirm = Read-Host ("  " + (M 'un_confirm_win' $word))
     if ($confirm -ne $word -and $confirm -ne "yes" -and $confirm -ne "oui") { Write-Host ("  " + (M 'un_cancelled')); exit 0 }
@@ -7498,12 +7813,9 @@ if ($Uninstall) {
   if ($toArchive) { Compress-Archive -Path $toArchive -DestinationPath $archive -Force; Log (M 'un_archived' $archive) }
   $www = Join-Path $PanelHome "wwwroot"
   if (Test-Path $www) { $keep = "$env:SystemDrive\toutpanel-wwwroot-$stamp"; Move-Item $www $keep; Log (M 'un_sites_moved' $keep) }
-  # php-cgi (lance par le panel) verrouille <Home>\php : on l'arrete, puis les versions de PHP sont conservees a cote (comme annonce)
   Get-Process -Name php-cgi -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$PanelHome\php\*" } | Stop-Process -Force -ErrorAction SilentlyContinue
   $phpDir = Join-Path $PanelHome "php"
   if (Test-Path $phpDir) { $keepPhp = "$env:SystemDrive\toutpanel-php-$stamp"; try { Move-Item $phpDir $keepPhp -ErrorAction Stop; Log "PHP: $keepPhp" } catch { Warn "PHP: $phpDir ($($_.Exception.Message))" } }
-  # vhosts et reglages ecrits par le panel dans C:\nginx : ils pointent vers <Home> (journaux, dhparam...), que l'on supprime ; nginx ne redemarrerait plus
-  # (les taches sont deja supprimees : plus de relance automatique). Nginx reste installe, arrete, avec sa configuration d'origine.
   Get-Process -Name nginx -ErrorAction SilentlyContinue | Where-Object { $_.Path -like 'C:\nginx\*' } | Stop-Process -Force -ErrorAction SilentlyContinue
   $ngConf = @(Get-ChildItem 'C:\nginx\conf\vhost', 'C:\nginx\conf\conf.d' -Filter 'toutpanel*.conf' -ErrorAction SilentlyContinue)
   if ($ngConf.Count -gt 0) {
@@ -7513,7 +7825,6 @@ if ($Uninstall) {
     Log "Nginx: $keepNg"
   }
   Remove-Item -Recurse -Force $PanelHome -ErrorAction SilentlyContinue
-  # regles de pare-feu posees par l'installeur ("ToutPanel <port>")
   Get-NetFirewallRule -DisplayName 'ToutPanel *' -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue
   $machinePath = [Environment]::GetEnvironmentVariable("Path", "Machine")
   if ($machinePath -like "*$PanelHome\bin*") { [Environment]::SetEnvironmentVariable("Path", (($machinePath -split ";") | Where-Object { $_ -and $_ -ne "$PanelHome\bin" }) -join ";", "Machine") }
@@ -7525,6 +7836,37 @@ if ($Uninstall) {
   exit 0
 }
 
+function New-RandomAlnum([int]$Length = 24) {
+  $chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+  $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+  try {
+    $sb = New-Object System.Text.StringBuilder
+    $buf = New-Object byte[] 64
+    while ($sb.Length -lt $Length) {
+      $rng.GetBytes($buf)
+      foreach ($b in $buf) { if ($b -lt 248 -and $sb.Length -lt $Length) { [void]$sb.Append($chars[$b % 62]) } }
+    }
+    return $sb.ToString()
+  } finally { $rng.Dispose() }
+}
+function Invoke-DbRoot($Tp, [string]$Password) {
+  $old = $env:TOUTPANEL_DBROOT_PASSWORD
+  $env:TOUTPANEL_DBROOT_PASSWORD = $Password
+  try { & $Tp dbroot mysql --host 127.0.0.1 --port 3306 --user root | Out-Null } finally { if ($null -eq $old) { Remove-Item Env:TOUTPANEL_DBROOT_PASSWORD -ErrorAction SilentlyContinue } else { $env:TOUTPANEL_DBROOT_PASSWORD = $old } }
+}
+function Protect-AdminDir([string]$Path) {
+  if (-not $Path -or -not (Test-Path -LiteralPath $Path)) { return }
+  $oldEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+  try {
+    & icacls $Path /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' 2>&1 | Out-Null
+    $rc = $LASTEXITCODE
+    if ($rc -eq 0 -and @(Get-ChildItem -LiteralPath $Path -Force -ErrorAction SilentlyContinue).Count -gt 0) {
+      & icacls (Join-Path $Path '*') /reset /T /C /Q 2>&1 | Out-Null
+      $rc = $LASTEXITCODE
+    }
+    if ($rc -ne 0) { Warn (M 'acl_failed' $Path $rc) }
+  } catch { Warn (M 'acl_failed' $Path $_.Exception.Message) } finally { $ErrorActionPreference = $oldEap }
+}
 function Find-Python {
   foreach ($c in @("py -3", "python", "python3")) {
     try { $v = & cmd /c "$c -c `"import sys;print(sys.version_info>=(3,9))`"" 2>$null; if ($v -eq "True") { return $c } } catch {}
@@ -7532,7 +7874,6 @@ function Find-Python {
   return $null
 }
 
-# --- -WhatIf : d'où viendrait chaque élément (rien n'est installé, modifié ni téléchargé ; seuls le manifeste et des requêtes HEAD sont lus) -------------
 function Show-AssetPlan([string]$Name, [string]$Version) {
   $a = Get-ToutAsset -Name $Name -Version $Version -UpstreamUrl (Get-UpstreamUrl $Name $Version) -Plan
   $src = switch ($a.Source) {
@@ -7564,16 +7905,17 @@ function Show-WhatIfPlan {
   Write-Host ""
   Write-Host ("  " + (M 'whatif_done'))
 }
-function Test-VcRuntime {   # runtime Visual C++ 2015-2022 x64 (requis par PHP) déjà installé ?
-  try { return ((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64' -ErrorAction Stop).Installed -eq 1) } catch { return $false }
+function Test-VcRuntime {
+  try {
+    $rt = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64' -ErrorAction Stop
+    return (($rt.Installed -eq 1) -and (([int]$rt.Major -gt 14) -or (([int]$rt.Major -eq 14) -and ([int]$rt.Minor -ge 50))))
+  } catch { return $false }
 }
 if ($WhatIf) { Show-WhatIfPlan; exit 0 }
 
-# ToutWAF distant : jeton (sans écho) et confirmation de la restriction du pare-feu, demandés AVANT toute modification du serveur
 if ($script:WafRemote) { Invoke-WafPrompts }
 Invoke-PasswordPrompts
 
-# --- Version précise : résolution AVANT toute modification (Python, sauvegarde, panel) ---------
 if ($script:NormVersion) {
   $localRepo = $PSScriptRoot -and ((Test-Path (Join-Path $PSScriptRoot "pyproject.toml")) -or ((Test-Path (Join-Path $PSScriptRoot "version.json")) -and (Test-Path (Join-Path $PSScriptRoot "dist"))))
   if ($Source -or $localRepo) { Warn (M 'version_ignored'); $script:NormVersion = "" }
@@ -7583,7 +7925,39 @@ if ($script:NormVersion) {
   }
 }
 
-# --- Python -------------------------------------------------------------------
+function Test-PythonInstallerOk($Code) { return (@(0, 3010, 1638) -contains [int]$Code) }
+function Format-PythonInstallerCode($Code) {
+  $c = [int]$Code
+  if ($c -lt 0) { return ("{0} / 0x{1:X8}" -f $c, [BitConverter]::ToUInt32([BitConverter]::GetBytes($c), 0)) }
+  return "$c"
+}
+function Invoke-PythonInstaller([string]$Exe, [string]$LogPath) {
+  Remove-Item -LiteralPath $LogPath -Force -ErrorAction SilentlyContinue
+  try {
+    $p = Start-Process -FilePath $Exe -ArgumentList @('/quiet', 'InstallAllUsers=1', 'PrependPath=1', 'Include_test=0', 'Include_launcher=1', '/log', "`"$LogPath`"") -Wait -PassThru
+    return [int]$p.ExitCode
+  } catch { $script:PyLaunchError = "$($_.Exception.Message)"; return 1 }
+}
+function Get-PythonInstallerCause([string]$LogPath) {
+  try {
+    if (Test-Path -LiteralPath $LogPath) {
+      $hits = @(Get-Content -LiteralPath $LogPath -ErrorAction Stop | Where-Object { $_ -match 'Error 0x|Failed to|failed|Fatal|blocked|policy' } | Select-Object -Last 3)
+      if ($hits.Count -gt 0) { return (($hits | ForEach-Object { ("$_" -replace '^\[[0-9A-Fa-f:]+\]\s*', '').Trim() }) -join ' | ') }
+    }
+  } catch {}
+  if ($script:PyLaunchError) { return $script:PyLaunchError }
+  return (M 'python_log_empty')
+}
+function Test-PythonInstallerSignature([string]$Exe) {
+  $sig = $null
+  try { $sig = Get-AuthenticodeSignature -LiteralPath $Exe -ErrorAction Stop } catch { Warn (M 'python_sig_unverified' "$($_.Exception.Message)"); return }
+  $subject = ""; if ($sig.SignerCertificate) { $subject = "$($sig.SignerCertificate.Subject)" }
+  if ($subject -and $subject -match 'Python Software Foundation' -and "$($sig.Status)" -eq 'Valid') { return }
+  if (@('HashMismatch', 'NotSigned') -contains "$($sig.Status)" -or ($subject -and $subject -notmatch 'Python Software Foundation')) {
+    Write-Error (M 'python_sig_bad' "$($sig.Status)" $subject); exit 1
+  }
+  Warn (M 'python_sig_unverified' "$($sig.Status)")
+}
 Step (M 'st_python')
 $py = Find-Python
 if (-not $py) {
@@ -7591,15 +7965,20 @@ if (-not $py) {
   $exe = Join-Path $tmp "python-installer.exe"
   try { [void](Get-ToutAsset -Name python -Version $PythonVersion -Dest $exe -UpstreamUrl (Get-UpstreamUrl 'python' $PythonVersion)) }
   catch { Write-Error $_.Exception.Message; exit 1 }
-  Start-Process -FilePath $exe -ArgumentList "/quiet InstallAllUsers=1 PrependPath=1 Include_test=0 Include_launcher=1" -Wait
+  $pyLog = Join-Path $env:TEMP "toutpanel-python-install.log"
+  Test-PythonInstallerSignature $exe
+  $pyRc = Invoke-PythonInstaller $exe $pyLog
+  if (-not (Test-PythonInstallerOk $pyRc)) {
+    Write-Error (M 'python_install_failed' (Format-PythonInstallerCode $pyRc) (Get-PythonInstallerCause $pyLog) $pyLog)
+    exit 1
+  }
   $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
   $py = Find-Python
-  if (-not $py) { Write-Error (M 'python_missing'); exit 1 }
+  if (-not $py) { Write-Error ((M 'python_missing') + " " + (M 'python_log_hint' $pyLog)); exit 1 }
 }
 Log (M 'python_found' "$(& cmd /c "$py --version")")
-if ($script:Resolved) { Test-VersionWheel $script:Resolved $script:NormVersion }   # la version a-t-elle une roue pour ce Python ? sinon arrêt
+if ($script:Resolved) { Test-VersionWheel $script:Resolved $script:NormVersion }
 
-# --- Installation existante ? → mise à jour --------------------------------------
 if (-not $Reinstall -and (Test-Path "$PanelHome\data\settings.json")) { $Update = $true }
 if ($Update) {
   if (-not (Test-Path "$PanelHome\data\settings.json")) { Write-Error (M 'no_install_update' $PanelHome '-Update'); exit 1 }
@@ -7611,7 +7990,6 @@ if ($Update) {
   try { $Port = (Get-Content "$PanelHome\data\settings.json" -Raw | ConvertFrom-Json).panel_port } catch {}
   Invoke-Schtasks /End /TN ToutPanel | Out-Null
 }
-# descente de version (-Version plus ancienne que la version installée) : avertissement et confirmation, sauf -Yes
 if ($script:NormVersion -and (Test-Path "$PanelHome\venv\Scripts\toutpanel.exe")) {
   $curNorm = $null
   try { $curNorm = ConvertTo-NormVersion ((& "$PanelHome\venv\Scripts\toutpanel.exe" --version) | Out-String).Trim() } catch {}
@@ -7625,13 +8003,13 @@ if ($script:NormVersion -and (Test-Path "$PanelHome\venv\Scripts\toutpanel.exe")
   }
 }
 
-# --- Sources ------------------------------------------------------------------
 Step ($(if ($Update) { M 'st_update_panel' $PanelHome } else { M 'st_install_panel' $PanelHome }))
 New-Item -ItemType Directory -Force -Path $PanelHome, "$PanelHome\wwwroot", "$PanelHome\data" | Out-Null
+Protect-AdminDir $PanelHome
 if (-not $Source -and $PSScriptRoot -and ((Test-Path (Join-Path $PSScriptRoot "pyproject.toml")) -or ((Test-Path (Join-Path $PSScriptRoot "version.json")) -and (Test-Path (Join-Path $PSScriptRoot "dist"))))) { $Source = $PSScriptRoot }
 if (-not $Source) {
   $zip = Join-Path $tmp "toutpanel.zip"
-  if ($script:Resolved) {   # version précise : archive du commit (ou de l'étiquette) retrouvé par la résolution
+  if ($script:Resolved) {
     Log (M 'src_version' $script:NormVersion $script:Resolved.Ref)
     Save-SourceArchive $script:Resolved.Ref $zip
   } else { Save-SourceArchive $Branch $zip }
@@ -7648,13 +8026,11 @@ if (-not $Source) {
 if (-not (Test-Path "$PanelHome\venv\Scripts\python.exe")) { & cmd /c "$py -m venv `"$PanelHome\venv`"" }
 $venvPy = "$PanelHome\venv\Scripts\python.exe"
 & $venvPy -m pip install --quiet --upgrade pip wheel
-# Mode d'installation : sources (pyproject.toml : dépôt de développement) ou roue précompilée (dist\ : dépôt public)
 if (Test-Path (Join-Path $Source "pyproject.toml")) {
   Log (M 'installing_source' $Source)
   & $venvPy -m pip install --quiet --upgrade "$Source"
   if ($LASTEXITCODE -ne 0) { Write-Error (M 'pip_failed' $LASTEXITCODE); exit 1 }
 } elseif (Test-Path (Join-Path $Source "dist")) {
-  # roue du Python de l'environnement : toutpanel-<version>-cp3XY-none-any.whl (bytecode portable, aucune source)
   $pyTag = (& $venvPy -c "import sys;print('cp%d%d' % sys.version_info[:2])").Trim()
   $pyVer = (& $venvPy -c "import sys;print('%d.%d' % sys.version_info[:2])").Trim()
   $wheel = Get-ChildItem -Path (Join-Path $Source "dist") -Filter "toutpanel-*-$pyTag-none-any.whl" -ErrorAction SilentlyContinue | Sort-Object Name | Select-Object -Last 1
@@ -7664,7 +8040,7 @@ if (Test-Path (Join-Path $Source "pyproject.toml")) {
     exit 1
   }
   $sums = Join-Path $Source "dist\SHA256SUMS"
-  if (Test-Path $sums) {   # intégrité de la roue (sommes publiées avec la version)
+  if (Test-Path $sums) {
     $expected = (Get-Content $sums | Where-Object { $_ -match ("\s" + [regex]::Escape($wheel.Name) + "$") } | Select-Object -First 1) -split "\s+" | Select-Object -First 1
     $actual = (Get-FileHash -Algorithm SHA256 $wheel.FullName).Hash.ToLower()
     if ($expected -and $expected.ToLower() -ne $actual) { Write-Error (M 'checksum_bad' $wheel.Name); exit 1 }
@@ -7672,7 +8048,6 @@ if (Test-Path (Join-Path $Source "pyproject.toml")) {
   Log (M 'installing_wheel' $wheel.Name $pyVer)
   & $venvPy -m pip install --quiet --upgrade $wheel.FullName
   if ($LASTEXITCODE -ne 0) { Write-Error (M 'pip_failed' $LASTEXITCODE); exit 1 }
-  # pip ne réinstalle pas de lui-même une roue dont le numéro de version n'a pas changé (branche dev) : réinstallation forcée du seul paquet
   & $venvPy -m pip install --quiet --upgrade --no-deps --force-reinstall $wheel.FullName
   if ($LASTEXITCODE -ne 0) { Write-Error (M 'pip_reinstall_failed' $LASTEXITCODE); exit 1 }
 } else {
@@ -7681,11 +8056,10 @@ if (Test-Path (Join-Path $Source "pyproject.toml")) {
 [Environment]::SetEnvironmentVariable("TOUTPANEL_HOME", $PanelHome, "Machine")
 $env:TOUTPANEL_HOME = $PanelHome
 $tp = "$PanelHome\venv\Scripts\toutpanel.exe"
-if ($script:Resolved) {   # canal suivi par « toutpanel update » : préversion = dev, version stable = stable
+if ($script:Resolved) {
   try { & $tp update --channel $(if ($script:Resolved.Branch -eq 'dev') { 'dev' } else { 'stable' }) --repo "$($script:RepoPrimary).git" --check 2>&1 | Out-Null } catch {}
 }
 
-# --- Pile web (optionnelle, sans winget) --------------------------------------
 if ($Stack) {
   Step (M 'st_nginx_win' $NginxVersion)
   if (-not (Test-Path "C:\nginx\nginx.exe")) {
@@ -7694,6 +8068,7 @@ if ($Stack) {
       [void](Get-ToutAsset -Name nginx -Version $NginxVersion -Dest $nz -UpstreamUrl (Get-UpstreamUrl 'nginx' $NginxVersion))
       Expand-Archive -Path $nz -DestinationPath $tmp -Force
       Move-Item (Join-Path $tmp "nginx-$NginxVersion") "C:\nginx"
+      Protect-AdminDir 'C:\nginx'
     } catch { Warn $_.Exception.Message }
   }
   if (Test-Path "C:\nginx\nginx.exe") {
@@ -7702,11 +8077,6 @@ if ($Stack) {
     if ($conf -notmatch "include vhost/\*\.conf;") { $conf = $conf -replace "(?m)^(\s*http\s*\{)", "`$1`r`n    include vhost/*.conf;`r`n    include conf.d/*.conf;" ; Set-Content "C:\nginx\conf\nginx.conf" $conf -Encoding ASCII }
     Stop-NginxLauncher
     Invoke-Schtasks /Delete /F /TN ToutPanel-Nginx | Out-Null
-    # le répertoire de travail doit être C:\nginx : on passe par un lanceur
-    # nginx.exe reste au premier plan du lanceur : la tache reste "en cours" tant que nginx tourne (avec "start", le planificateur
-    # arrete nginx des que cmd.exe se termine : constate sous Windows Server 2022, nginx absent apres un redemarrage)
-    # le lanceur relance nginx s'il s'arrete avec une erreur (code non nul), garde la trace de chaque demarrage / arret dans logs\start-nginx.log, et
-    # retire un nginx.pid perime (sinon « nginx -s reload » vise un maitre disparu : OpenEvent ... failed). Un arret voulu (code 0) n'est pas relance.
     (@('@echo off', 'cd /d C:\nginx', 'if not exist logs mkdir logs', ':loop', 'del /q logs\nginx.pid 2>nul', 'echo %date% %time% start>>logs\start-nginx.log',
        'nginx.exe', 'set RC=%errorlevel%', 'echo %date% %time% nginx exit code %RC%>>logs\start-nginx.log', 'if "%RC%"=="0" exit /b 0',
        'ping -n 11 127.0.0.1 >nul', 'goto loop') -join "`r`n") | Set-Content "C:\nginx\start-nginx.cmd" -Encoding ASCII
@@ -7725,15 +8095,11 @@ if ($Stack) {
     try {
       $vc = Get-ToutAsset -Name vc_redist -Dest (Join-Path $tmp "vc_redist.x64.exe") -UpstreamUrl (Get-UpstreamUrl 'vc_redist' '')
       $vcp = Start-Process -FilePath $vc.Path -ArgumentList '/install', '/quiet', '/norestart' -Wait -PassThru
-      if (@(0, 1638, 3010) -contains $vcp.ExitCode) { Log (M 'vcrt_installed') } else { Warn (M 'vcrt_failed' $vcp.ExitCode) }   # 1638 : version plus récente déjà là ; 3010 : redémarrage conseillé
+      if (@(0, 1638, 3010) -contains $vcp.ExitCode) { Log (M 'vcrt_installed') } else { Warn (M 'vcrt_failed' $vcp.ExitCode) }
     } catch { Warn $_.Exception.Message }
   }
 
   Step (M 'st_php_win' $PhpVersion)
-  # PHP 8.5 par défaut (archive nts-vs17-x64 de windows.php.net, publiée d'après releases.json) : même règle que install.sh (« Version de PHP ») :
-  # 3 essais espacés de 10 s (téléchargement refusé, réseau), JAMAIS de repli silencieux ; repli annoncé sur 8.4 puis 8.3 seulement avec -PhpFallback
-  # (ou TOUTPANEL_PHP_FALLBACK=1). Une version demandée explicitement (-PhpVersion) n'est jamais remplacée.
-  # opcache : compilé dans PHP 8.5 (le panel l'indique « intégrée »), DLL activée pour les versions antérieures.
   $phpTries = 3; $phpWait = 10
   if ("$env:TOUTPANEL_PHP_RETRY_WAIT" -match '^\d+$') { $phpWait = [int]$env:TOUTPANEL_PHP_RETRY_WAIT }
   for ($i = 1; $i -le $phpTries; $i++) {
@@ -7756,9 +8122,8 @@ if ($Stack) {
     $mdbOk = $true
     try { [void](Get-ToutAsset -Name mariadb -Version $MariaDBVersion -Dest $msi -UpstreamUrl (Get-UpstreamUrl 'mariadb' $MariaDBVersion)) } catch { Warn $_.Exception.Message; $mdbOk = $false }
     if ($mdbOk) {
-      $dbPass = -join ((48..57 + 65..90 + 97..122) | Get-Random -Count 20 | ForEach-Object { [char]$_ })
+      $dbPass = New-RandomAlnum 24
       Start-Process msiexec.exe -ArgumentList "/i `"$msi`" SERVICENAME=MariaDB PASSWORD=$dbPass ALLOWREMOTEROOTACCESS=0 /qn" -Wait
-      # le MSI laisse MariaDB a l'ecoute sur toutes les interfaces avec une regle de pare-feu ouverte : local seulement par defaut (comme sous Linux)
       try {
         $mdbSvc = Get-CimInstance Win32_Service -Filter "Name='MariaDB'"
         if ($mdbSvc.PathName -match '--defaults-file=([^"]+)"') {
@@ -7772,15 +8137,12 @@ if ($Stack) {
         }
         Get-NetFirewallRule -DisplayName 'MariaDB*' -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue
       } catch { Warn ("MariaDB: could not restrict to 127.0.0.1 (" + $_.Exception.Message + ")") }
-      & $tp dbroot mysql --host 127.0.0.1 --port 3306 --user root --password $dbPass | Out-Null
+      Invoke-DbRoot $tp $dbPass
       $script:DbRootPass = $dbPass
       Log (M 'mariadb_installed_win')
     }
   } else {
     Log (M 'mariadb_present')
-    # reinstallation apres une desinstallation : MariaDB est reste installe avec le mot de passe root de l'installation precedente, que le nouveau
-    # panel ne connait pas (les bases ne seraient pas gerables : « Authentication plugin ... not configured »). On le relit dans la derniere
-    # archive des donnees du panel (C:\toutpanel-backup-*.zip, creee par -Uninstall, lisible par l'administrateur seulement comme le reste du disque).
     if (-not $Update) {
       try {
         $oldPass = $null
@@ -7796,10 +8158,10 @@ if ($Stack) {
               if ($txt -match '(?m)MariaDB root\s*:\s*(\S+)') { $oldPass = $Matches[1]; $oldZip = $z }
             }
           } finally { $za.Dispose() }
-          if ($oldPass) { break }   # la plus recente archive qui connait le mot de passe
+          if ($oldPass) { break }
         }
         if ($oldPass) {
-          & $tp dbroot mysql --host 127.0.0.1 --port 3306 --user root --password $oldPass | Out-Null
+          Invoke-DbRoot $tp $oldPass
           if ($LASTEXITCODE -eq 0) { $script:DbRootPass = $oldPass; Log "MariaDB: root password recovered from $($oldZip.Name)" }
           else { Warn "MariaDB: the root password found in $($oldZip.Name) was refused: run 'toutpanel dbroot mysql --password ...' with the current one." }
         } else { Warn "MariaDB is already installed and its root password is unknown to this panel: run 'toutpanel dbroot mysql --host 127.0.0.1 --port 3306 --user root --password ...'." }
@@ -7808,9 +8170,8 @@ if ($Stack) {
   }
 }
 
-Save-AssetLog (Join-Path $PanelHome 'data')   # journal des origines : <Home>\data\install-assets.log
+Save-AssetLog (Join-Path $PanelHome 'data')
 
-# --- Compte admin et URL sécurisée --------------------------------------------
 if ($Update) {
   Step (M 'st_migrate_win')
   & $tp migrate
@@ -7819,17 +8180,14 @@ if ($Update) {
   $setup = [pscustomobject]@{ username = (M 'kept_value'); password = (M 'kept_value'); entrance = $entrance }
 } else {
 Step (M 'st_admin')
-if ($HttpsPort -eq $Port) { $HttpsPort = $Port + 1 }   # les ports HTTP et HTTPS du panel doivent différer
+if ($HttpsPort -eq $Port) { $HttpsPort = $Port + 1 }
 $setupArgs = @("setup", "--json", "--port", "$Port", "--https-port", "$HttpsPort")
 if ($Username) { $setupArgs += @("--username", $Username) }
 if ($Entrance) { $setupArgs += @("--entrance", $Entrance) }
 $setup = Invoke-PanelSetup $tp $setupArgs
-# langue de l'installeur transmise au panel (réglage « language ») : l'interface s'ouvre dans la même langue
 try { & $venvPy -c "import sys;from toutpanel import config;config.get_settings().update({'language':sys.argv[1],'language_source':sys.argv[2]})" $script:UiLang $script:LangSrc 2>&1 | Out-Null } catch {}
 }
 
-# Écoutes du panel telles qu'enregistrées dans ses réglages (HTTP sur $Port, HTTPS sur $HttpsPort ; l'ancien réglage « HTTPS seul » est migré
-# et reste HTTPS seul) : $HttpOn / $HttpsOn valent $false pour une écoute désactivée
 $HttpOn = $true; $HttpsOn = $true
 try {
   $lst = ((& $venvPy -c "from toutpanel import config;l = dict(config.panel_listeners());print(l.get('http', 0), l.get('https', 0))") | Out-String).Trim() -split '\s+'
@@ -7839,24 +8197,21 @@ try {
   }
 } catch {}
 
-# --- Pare-feu Windows ---------------------------------------------------------
 Step (M 'st_firewall')
 $fwPorts = @(80, 443, 21)
-# ToutWAF distant avec restriction déjà active (mise à jour) : 80/443 ne sont pas rouverts à tout le monde
 if ($Update -and -not $WafRestrict) {
   try {
     $st = Get-Content "$PanelHome\data\settings.json" -Raw | ConvertFrom-Json
     if ($st.toutwaf_mode -eq 'remote' -and $st.toutwaf_restrict_origin) { $fwPorts = @(21) }
   } catch {}
 }
-if ($HttpOn) { $fwPorts += $Port }          # panel : port HTTP
-if ($HttpsOn) { $fwPorts += $HttpsPort }    # panel : port HTTPS
+if ($HttpOn) { $fwPorts += $Port }
+if ($HttpsOn) { $fwPorts += $HttpsPort }
 foreach ($p in $fwPorts) {
   netsh advfirewall firewall delete rule name="ToutPanel $p" | Out-Null
   netsh advfirewall firewall add rule name="ToutPanel $p" dir=in action=allow protocol=TCP localport=$p | Out-Null
 }
 
-# --- Démarrage automatique (tâche planifiée SYSTEM) ---------------------------
 Step (M 'st_task')
 Invoke-Schtasks /End /TN ToutPanel | Out-Null
 Invoke-Schtasks /Delete /F /TN ToutPanel | Out-Null
@@ -7867,46 +8222,37 @@ $rcRun = Invoke-Schtasks /Run /TN ToutPanel
 if ($rcRun -ne 0) { Warn "schtasks /Run ToutPanel: exit code $rcRun" }
 Log (M 'task_created')
 
-# --- ToutWAF distant : raccordement (après le pare-feu et le démarrage). Ne fait jamais échouer l'installation du panel -----------------
 if ($script:WafRemote) {
   Step (M 'st_waf_remote')
   Invoke-WafConnect $tp
 }
-# --- Choix du WAF (après le raccordement, qui fixe le moteur de ToutWAF distant) --------------------------------------------------------
 Invoke-WafChoose $tp
 
-# --- Raccourci CLI ------------------------------------------------------------
 $binDir = "$PanelHome\bin"; New-Item -ItemType Directory -Force -Path $binDir | Out-Null
 "@echo off`r`nset TOUTPANEL_HOME=$PanelHome`r`n`"$tp`" %*" | Set-Content "$binDir\toutpanel.cmd" -Encoding ASCII
 $machinePath = [Environment]::GetEnvironmentVariable("Path", "Machine")
 if ($machinePath -notlike "*$binDir*") { [Environment]::SetEnvironmentVariable("Path", "$machinePath;$binDir", "Machine") }
 
-# --- Récapitulatif ------------------------------------------------------------
 $localIp = (Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue | Where-Object { $_.IPAddress -notlike "127.*" -and $_.IPAddress -notlike "169.254.*" } | Select-Object -First 1).IPAddress
 if (-not $localIp) { $localIp = "localhost" }
 $publicIp = ""
 try { $publicIp = (Invoke-RestMethod -Uri "https://api.ipify.org" -TimeoutSec 5 -ErrorAction Stop).ToString().Trim() } catch {}
 if ($publicIp -notmatch '^[0-9.]+$') { $publicIp = "" }
 $ip = if ($publicIp) { $publicIp } else { $localIp }
-# adresses du panel : une par écoute active (HTTP, HTTPS), publiques puis locales
 $ent = $setup.entrance
 $urlHttp = if ($HttpOn) { "http://$ip`:$Port$ent" } else { "" }
 $urlHttps = if ($HttpsOn) { "https://$ip`:$HttpsPort$ent" } else { "" }
 $showLocal = [bool]($publicIp -and $publicIp -ne $localIp)
 $urlLocalHttp = if ($HttpOn) { "http://$localIp`:$Port$ent" } else { "" }
 $urlLocalHttps = if ($HttpsOn) { "https://$localIp`:$HttpsPort$ent" } else { "" }
-# lien privilégié (assistant de configuration) : HTTPS quand il est actif, le jeton ne doit pas circuler en clair
 $url = if ($urlHttps) { $urlHttps } else { $urlHttp }
 $urlLocal = if ($showLocal) { if ($urlLocalHttps) { $urlLocalHttps } else { $urlLocalHttp } } else { "" }
-# certificat HTTPS auto-signé ? (mention de l'avertissement du navigateur)
 $selfSigned = $true
 if ($HttpsOn) {
   try { $selfSigned = ((& $venvPy -c "from toutpanel.services import ssl;print(1 if ssl.cert_info(str(ssl.panel_cert()[0])).get('self_signed') else 0)") | Out-String).Trim() -ne "0" } catch {}
 }
-# assistant de configuration (#/setup) : lien 24 h à usage unique pour changer l'adresse, l'utilisateur et le mot de passe générés
 $setupUrl = if (-not $Update -and $setup.setup_token) { "$url#/setup?token=$($setup.setup_token)" } else { "" }
 $setupUrlLocal = if (-not $Update -and $setup.setup_token -and $urlLocal) { "$urlLocal#/setup?token=$($setup.setup_token)" } else { "" }
-# libellés dans la langue de l'installeur (en français, ceux que l'assistant de configuration met à jour)
 $info = @(@(
   (M 'info_title' (Get-Date -Format 'yyyy-MM-dd HH:mm')),
   $(if ($urlHttp) { (Kv 26 (M 'lbl_url_http') $urlHttp) }),
@@ -7931,7 +8277,6 @@ Write-Host "=================================================================" -
 Write-Host ("  " + (M 'done_install')) -ForegroundColor Green
 Write-Host "=================================================================" -ForegroundColor Green
 if ($Update) {
-  # mise à jour : adresses du panel et rappels (aucun identifiant n'est généré)
   if ($urlHttp) { Write-Host ("  " + (Kv 26 (M 'lbl_url_http') $urlHttp)) }
   if ($urlHttps) { Write-Host ("  " + (Kv 26 (M 'lbl_url_https') ($urlHttps + $(if ($selfSigned) { "   " + (M 'self_signed_note') } else { "" })))) }
   if ($showLocal -and $urlLocalHttp) { Write-Host ("  " + (Kv 26 (M 'lbl_url_local_http') "$urlLocalHttp   $(M 'from_network')")) }
@@ -7941,7 +8286,6 @@ if ($Update) {
   Write-Host ("  " + (M 'saved_in' "$PanelHome\data\install-info.txt"))
   Write-Host ("  " + (Kv 26 (M 'lbl_commands') "toutpanel info | check | passwd | entrance | port | restart | setup-link | php install 8.2"))
 } else {
-  # installation neuve : le lien de configuration et les ports à ouvrir, rien d'autre (le détail est dans install-info.txt)
   Write-Host ""
   Show-EndSummaryLink $setupUrl $setupUrlLocal ([bool]$publicIp) $(if ($HttpsOn) { $HttpsPort } else { $Port }) "$PanelHome\data\install-info.txt"
   Show-EndSummaryPorts @($(if ($HttpOn) { $Port }), $(if ($HttpsOn) { $HttpsPort }))
