@@ -1,0 +1,28 @@
+{
+ "expires": "2027-01-28T13:14:58Z",
+ "generated": "2026-11-29T13:14:58Z",
+ "patches": [
+  {
+   "created": "2026-11-29T13:14:58Z",
+   "description": {
+    "en": "Repairs DNS records in the zones that point to the server's private address: they are replaced with its public address (same as « toutpanel dns repair-ip --apply »). Can be rolled back from the Patches page.",
+    "fr": "Répare les enregistrements DNS des zones qui pointent vers l'adresse privée du serveur : ils sont remplacés par son adresse publique (équivalent de « toutpanel dns repair-ip --apply »). Annulable depuis la page Correctifs."
+   },
+   "expires": "",
+   "id": "dns-reparer-ip-privee",
+   "max_version": "",
+   "min_version": "0.9.5",
+   "requires": [],
+   "revoked": false,
+   "series": "0.9.5",
+   "sha256": "1210b737f57fcb310c78b0cef149a090d00004c0a1b8dea6936b848e2af62d2d",
+   "size": 246,
+   "type": "actions",
+   "urgency": "normal"
+  }
+ ],
+ "revoked": [],
+ "schema": 1,
+ "sequence": 1,
+ "series": "0.9.5"
+}
