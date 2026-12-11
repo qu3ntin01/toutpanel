@@ -1,7 +1,7 @@
 {
- "version": "0.9.6",
- "package_version": "0.9.6",
- "date": "2026-12-09",
+ "version": "0.9.8",
+ "package_version": "0.9.8",
+ "date": "2026-12-11",
  "min_python": "3.9",
  "pythons": [
   "3.9",
@@ -13,34 +13,34 @@
  ],
  "wheels": [
   {
-   "file": "toutpanel-0.9.6-cp39-none-any.whl",
+   "file": "toutpanel-0.9.8-cp39-none-any.whl",
    "python": "3.9",
-   "sha256": "c98850b983bb5839024c82e7cc200754cf75d319d4ead2d37db1900bf2edeeab"
+   "sha256": "14e79b67d5212cadf976df5b21e37f66f2c20fe9e01867e68e219c9b372059ca"
   },
   {
-   "file": "toutpanel-0.9.6-cp310-none-any.whl",
+   "file": "toutpanel-0.9.8-cp310-none-any.whl",
    "python": "3.10",
-   "sha256": "dd7ec520100691edb42d5305740425e6c43baa204877bc7f2974449210b587b0"
+   "sha256": "0d3e6ce75a5f7f7237c7fdd133184781d683755a66ea17645d4ced71eee359c3"
   },
   {
-   "file": "toutpanel-0.9.6-cp311-none-any.whl",
+   "file": "toutpanel-0.9.8-cp311-none-any.whl",
    "python": "3.11",
-   "sha256": "a8118416489a86e1397c55d650bb3d00af9f5eb2b096b38eb1f644d303e0e622"
+   "sha256": "85a8dc3a605e3b5c998b1c89649e6f5ebf0a1c0be30aab882b3c9eb76d8472e7"
   },
   {
-   "file": "toutpanel-0.9.6-cp312-none-any.whl",
+   "file": "toutpanel-0.9.8-cp312-none-any.whl",
    "python": "3.12",
-   "sha256": "4cabe49bac2e481323f19d9d3bfaf6b83c19491f4b7e369aea83ce996a53fec9"
+   "sha256": "dee18ab9631b75c3207ddf6dbf7af1d2f6643bd0ef7108acee17c14a601ebb30"
   },
   {
-   "file": "toutpanel-0.9.6-cp313-none-any.whl",
+   "file": "toutpanel-0.9.8-cp313-none-any.whl",
    "python": "3.13",
-   "sha256": "d76f889bc9e949543e82ce0fd31986058ce30f388fd94e73266a0ea3011cd94d"
+   "sha256": "fdbc91857812197642de948a41764c1d34fe3573e233bd651fcd23c33a17aa35"
   },
   {
-   "file": "toutpanel-0.9.6-cp314-none-any.whl",
+   "file": "toutpanel-0.9.8-cp314-none-any.whl",
    "python": "3.14",
-   "sha256": "4becaa407eb8b5aadf41eb66c3f0a3fa45ec790c8f633ae62c202a7832e57472"
+   "sha256": "d219ec60ab68ad198cad855fc58566ad7ef47e142868de585ed3806df9ef520e"
   }
  ]
 }
