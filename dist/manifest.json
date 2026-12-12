@@ -1,7 +1,7 @@
 {
- "version": "0.9.8",
- "package_version": "0.9.8",
- "built_at": "2026-12-11T13:50:19+00:00",
+ "version": "0.9.9",
+ "package_version": "0.9.9",
+ "built_at": "2026-12-12T06:09:16+00:00",
  "min_python": "3.9",
  "pythons": [
   "3.9",
@@ -13,102 +13,102 @@
  ],
  "wheels": [
   {
-   "file": "toutpanel-0.9.8-cp39-none-any.whl",
+   "file": "toutpanel-0.9.9-cp39-none-any.whl",
    "python": "3.9",
-   "sha256": "14e79b67d5212cadf976df5b21e37f66f2c20fe9e01867e68e219c9b372059ca",
-   "size": 35249103
+   "sha256": "7cced5e6d646b16fd95d098ee4e051e850aedf7fda4912a24b837e149d5d000e",
+   "size": 35267446
   },
   {
-   "file": "toutpanel-0.9.8-cp310-none-any.whl",
+   "file": "toutpanel-0.9.9-cp310-none-any.whl",
    "python": "3.10",
-   "sha256": "0d3e6ce75a5f7f7237c7fdd133184781d683755a66ea17645d4ced71eee359c3",
-   "size": 35354197
+   "sha256": "e12c4cf4bbba218f457fe8cf25d2c1162cb32c992204deac9097f4c067ee023e",
+   "size": 35372893
   },
   {
-   "file": "toutpanel-0.9.8-cp311-none-any.whl",
+   "file": "toutpanel-0.9.9-cp311-none-any.whl",
    "python": "3.11",
-   "sha256": "85a8dc3a605e3b5c998b1c89649e6f5ebf0a1c0be30aab882b3c9eb76d8472e7",
-   "size": 40537608
+   "sha256": "ef0268986cd78edbd411e419621ff1f69818521e1c64a26e6789cc8cd63a8998",
+   "size": 40566496
   },
   {
-   "file": "toutpanel-0.9.8-cp312-none-any.whl",
+   "file": "toutpanel-0.9.9-cp312-none-any.whl",
    "python": "3.12",
-   "sha256": "dee18ab9631b75c3207ddf6dbf7af1d2f6643bd0ef7108acee17c14a601ebb30",
-   "size": 39706762
+   "sha256": "08d2cb57fe2e61214fc1381f39679b92e39e5671044dcf59ead80be06becca92",
+   "size": 39733947
   },
   {
-   "file": "toutpanel-0.9.8-cp313-none-any.whl",
+   "file": "toutpanel-0.9.9-cp313-none-any.whl",
    "python": "3.13",
-   "sha256": "fdbc91857812197642de948a41764c1d34fe3573e233bd651fcd23c33a17aa35",
-   "size": 39811867
+   "sha256": "18ed820773c71876a818626c8dc6617fdb9d9cd969eb2d4d023160756122f6d8",
+   "size": 39839138
   },
   {
-   "file": "toutpanel-0.9.8-cp314-none-any.whl",
+   "file": "toutpanel-0.9.9-cp314-none-any.whl",
    "python": "3.14",
-   "sha256": "d219ec60ab68ad198cad855fc58566ad7ef47e142868de585ed3806df9ef520e",
-   "size": 40717461
+   "sha256": "7882c81c4a40ba71b63872448918c0f73c63f1b44a00360888a074078d3026f3",
+   "size": 40746942
   }
  ],
  "docs": [
   {
-   "file": "toutpanel-docs-0.9.8-fr.zip",
+   "file": "toutpanel-docs-0.9.9-fr.zip",
    "lang": "fr",
-   "sha256": "2b8bb57446f39f4b45603c344d185c26551ea3e8448412bce7847ff59e5bd2a0",
-   "size": 13219032
+   "sha256": "c91d7872249919f82728d3c2753eb469a359b5ce0c3499964aecfb3b4fff2dff",
+   "size": 13223931
   },
   {
-   "file": "toutpanel-docs-0.9.8-en.zip",
+   "file": "toutpanel-docs-0.9.9-en.zip",
    "lang": "en",
-   "sha256": "fca9277db9ef58cb8df615c85f9d819e8bdafcbe7a84fe5c68de3d35166295f4",
-   "size": 12800917
+   "sha256": "cf6981709f1249ac04760eff4caadbcc7cd8066da30139c9f0c33ffa813a286e",
+   "size": 12805993
   },
   {
-   "file": "toutpanel-docs-0.9.8-de.zip",
+   "file": "toutpanel-docs-0.9.9-de.zip",
    "lang": "de",
-   "sha256": "edb9d8bcfd5551f10d3bd2442c402b4018b561a11db84abfa958f36f8cda2dcb",
-   "size": 13133658
+   "sha256": "ab9ff9fed1e26ef6b17e70107a302942e4c55979a950ddac4599a3c8733ceb13",
+   "size": 13137962
   },
   {
-   "file": "toutpanel-docs-0.9.8-es.zip",
+   "file": "toutpanel-docs-0.9.9-es.zip",
    "lang": "es",
-   "sha256": "b82eef844ea9df99c7a239741a788391f55f43a4af5d7d11144b95c34a382c86",
-   "size": 12912220
+   "sha256": "0e4042072e5f641577868e60b0d73c23f843902b2bdb60d0ba9d5e13a0079ba6",
+   "size": 12916497
   },
   {
-   "file": "toutpanel-docs-0.9.8-it.zip",
+   "file": "toutpanel-docs-0.9.9-it.zip",
    "lang": "it",
-   "sha256": "f924e76e26003b9b9b2795c5ff38360c6dbe8d2a45a7eae3b487478e3d481e45",
-   "size": 12820896
+   "sha256": "db74a92101a5c574e17d424f407ecafa607c1517f7ffda5fa5da3ec1a53c1f6e",
+   "size": 12825242
   },
   {
-   "file": "toutpanel-docs-0.9.8-nl.zip",
+   "file": "toutpanel-docs-0.9.9-nl.zip",
    "lang": "nl",
-   "sha256": "00b2a76e52e33ff94654078a740d13a36e991cddab8ea612774ad80d068eccc2",
-   "size": 12923649
+   "sha256": "9666c0c295245a1bdca38b531284913fdc584574df85a4b45536e46b0a8a667c",
+   "size": 12927793
   },
   {
-   "file": "toutpanel-docs-0.9.8-pt.zip",
+   "file": "toutpanel-docs-0.9.9-pt.zip",
    "lang": "pt",
-   "sha256": "5553c676717fe944b5bd847b7dc8aa567db76e92d74f2554ca1db3c9f3423cff",
-   "size": 12913813
+   "sha256": "fdb345947dfa609bd8079d4c9062ed6dfbd11717f990d7f9c3172de2c8a3a8aa",
+   "size": 12918181
   },
   {
-   "file": "toutpanel-docs-0.9.8-ru.zip",
+   "file": "toutpanel-docs-0.9.9-ru.zip",
    "lang": "ru",
-   "sha256": "b2a4b0626680ffcb76588c709df377d83287c5ddd421af5ff7729b24d4ccae36",
-   "size": 14559931
+   "sha256": "331789baf6f1d571c8d980c091195a738d110884dfb2d373ea20092d125dfb19",
+   "size": 14564268
   },
   {
-   "file": "toutpanel-docs-0.9.8-zh.zip",
+   "file": "toutpanel-docs-0.9.9-zh.zip",
    "lang": "zh",
-   "sha256": "e5c3836fa4b4b9a65bcf1e541f4c364721df1a32ef149b4fc46b20bd06496f50",
-   "size": 13444791
+   "sha256": "7e5052be494a14fd84d567796f1e1698df0b198ac9a5e36880f2841ba1fc001a",
+   "size": 13449240
   },
   {
-   "file": "toutpanel-docs-0.9.8-ar.zip",
+   "file": "toutpanel-docs-0.9.9-ar.zip",
    "lang": "ar",
-   "sha256": "477108c1a99b7cc2280bb140d57b4f1713619f24e9d6def4c7699482654f37cf",
-   "size": 13902284
+   "sha256": "c8baeca52cc5558662c64ad1dd4d75e7477a120a36157b0b2b0976b0ba4c1fd6",
+   "size": 13906873
   }
  ],
  "docs_builder": {

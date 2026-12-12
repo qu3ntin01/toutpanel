@@ -6,6 +6,25 @@ Toutes les évolutions notables de ToutPanel sont consignées dans ce fichier. L
 avant une mise à jour (page **Mises à jour → Panel**).
 Une version suivie de « (canal dev) » dans son titre est publiée sur le canal développeur et n'est pas encore étiquetée stable.
 
+## [0.9.9] - 2026-12-11 (canal dev)
+
+Version de correctifs : elle reprend tout le contenu de la 0.9.8 et ne change aucune fonction ; seuls des défauts du code Python, relevés pendant le chantier de migration, sont corrigés.
+
+### Modifié
+
+- **Préparation de la console native : boîte d'envoi des effets de connexion (inactive).** Le panel crée une table `console_effects` et un travailleur interne (toutes les 2 secondes) qui exécute, avec le code Python existant, les effets d'une connexion enregistrés par une future console native (événements `login.success` / `login.failed`, alerte de rafale d'échecs, alerte de connexion inhabituelle, notification d'accès administrateur), et publie une pulsation `console-effects.alive` dans le dossier de données. Sans console native, la table reste vide et rien ne change pour l'utilisateur ; la console native n'est pas livrée dans cette version.
+
+### Corrigé
+
+- **Réglages : plus aucune modification perdue quand plusieurs processus écrivent en même temps.** Le service, la ligne de commande et l'installeur qui enregistraient des réglages presque en même temps pouvaient s'écraser : dans un essai de 1 000 écritures simultanées de réglages différents par 8 processus, 875 modifications disparaissaient avant, aucune maintenant. Le fichier `settings.json` est écrit sous un verrou entre processus (fichier `.settings.lock` voisin), relu sous ce verrou, puis remplacé de façon atomique ; son format, l'ordre de ses clés et ses droits (0600) sont inchangés. La restauration d'une sauvegarde, le retour arrière d'une mise à jour, le retour arrière de la reprise après sinistre, la restauration de la copie `settings.json.bak` et le retour en clair des secrets prennent le même verrou, et le fichier n'est plus jamais absent ou tronqué pour un lecteur pendant une restauration.
+- **Offres (plans) : une seule porte d'écriture.** Toute écriture de la table des offres (API, création d'un revendeur, import de compte, amorçage, purge RGPD d'un compte) passe par un seul module, vérifié par un test qui parcourt le code : le comportement (contrôles, messages, dates de modification) a une seule définition.
+- **Comptes : le dernier administrateur ne peut plus être retiré par deux demandes simultanées.** Le décompte des administrateurs se fait désormais sous verrou d'écriture, pour la suppression d'un compte, le changement de rôle, le passage en lecteur et la suppression d'un utilisateur de la console d'administration.
+- **Bases de données et apparence : un saut de ligne final n'est plus accepté** dans un nom de base, un nom d'utilisateur de base, un hôte de base ou une couleur d'accent.
+- **Fichiers : compresser un élément absent ne laisse plus d'archive vide**, et un échec en cours de compression supprime l'archive incomplète (une archive déjà présente est conservée).
+- **Les champs de confirmation de secrets sont désormais masqués dans le journal d'audit.** Le masque couvre aussi les autres champs de secret propres au produit (secret HMAC ACME, archive PKCS#12, PIN de liaison, numéro de licence, URL de webhook, mots de passe dans une URL, variables d'environnement) ; il est testé sur tous les schémas de corps de requête du panel. Les entrées déjà journalisées sont remasquées à l'affichage, à l'export et dans syslog ; la chaîne HMAC n'est pas modifiée. Nouvelle commande `toutpanel audit scrub-report` (et route `GET /api/settings/audit/scrub-report`) : détecte, sans les afficher, les entrées passées qui contiennent un champ sensible non masqué (lecture seule, code de sortie 1 s'il y en a). Par précaution, si la phrase de chiffrement des sauvegardes a été définie ou changée avant la version 0.9.9, il est conseillé de la changer. Conception et procédure : `docs/design/audit-secrets.md`.
+- **Journal d'audit : il n'est plus susceptible de se ramifier lors d'écritures simultanées.** La dernière entrée de la chaîne est désormais lue sous verrou d'écriture (SQLite : verrou de la base ; MariaDB : verrou de ligne), si bien que deux écritures simultanées ne partent plus de la même entrée précédente. Essai de 4 processus écrivant en même temps par les trois chemins d'écriture du journal : chaîne valide sur SQLite et sur MariaDB avec le correctif, chaîne rompue sans lui.
+- Documentation : `docs/design/v099-reprises.md` liste chaque reprise avec son motif et sa preuve.
+
 ## [0.9.8] - 2026-12-11 (canal dev)
 
 ### Ajouté
