@@ -1,6 +1,6 @@
 {
- "expires": "2027-01-28T13:14:58Z",
- "generated": "2026-11-29T13:14:58Z",
+ "expires": "2027-02-11T00:57:41Z",
+ "generated": "2026-12-13T00:57:41Z",
  "patches": [
   {
    "created": "2026-11-29T13:14:58Z",
@@ -23,6 +23,6 @@
  ],
  "revoked": [],
  "schema": 1,
- "sequence": 1,
+ "sequence": 9,
  "series": "0.9.5"
 }
