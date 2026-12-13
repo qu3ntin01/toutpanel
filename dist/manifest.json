@@ -1,7 +1,7 @@
 {
  "version": "0.9.11",
  "package_version": "0.9.11",
- "built_at": "2026-12-13T11:57:21+00:00",
+ "built_at": "2026-12-13T12:22:21+00:00",
  "min_python": "3.9",
  "pythons": [
   "3.9",
@@ -21,8 +21,8 @@
   {
    "file": "toutpanel-0.9.11-cp310-none-any.whl",
    "python": "3.10",
-   "sha256": "8ae974d68621a62bf42cd482dc940c889e4e7f1690aa78fdd216543f601cbac1",
-   "size": 35665376
+   "sha256": "bd9045f0ae0e04c9eadcfa288e28fcb9fcec56a5d4c094a682afd7ef284584b7",
+   "size": 35665375
   },
   {
    "file": "toutpanel-0.9.11-cp311-none-any.whl",
