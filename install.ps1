@@ -44,7 +44,7 @@ param(
   [switch]$Postgres,
   [switch]$RandomPort, [switch]$Node, [string]$Master = "", [string]$Channel = "", [switch]$DryRun, [switch]$SkipSystemUpdate,
   [string]$PythonVersion = "3.12.10",
-  [string]$NginxVersion = "1.30.7",
+  [string]$NginxVersion = "1.30.9",
   [string]$MariaDBVersion = "11.4.14",
   [string]$PhpVersion = "8.5",
   [switch]$PhpFallback,
