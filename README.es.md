@@ -6,7 +6,7 @@
 
 Nginx · Apache · Caddy · OpenLiteSpeed · LiteSpeed Enterprise · IIS · PHP 5.6 → 8.5 · MariaDB · MySQL · PostgreSQL · MongoDB · Postfix / Dovecot · BIND / PowerDNS / Knot · Let's Encrypt · WAF / ToutWAF · cortafuegos · Docker · multi-tenant · multiservidor
 
-![Versión](https://img.shields.io/badge/version-0.9.11-2b5fd9?style=flat-square)
+![Versión](https://img.shields.io/badge/version-0.9.12-2b5fd9?style=flat-square)
 ![Canal](https://img.shields.io/badge/canal-d%C3%A9veloppeur-f59e0b?style=flat-square)
 ![Sistemas](https://img.shields.io/badge/syst%C3%A8mes-Linux%20%7C%20Windows-0f172a?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.9%20%E2%86%92%203.14-3776ab?style=flat-square)
@@ -17,7 +17,7 @@ Nginx · Apache · Caddy · OpenLiteSpeed · LiteSpeed Enterprise · IIS · PHP 
 
 [Instalar](#instalación-completa) · [Novedades de la 0.5](#novedades-de-la-05) · [Funcionalidades](#funcionalidades) · [Qué está probado](#qué-se-ha-probado-de-verdad-simulado-o-sin-probar) · [CMS](#cms) · [Capturas de pantalla](#capturas-de-pantalla) · [Temas](#temas) · [Ediciones](#ediciones) · [Arquitectura](#arquitectura) · [Primer arranque](#primer-arranque) · [Solución de problemas](#solución-de-problemas) · [Limitaciones conocidas](#limitaciones-conocidas)
 
-**Version 0.9.11** · canal **estable** · 2026-12-13
+**Version 0.9.12** · canal **estable** · 2026-12-18
 
 </div>
 
@@ -29,7 +29,7 @@ Nginx · Apache · Caddy · OpenLiteSpeed · LiteSpeed Enterprise · IIS · PHP 
 
 ToutPanel convierte un servidor recién instalado en una **plataforma de alojamiento web completa**, gestionada desde el navegador. Un solo comando instala el panel y su servicio (y nada más); usted compone después la pila (perfiles, versiones, servidor web, PHP, bases de datos, FTP, correo, DNS, aceleradores) en el asistente de configuración o con `toutpanel stack`, y luego crea sus sitios, bases de datos, buzones de correo, zonas DNS y certificados en unos pocos clics, sin editar un solo archivo de configuración.
 
-Está pensado tanto para quien aloja **sus propios sitios** (edición Personal gratuita, sin clave ni registro) como para las **agencias y proveedores de alojamiento** que revenden hosting: cuentas de revendedor y de cliente, planes y cuotas, facturación, marca blanca, multiservidor y alta disponibilidad (ediciones Profesional y Empresa).
+Está pensado tanto para quien aloja **sus propios sitios** (edición Personal gratuita, sin clave ni registro) como para las **agencias y proveedores de alojamiento** que revenden hosting: cuentas de revendedor y de cliente, planes y cuotas, facturación, marca blanca, multiservidor y alta disponibilidad (beta) (ediciones Profesional y Empresa).
 
 Sus datos permanecen **en su servidor**: ninguna fuente tipográfica ni CDN externos en la interfaz, ninguna llamada al servidor de licencias mientras no se active ninguna licencia.
 
@@ -77,7 +77,7 @@ Al final, el script muestra la URL del panel (con su **entrada secreta**), la cu
 
 ## Novedades de la 0.5
 
-La **0.5.0** es la versión **estable** (rama [`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main)); recoge las versiones preliminares **0.5.0b1** (sección **Analytics**) y **0.5.0b2** (**integración con ToutWAF**, SSL gestionado desde ToutWAF), y añade la **sección «Servidor web» de ToutWAF** y **correcciones de seguridad** derivadas de una revisión independiente. Cada fila indica lo que es real y lo que no: «nuevo en 0.5» significa real y probado, pero menos contrastado que las funciones de la 0.4.
+La **0.5.0** fue la versión **estable** (rama [`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main)) (antes de la actual estable **0.9.11**); recoge las versiones preliminares **0.5.0b1** (sección **Analytics**) y **0.5.0b2** (**integración con ToutWAF**, SSL gestionado desde ToutWAF), y añade la **sección «Servidor web» de ToutWAF** y **correcciones de seguridad** derivadas de una revisión independiente. Cada fila indica lo que es real y lo que no: «nuevo en 0.5» significa real y probado, pero menos contrastado que las funciones de la 0.4.
 
 | Novedad | Madurez y reservas |
 |---|---|
@@ -110,7 +110,7 @@ La **0.4.0** es la versión **estable** anterior (las versiones 0.4.0b1 y 0.4.0b
 | **Copias de seguridad**: cifrado AES-256-GCM, incrementales nativas, destinos **rsync** y **Borg**, perfil «servidor completo», copia parcial / modo estricto, prueba de restauración | rsync y Borg 1.2.8 probados de verdad; restic, S3, B2 y rclone **simulados**; rsync / Borg y restic: **Pro** |
 | **Mensajería**: límite de envío del `mail()` de PHP, **DMARC por dominio**, **BIMI**, **DANE**, MTA-STS / TLS-RPT, **SpamAssassin**, **SOGo**, cola de correo y CalDAV / CardDAV probados | SOGo **experimental** (`sogod` nunca ejecutado); cadena VMC de BIMI y firma DNSSEC sin verificar |
 | **Migración**: importación **ISPConfig** completa (SSH, archivo, volcado SQL), transferencia de un sitio o dominio entre clientes, **migración de cuentas entre servidores ampliada** (correo, FTP, cron, SSL, plan) | **Pro**; cPanel / Plesk / DirectAdmin probados con archivos **fabricados**; nunca probado en dos servidores físicos |
-| **Alta disponibilidad**: IP flotante keepalived / VRRP, almacenamiento compartido NFS / GlusterFS, replicación Dovecot, historial por nodo, plantilla Zabbix, **autorreparación ampliada** | **Pro**; configuraciones validadas con las herramientas reales, **ninguna conmutación probada entre dos máquinas** |
+| **Alta disponibilidad**: IP flotante keepalived / VRRP, almacenamiento compartido NFS / GlusterFS, replicación Dovecot, historial por nodo, plantilla Zabbix, **autorreparación ampliada** | **Pro** · **beta**; configuraciones validadas con las herramientas reales, **ninguna conmutación probada entre dos máquinas** |
 | **Autenticación**: SSO SAML / OIDC / LDAP probados con proveedores de prueba, WebAuthn probado con un autenticador virtual, **TLS reforzado**, **alertas de inicio de sesión inusual** al titular | SSO: **Pro**; ningún proveedor de identidad de producción ni llave física probados |
 | **Diagnóstico** (Sistema › Diagnóstico): **844 comprobaciones**, **90 correcciones automáticas** con vista previa, **16 asistentes** de configuración guiados con prueba real | programación del Diagnóstico: **Pro**; una parte de las comprobaciones se prueba con servicios simulados |
 | **Mensajes del servidor traducidos** a los 10 idiomas; **ToutWAF remoto**; compatibilidad ampliada de distribuciones; **instalador multilingüe** con opciones de pila | estable; algunos mensajes compuestos dinámicamente siguen en francés |
@@ -323,6 +323,8 @@ El esquema sigue las **20 secciones** de un referencial de panel de alojamiento 
 
 ### 15. Alta disponibilidad y escalabilidad *(Pro)*
 
+> **Beta**: la alta disponibilidad y el multiservidor solo se han probado en un simulador (nodos, VRRP, NFS, GlusterFS y replicación simulados); no se ha probado ninguna conmutación entre dos máquinas reales. No constituye una garantía de disponibilidad en producción.
+
 - **Reparto de carga** entre nodos web: grupos web (sitio creado en cada miembro, frontal como sitio proxy, pesos, reserva, comprobación de salud y alerta).
 - **IP flotante keepalived / VRRP**: instancias, prioridades, `track_script`, dirección virtual, seguimiento del portador y alerta de conmutación.
 - **Almacenamiento compartido**: exportación **NFS** creada por el panel, asistente de cliente NFS / **GlusterFS** (volumen replicado, confirmación obligatoria), **CephFS** (solo montaje); **sincronización de archivos** rsync periódica o lsyncd en tiempo real.
@@ -354,6 +356,8 @@ El esquema sigue las **20 secciones** de un referencial de panel de alojamiento 
 <a id="section-18"></a>
 
 ### 18. Comercial, facturación y reventa *(Pro)*
+
+> **Beta**: pagos Stripe y PayPal (nunca probados contra los servicios reales, ningún pago real) y módulos WHMCS, Blesta y HostBill (simulador o clases falsas, nunca en el software real). La facturación nativa (facturas, IVA, recordatorios) está probada.
 
 - **Facturación nativa**: planes, facturas (IVA, prorrata, numeración, recordatorios, PDF), pagos **Stripe, PayPal, transferencia**, impagos y **suspensión automática**, **informes de uso** y facturación por consumo (CSV, líneas de exceso en la factura).
 - **Aprovisionamiento automático al realizar el pedido** (`POST /api/billing/provision` y webhook de pedido firmado): cuenta, sitio, zona DNS, dominio de correo y base de datos en una sola operación; inicio de sesión directo (SSO) desde el área de cliente.
@@ -546,11 +550,14 @@ El tema, el modo, el **color principal** y la **densidad** también se eligen de
 
 El programa es el mismo para todas las ediciones: una **clave de licencia** activa las funciones avanzadas en un servidor determinado. Una instalación nueva funciona en la edición Personal, sin registro ni conexión a Internet.
 
-| Edición | Precio | Clave | Para quién |
+| Oferta (desde el 1 de noviembre de 2026) | Precio | Clave | Capacidad |
 |---|---|---|---|
-| **Personal** | gratuita, sin límite de duración | ninguna | uso personal: sus propios sitios, **hasta 3** |
-| **Profesional** | de pago | obligatoria | proveedores de alojamiento, agencias, uso profesional: todo incluido, sitios ilimitados (o según el plan de licencia) |
-| **Empresa** | de pago | obligatoria | Profesional + multiservidor ilimitado + soporte prioritario |
+| **Free** | gratuita, sin límite de duración | ninguna | 3 sitios, 1 servidor; uso profesional permitido |
+| **Free+** | gratuita | cuenta + clave gratuita | 5 sitios, 1 servidor |
+| **Essentiel / Pro / Agency** | de pago (precios sin IVA en [toutpanel.com/tarifs](https://toutpanel.com/tarifs)) | obligatoria | 20 sitios / ilimitados / ilimitados y 5 servidores; **mismas funciones premium** |
+| **Enterprise** | bajo presupuesto | obligatoria | límites y soporte según contrato |
+
+Los precios, cuotas y condiciones de cada oferta son los publicados en [toutpanel.com/tarifs](https://toutpanel.com/tarifs); en caso de diferencia, prevalece el sitio web. Las ediciones anteriores (Personal, Profesional, Empresa) se siguen respetando con sus límites.
 
 La edición Personal es **completa**: sitios, PHP multiversión, bases de datos, correo, DNS, SSL, WAF integrado, copias de seguridad locales (**cifrado AES-256-GCM e incrementales incluidos**), monitorización, Diagnóstico manual, asistentes guiados (los pasos que afectan a una función Pro siguen reservados), cuentas de cliente y subusuarios, WebAuthn, herramientas RGPD, API y CLI. Están reservados a las ediciones de pago:
 
@@ -559,15 +566,15 @@ La edición Personal es **completa**: sitios, PHP multiversión, bases de datos,
 
 | Función | Personal | Profesional |
 |---|---|---|
-| Sitios | 5 como máximo | ilimitados (o según la licencia) |
+| Sitios | 3 (Free) / 5 (Free+) | ilimitados (o según la licencia) |
 | Sondas de uptime | 3 | ilimitadas |
 | Webhooks salientes | 2 | ilimitados |
 | Elección del motor WAF (ToutWAF, BunkerWeb, SafeLine) | WAF integrado | ✓ |
 | ModSecurity + OWASP CRS | — | ✓ |
-| Multiservidor: nodos, alta disponibilidad, migración en caliente | — | ✓ |
+| Multiservidor: nodos, alta disponibilidad, migración en caliente | — | ✓ (beta) |
 | Grupos web y clúster DNS | — | ✓ |
 | Replicación de bases de datos | — | ✓ |
-| Facturación, pasarelas, WHMCS, aprovisionamiento | — | ✓ |
+| Facturación, pasarelas, WHMCS, aprovisionamiento | — | ✓ (WHMCS, pasarelas: beta) |
 | Marca blanca de los revendedores | — | ✓ |
 | Dominio personalizado del panel | — | ✓ |
 | Soporte (tickets) | — | ✓ |
@@ -946,7 +953,7 @@ python3 -m venv /var/toutpanel/venv
 TAG=$(python -c 'import sys;print(f"cp{sys.version_info[0]}{sys.version_info[1]}")')
 (cd /var/toutpanel/src/dist && sha256sum -c --ignore-missing SHA256SUMS)
 pip install /var/toutpanel/src/dist/toutpanel-*-$TAG-none-any.whl
-# o, para Python 3.12: pip install dist/toutpanel-0.9.11-cp312-none-any.whl
+# o, para Python 3.12: pip install dist/toutpanel-0.9.12-cp312-none-any.whl
 export TOUTPANEL_HOME=/var/toutpanel         # Windows: $env:TOUTPANEL_HOME="C:\toutpanel"
 toutpanel setup --username admin --password 'MiContrasena' --entrance /mi-acceso
 toutpanel run
@@ -1090,7 +1097,7 @@ Para ser transparentes sobre lo que está menos cubierto. Los detalles por funci
 | Archivo | Contenido |
 |---|---|
 | `install.sh`, `install.ps1` | instaladores de Linux y Windows |
-| `dist/toutpanel-0.9.11-cp3XY-none-any.whl` | el panel, **un wheel por versión de CPython**: `cp39`, `cp310`, `cp311`, `cp312`, `cp313`, `cp314` (de 20 a 28 MB cada uno, solo bytecode, portables Linux / Windows) |
+| `dist/toutpanel-0.9.12-cp3XY-none-any.whl` | el panel, **un wheel por versión de CPython**: `cp39`, `cp310`, `cp311`, `cp312`, `cp313`, `cp314` (de 20 a 28 MB cada uno, solo bytecode, portables Linux / Windows) |
 | `dist/manifest.json` | versión, fecha de construcción, versiones de Python admitidas, tamaño y SHA-256 de cada wheel |
 | `dist/SHA256SUMS` | sumas de control de los wheels (verificadas automáticamente por el instalador y por `toutpanel update`) |
 | `version.json` | versión publicada y fecha, Python mínimo, wheels disponibles: leído por la página Actualizaciones |
