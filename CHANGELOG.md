@@ -10,7 +10,7 @@ Une version suivie de « (canal dev) » dans son titre est publiée sur le canal
 
 Prévu pour la 0.9.13 (panel Python).
 
-## [0.9.12] - 2026-12-18
+## [0.9.12] - 2026-12-19
 
 Version de fonctions et de correctifs du panel Python : elle reprend tout le contenu de la 0.9.11. Aucune migration manuelle n'est nécessaire ; elle ne contient aucun composant du ToutPanel natif (Go + Rust).
 
