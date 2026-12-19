@@ -6,7 +6,7 @@
 
 Nginx · Apache · Caddy *（开发者通道）* · OpenLiteSpeed · LiteSpeed Enterprise *（开发者通道）* · IIS · PHP 5.6 → 8.5 · MariaDB · MySQL · PostgreSQL · MongoDB · Postfix / Dovecot · BIND / PowerDNS / Knot · Let's Encrypt · WAF / ToutWAF · 防火墙 · Docker · 多租户 · 多服务器
 
-![版本](https://img.shields.io/badge/version-0.9.10-2b5fd9?style=flat-square)
+![版本](https://img.shields.io/badge/version-0.9.12-2b5fd9?style=flat-square)
 ![渠道](https://img.shields.io/badge/canal-stable-16a34a?style=flat-square)
 ![系统](https://img.shields.io/badge/syst%C3%A8mes-Linux%20%7C%20Windows-0f172a?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.9%20%E2%86%92%203.14-3776ab?style=flat-square)
@@ -17,7 +17,7 @@ Nginx · Apache · Caddy *（开发者通道）* · OpenLiteSpeed · LiteSpeed E
 
 [安装](#full-installation) · [0.5 新特性](#05-新特性) · [功能](#features) · [测试情况](#what-is-tested-for-real-simulated-or-untested) · [CMS](#cms) · [截图](#screenshots) · [主题](#themes) · [版本](#editions) · [架构](#architecture) · [首次启动](#first-start) · [故障排查](#troubleshooting) · [已知限制](#known-limitations)
 
-**Version 0.9.10** · 渠道 **稳定版** · 2026-12-13
+**Version 0.9.12** · 渠道 **稳定版** · 2026-12-18
 
 </div>
 
@@ -29,7 +29,7 @@ Nginx · Apache · Caddy *（开发者通道）* · OpenLiteSpeed · LiteSpeed E
 
 ToutPanel 能把一台刚装好系统的服务器变成**功能完整的网站托管平台**，全部通过浏览器操作。只需一条命令，就会安装面板本身及其服务（Python 环境、systemd 服务、管理员账户、面板的防火墙和配置向导的链接）；软件栈（Web 服务器、PHP、数据库、FTP、邮件、DNS、加速器、安全……，配置档和版本可自行组合）随后在配置向导中选择，或用 `toutpanel stack` 安装。之后只需点几下，就能创建网站、数据库、邮箱、DNS 区域和证书，无需编辑任何一个配置文件。
 
-它既适合托管**自己网站**的个人用户（个人版免费，无需密钥，无需注册），也适合转售托管服务的**代理商和托管商**：经销商与客户账户、套餐与配额、计费、白标、多服务器与高可用（专业版和企业版）。
+它既适合托管**自己网站**的个人用户（个人版免费，无需密钥，无需注册），也适合转售托管服务的**代理商和托管商**：经销商与客户账户、套餐与配额、计费、白标、多服务器与高可用（测试版）（专业版和企业版）。
 
 您的数据始终留在**您自己的服务器上**：界面中没有任何外部字体或 CDN，在激活许可证之前不会调用任何许可证服务器。
 
@@ -75,7 +75,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 ## 0.5 新特性
 
-**0.5.0** 是**稳定**版本（[`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main) 分支）；它包含预发布版 **0.5.0b1**（**Analytics** 板块）和 **0.5.0b2**（**ToutWAF 集成**、在 ToutWAF 中管理的 SSL），并新增了 **ToutWAF 的“Web 服务器”板块**，以及经独立复核得出的**安全修复**。每一行都说明哪些是真实的、哪些不是：“0.5 新增”表示真实且经过测试，但经受的检验少于 0.4 的功能。
+**0.5.0** 曾是**稳定**版本（[`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main) 分支）（早于当前稳定版 **0.9.11**）；它包含预发布版 **0.5.0b1**（**Analytics** 板块）和 **0.5.0b2**（**ToutWAF 集成**、在 ToutWAF 中管理的 SSL），并新增了 **ToutWAF 的“Web 服务器”板块**，以及经独立复核得出的**安全修复**。每一行都说明哪些是真实的、哪些不是：“0.5 新增”表示真实且经过测试，但经受的检验少于 0.4 的功能。
 
 | 新特性 | 成熟度与保留意见 |
 |---|---|
@@ -110,7 +110,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | **备份**：AES-256-GCM 加密、原生增量备份、**rsync** 和 **Borg** 目标、“完整服务器”配置档、部分备份 / 严格模式、恢复测试 | rsync 和 Borg 1.2.8 已真实测试；restic、S3、B2 和 rclone 为**模拟**；rsync / Borg 和 restic：**Pro** |
 | **邮件系统**：PHP `mail()` 发送限额、**按域名的 DMARC**、**BIMI**、**DANE**、MTA-STS / TLS-RPT、**SpamAssassin**、**SOGo**、已测试的队列和 CalDAV / CardDAV | SOGo 为**实验性**（`sogod` 从未运行）；BIMI 的 VMC 证书链和 DNSSEC 签名未经验证 |
 | **迁移**：完整的 **ISPConfig** 导入（SSH、归档、SQL 转储）、在客户之间转移网站或域名、**扩展的跨服务器账户迁移**（邮件、FTP、cron、SSL、套餐） | **Pro**；cPanel / Plesk / DirectAdmin 已在**人工构造的**归档上测试；从未在两台物理服务器上测试 |
-| **高可用**：keepalived / VRRP 浮动 IP、NFS / GlusterFS 共享存储、Dovecot 复制、按节点的历史、Zabbix 模板、**扩展的自动修复** | **Pro**；配置已由真实工具验证，**两台机器之间的切换从未测试** |
+| **高可用**：keepalived / VRRP 浮动 IP、NFS / GlusterFS 共享存储、Dovecot 复制、按节点的历史、Zabbix 模板、**扩展的自动修复** | **Pro** · **测试版**；配置已由真实工具验证，**两台机器之间的切换从未测试** |
 | **身份验证**：SSO SAML / OIDC / LDAP 已针对测试提供方测试，WebAuthn 已用虚拟认证器测试，**加固的 TLS**，向账户所有者发送**异常登录提醒** | SSO：**Pro**；未测试任何生产环境的身份提供方或物理密钥 |
 | **诊断**（系统 › 诊断）：**844 项检查**、**90 项带预览的自动修复**、**16 个**带真实测试的引导式配置向导 | 诊断计划任务：**Pro**；部分检查是用模拟服务测试的 |
 | **服务器消息已翻译**为 10 种语言；**远程 ToutWAF**；更广泛的发行版兼容性；带软件栈选项的**多语言安装程序** | 稳定；少数动态拼接的消息仍为法语 |
@@ -325,6 +325,8 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 ### 15. 高可用与可扩展性 *（Pro）*
 
+> **测试版**：高可用与多服务器仅在模拟器中验证（节点、VRRP、NFS、GlusterFS 和复制均为模拟）；从未在两台真实机器之间尝试过切换。它不构成生产环境的可用性保证。
+
 - Web 节点之间的**负载均衡**：Web 组（在每个成员上创建网站，前端为代理网站，权重、备用、健康检查和告警）。
 - **keepalived / VRRP 浮动 IP**：实例、优先级、`track_script`、虚拟地址、持有者跟踪和切换告警。
 - **共享存储**：由面板创建的 **NFS** 导出、NFS / **GlusterFS** 客户端向导（复制卷，必须确认）、**CephFS**（仅挂载）；定期 rsync 或实时 lsyncd 的**文件同步**。
@@ -356,6 +358,8 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 <a id="section-18"></a>
 
 ### 18. 商业、计费与转售 *（Pro）*
+
+> **测试版**：Stripe 和 PayPal 付款（从未对真实服务尝试，没有任何真实付款）以及 WHMCS、Blesta 和 HostBill 模块（模拟器或假类，从未在真实软件中运行）。原生计费（发票、增值税、催款）已测试。
 
 - **原生计费**：套餐、发票（增值税、按比例计费、编号、催款、PDF）、**Stripe、PayPal、转账**付款、欠费与**自动暂停**、**用量报告**和按用量计费（CSV，发票上的超额明细行）。
 - **下单时自动开通**（`POST /api/billing/provision` 和带签名的订单 Webhook）：一次操作创建账户、网站、DNS 区域、邮件域名和数据库；从客户中心直接登录（SSO）。
@@ -556,11 +560,14 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 所有版本使用的是同一个程序：一个**许可证密钥**会在指定的服务器上启用高级功能。全新安装以个人版运行，无需注册，也无需连接 Internet。
 
-| 版本 | 价格 | 密钥 | 适用对象 |
+| 套餐（自 2026 年 11 月 1 日起） | 价格 | 密钥 | 容量 |
 |---|---|---|---|
-| **个人版** | 免费，无期限限制 | 无 | 个人使用：您自己的网站，**最多 3 个** |
-| **专业版** | 付费 | 必需 | 托管商、代理商、商业用途：全部功能均包含，网站数量不限（或按许可证套餐） |
-| **企业版** | 付费 | 必需 | 专业版 + 不限数量的多服务器 + 优先支持 |
+| **Free** | 免费，无期限限制 | 无 | 3 个网站，1 台服务器；允许商业用途 |
+| **Free+** | 免费 | 账户 + 免费密钥 | 5 个网站，1 台服务器 |
+| **Essentiel / Pro / Agency** | 付费（不含税价格见 [toutpanel.com/tarifs](https://toutpanel.com/tarifs)） | 必需 | 20 个网站 / 不限 / 不限且 5 台服务器；**相同的高级功能** |
+| **Enterprise** | 按报价 | 必需 | 限制与支持依合同而定 |
+
+各套餐的价格、配额和条件以 [toutpanel.com/tarifs](https://toutpanel.com/tarifs) 上公布的为准；如有差异，以网站为准。旧版本（个人版、专业版、企业版）按其原有限制继续有效。
 
 个人版是**完整的**：网站、多版本 PHP、数据库、邮件、DNS、SSL、内置 WAF、本地备份（**包括 AES-256-GCM 加密和增量备份**）、监控、手动诊断、引导式向导（涉及 Pro 功能的步骤仍受限）、客户账户和子用户、WebAuthn、GDPR 工具、API 和 CLI。以下内容仅限付费版本：
 
@@ -569,15 +576,15 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 | 功能 | 个人版 | 专业版 |
 |---|---|---|
-| 网站 | 最多 5 个 | 不限（或按许可证） |
+| 网站 | 3 (Free) / 5 (Free+) | 不限（或按许可证） |
 | Uptime 探测 | 3 个 | 不限 |
 | 出站 Webhook | 2 个 | 不限 |
 | 选择 WAF 引擎（ToutWAF、BunkerWeb、SafeLine） | 内置 WAF | ✓ |
 | ModSecurity + OWASP CRS | — | ✓ |
-| 多服务器：节点、高可用、热迁移 | — | ✓ |
+| 多服务器：节点、高可用、热迁移 | — | ✓ (测试版) |
 | Web 组和 DNS 集群 | — | ✓ |
 | 数据库复制 | — | ✓ |
-| 计费、网关、WHMCS、开通 | — | ✓ |
+| 计费、网关、WHMCS、开通 | — | ✓ (WHMCS, 网关: 测试版) |
 | 经销商白标 | — | ✓ |
 | 面板自定义域名 | — | ✓ |
 | 支持（工单） | — | ✓ |
@@ -975,7 +982,7 @@ python3 -m venv /var/toutpanel/venv
 TAG=$(python -c 'import sys;print(f"cp{sys.version_info[0]}{sys.version_info[1]}")')
 (cd /var/toutpanel/src/dist && sha256sum -c --ignore-missing SHA256SUMS)
 pip install /var/toutpanel/src/dist/toutpanel-*-$TAG-none-any.whl
-# 或者，对于 Python 3.12：pip install dist/toutpanel-0.9.10-cp312-none-any.whl
+# 或者，对于 Python 3.12：pip install dist/toutpanel-0.9.12-cp312-none-any.whl
 export TOUTPANEL_HOME=/var/toutpanel         # Windows：$env:TOUTPANEL_HOME="C:\toutpanel"
 toutpanel setup --username admin --password 'MonMotDePasse' --entrance /mon-acces
 toutpanel run
@@ -1123,7 +1130,7 @@ toutpanel site|account|db|mail|dns|ftp|task …   业务命令（--json）
 | 文件 | 内容 |
 |---|---|
 | `install.sh`、`install.ps1` | Linux 和 Windows 的安装程序 |
-| `dist/toutpanel-0.9.10-cp3XY-none-any.whl` | 面板，**每个 CPython 版本一个 wheel 包**：`cp39`、`cp310`、`cp311`、`cp312`、`cp313`、`cp314`（每个 20 到 28 MB，仅字节码，Linux / Windows 通用） |
+| `dist/toutpanel-0.9.12-cp3XY-none-any.whl` | 面板，**每个 CPython 版本一个 wheel 包**：`cp39`、`cp310`、`cp311`、`cp312`、`cp313`、`cp314`（每个 20 到 28 MB，仅字节码，Linux / Windows 通用） |
 | `dist/manifest.json` | 版本、构建日期、受支持的 Python 版本、每个 wheel 包的大小和 SHA-256 |
 | `dist/SHA256SUMS` | wheel 包的校验和（由安装程序和 `toutpanel update` 自动验证） |
 | `version.json` | 已发布的版本和日期、最低 Python 版本、可用的 wheel 包：由“更新”页面读取 |

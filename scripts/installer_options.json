@@ -5066,7 +5066,7 @@
       "value_optional": false,
       "values": null,
       "pattern": null,
-      "default": "1.30.7",
+      "default": "1.30.9",
       "default_note": null,
       "section": "stack",
       "help_key": null,
@@ -5089,7 +5089,7 @@
       "replaced_by": null,
       "hidden": false,
       "advanced": true,
-      "example": "-NginxVersion 1.30.7"
+      "example": "-NginxVersion 1.30.9"
     },
     {
       "id": "mariadb-version",

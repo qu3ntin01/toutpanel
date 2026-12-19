@@ -6,7 +6,7 @@
 
 Nginx · Apache · Caddy · OpenLiteSpeed · LiteSpeed Enterprise · IIS · PHP 5.6 → 8.5 · MariaDB · MySQL · PostgreSQL · MongoDB · Postfix / Dovecot · BIND / PowerDNS / Knot · Let's Encrypt · WAF / ToutWAF · firewall · Docker · multi-tenant · multi-server
 
-![Version](https://img.shields.io/badge/version-0.9.10-2b5fd9?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.9.12-2b5fd9?style=flat-square)
 ![Channel](https://img.shields.io/badge/channel-stable-16a34a?style=flat-square)
 ![Systems](https://img.shields.io/badge/systems-Linux%20%7C%20Windows-0f172a?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.9%20%E2%86%92%203.14-3776ab?style=flat-square)
@@ -15,7 +15,7 @@ Nginx · Apache · Caddy · OpenLiteSpeed · LiteSpeed Enterprise · IIS · PHP 
 
 [Install](#full-installation) · [What's new in 0.5](#whats-new-in-05) · [Features](#features) · [What is tested](#what-is-tested-for-real-simulated-or-untested) · [CMS](#cms) · [Screenshots](#screenshots) · [Themes](#themes) · [Editions](#editions) · [Architecture](#architecture) · [First start](#first-start) · [Troubleshooting](#troubleshooting) · [Known limitations](#known-limitations) · [Français](README.md)
 
-**Version 0.9.10** · **stable** channel · 2026-12-13
+**Version 0.9.12** · **stable** channel · 2026-12-18
 
 </div>
 
@@ -27,7 +27,7 @@ Nginx · Apache · Caddy · OpenLiteSpeed · LiteSpeed Enterprise · IIS · PHP 
 
 ToutPanel turns a freshly installed server into a **complete web hosting platform**, driven from the browser. One command installs the panel and its service, and nothing else (no web server, PHP or database yet); you then compose the stack in the setup wizard or with `toutpanel stack` (profiles, versions, web server, FTP, mail, DNS, accelerators) and create your sites, databases, mailboxes, DNS zones and certificates in a few clicks, without editing a single configuration file.
 
-It suits people who host **their own sites** (free Personal edition, no key and no sign-up) as well as **agencies and hosting providers** who resell hosting: reseller and client accounts, plans and quotas, billing, white label, multi-server and high availability (Professional and Enterprise editions).
+It suits people who host **their own sites** (free Personal edition, no key and no sign-up) as well as **agencies and hosting providers** who resell hosting: reseller and client accounts, plans and quotas, billing, white label, multi-server and high availability (beta) (Professional and Enterprise editions).
 
 Your data stays **on your server**: no external font or CDN in the interface, and no call to the licence server as long as no licence is activated.
 
@@ -73,7 +73,7 @@ At the end the script prints the panel URL (with its **secret entrance**), the a
 
 ## What's new in 0.5
 
-**0.5.0** is the **stable** release ([`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main) branch); it carries over the pre-releases **0.5.0b1** (**Analytics** section) and **0.5.0b2** (**ToutWAF integration**, SSL managed in ToutWAF), and adds the ToutWAF **"Web server" section** and **security fixes** from an independent review. Each row says what is real and what is not: "new in 0.5" means real and tested, but less proven than the 0.4 features.
+**0.5.0** was the **stable** release ([`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main) branch) (before the current stable **0.9.11**); it carries over the pre-releases **0.5.0b1** (**Analytics** section) and **0.5.0b2** (**ToutWAF integration**, SSL managed in ToutWAF), and adds the ToutWAF **"Web server" section** and **security fixes** from an independent review. Each row says what is real and what is not: "new in 0.5" means real and tested, but less proven than the 0.4 features.
 
 | What's new | Maturity and caveats |
 |---|---|
@@ -106,7 +106,7 @@ At the end the script prints the panel URL (with its **secret entrance**), the a
 | **Backups**: AES-256-GCM encryption, native incrementals, **rsync** and **Borg** destinations, "full server" profile, partial backup / strict mode, restore test | rsync and Borg 1.2.8 really tested; restic, S3, B2 and rclone **simulated**; rsync / Borg and restic: **Pro** |
 | **Mail**: PHP `mail()` send limit, **per-domain DMARC**, **BIMI**, **DANE**, MTA-STS / TLS-RPT, **SpamAssassin**, **SOGo**, queue and CalDAV / CardDAV tested | SOGo **experimental** (`sogod` never run); BIMI VMC chain and DNSSEC signature not verified |
 | **Migration**: full **ISPConfig** import (SSH, archive, SQL dump), site or domain transfer between clients, **extended account migration between servers** (mail, FTP, cron, SSL, plan) | **Pro**; cPanel / Plesk / DirectAdmin tested on **fabricated** archives; never tested on two physical servers |
-| **High availability**: keepalived / VRRP floating IP, NFS / GlusterFS shared storage, Dovecot replication, per-node history, Zabbix template, **extended automatic repair** | **Pro**; configurations validated by the real tools, **no failover tested between two machines** |
+| **High availability**: keepalived / VRRP floating IP, NFS / GlusterFS shared storage, Dovecot replication, per-node history, Zabbix template, **extended automatic repair** | **Pro** · **beta**; configurations validated by the real tools, **no failover tested between two machines** |
 | **Authentication**: SAML / OIDC / LDAP SSO tested against test providers, WebAuthn tested with a virtual authenticator, **hardened TLS**, **unusual-login alerts** to the account holder | SSO: **Pro**; no production identity provider or physical key tested |
 | **Diagnostic** (System › Diagnostic): **844 checks**, **90 automatic fixes** with preview, **16 guided configuration assistants** with a real test | scheduled Diagnostic: **Pro**; part of the checks is tested with simulated services |
 | **Server messages translated** into the 10 languages; **remote ToutWAF**; extended distribution compatibility; **multilingual installer** with stack options | stable; a few dynamically composed messages remain in French |
@@ -319,6 +319,8 @@ The outline follows the **20 sections** of a reference list for a complete hosti
 
 ### 15. High availability and scalability *(Pro)*
 
+> **Beta**: high availability and multi-server are only proven in a simulator (nodes, VRRP, NFS, GlusterFS and replication simulated); no failover has been tried between two real machines. It is not a production availability guarantee.
+
 - **Load balancing** between web nodes: web groups (site created on each member, proxy-site front end, weights, backups, health check and alert).
 - **keepalived / VRRP floating IP**: instances, priorities, `track_script`, virtual address, holder tracking and failover alert.
 - **Shared storage**: **NFS** export created by the panel, NFS / **GlusterFS** client wizard (replicated volume, mandatory confirmation), **CephFS** (mount only); **file synchronisation** by periodic rsync or real-time lsyncd.
@@ -350,6 +352,8 @@ The outline follows the **20 sections** of a reference list for a complete hosti
 <a id="section-18"></a>
 
 ### 18. Commercial, billing and resale *(Pro)*
+
+> **Beta**: Stripe and PayPal payments (never tried against the real services, no real payment) and the WHMCS, Blesta and HostBill modules (simulator or fake classes, never in the real software). Native billing (invoices, VAT, reminders) is tested.
 
 - **Native billing**: plans, invoices (VAT, proration, numbering, reminders, PDF), **Stripe, PayPal, bank transfer** payments, unpaid invoices and **automatic suspension**, **usage reports** and usage-based billing (CSV, overage lines on invoices).
 - **Automatic provisioning on order** (`POST /api/billing/provision` and signed order webhook): account, site, DNS zone, mail domain and database in one operation; direct login (SSO) from the client area.
@@ -542,11 +546,14 @@ Theme, mode, **main colour** and **density** can also be chosen right in the **s
 
 The program is the same for every edition: a **licence key** unlocks the advanced features on a given server. A fresh installation runs the Personal edition, with no sign-up and no Internet connection required.
 
-| Edition | Price | Key | For |
+| Offer (since 1 November 2026) | Price | Key | Capacity |
 |---|---|---|---|
-| **Personal** | free, no time limit | none | personal use: your own sites, **up to 3** |
-| **Professional** | paid | required | hosting providers, agencies, professional use: everything included, unlimited sites (or per licence plan) |
-| **Enterprise** | paid | required | Professional + unlimited multi-server + priority support |
+| **Free** | free, no time limit | none | 3 sites, 1 server; professional use allowed |
+| **Free+** | free | account + free key | 5 sites, 1 server |
+| **Essentiel / Pro / Agency** | paid (prices excl. VAT on [toutpanel.com/tarifs](https://toutpanel.com/tarifs)) | required | 20 sites / unlimited / unlimited and 5 servers; **same premium features** |
+| **Enterprise** | on quotation | required | limits and support per contract |
+
+Prices, quotas and terms of each offer are those published on [toutpanel.com/tarifs](https://toutpanel.com/tarifs); in case of difference, the website prevails. The former editions (Personal, Professional, Enterprise) remain honoured with their limits.
 
 The Personal edition is **complete**: sites, multiple PHP versions, databases, mail, DNS, SSL, built-in WAF, local backups (**AES-256-GCM encryption and incrementals included**), monitoring, manual Diagnostic, guided assistants (steps that touch a Pro feature remain reserved), client accounts and sub-users, WebAuthn, GDPR tools, API and CLI. Reserved for the paid editions:
 
@@ -555,15 +562,15 @@ The Personal edition is **complete**: sites, multiple PHP versions, databases, m
 
 | Feature | Personal | Professional |
 |---|---|---|
-| Sites | 5 maximum | unlimited (or per licence) |
+| Sites | 3 (Free) / 5 (Free+) | unlimited (or per licence) |
 | Uptime probes | 3 | unlimited |
 | Outgoing webhooks | 2 | unlimited |
 | WAF engine choice (ToutWAF, BunkerWeb, SafeLine) | built-in WAF | ✓ |
 | ModSecurity + OWASP CRS | — | ✓ |
-| Multi-server: nodes, high availability, live migration | — | ✓ |
+| Multi-server: nodes, high availability, live migration | — | ✓ (beta) |
 | Web groups and DNS cluster | — | ✓ |
 | Database replication | — | ✓ |
-| Billing, payment gateways, WHMCS, provisioning | — | ✓ |
+| Billing, payment gateways, WHMCS, provisioning | — | ✓ (WHMCS, payment gateways: beta) |
 | Reseller white label | — | ✓ |
 | Custom panel domain | — | ✓ |
 | Support (tickets) | — | ✓ |
@@ -944,7 +951,7 @@ python3 -m venv /var/toutpanel/venv
 TAG=$(python -c 'import sys;print(f"cp{sys.version_info[0]}{sys.version_info[1]}")')
 (cd /var/toutpanel/src/dist && sha256sum -c --ignore-missing SHA256SUMS)
 pip install /var/toutpanel/src/dist/toutpanel-*-$TAG-none-any.whl
-# e.g. for Python 3.12: pip install dist/toutpanel-0.9.10-cp312-none-any.whl
+# e.g. for Python 3.12: pip install dist/toutpanel-0.9.12-cp312-none-any.whl
 export TOUTPANEL_HOME=/var/toutpanel         # Windows: $env:TOUTPANEL_HOME="C:\toutpanel"
 toutpanel setup --username admin --password 'MyPassword' --entrance /my-access
 toutpanel run
@@ -1087,7 +1094,7 @@ To be transparent about what is less covered. Details per feature are in the [se
 | File | Content |
 |---|---|
 | `install.sh`, `install.ps1` | Linux and Windows installers |
-| `dist/toutpanel-0.9.10-cp3XY-none-any.whl` | the panel, **one wheel per CPython version**: `cp39`, `cp310`, `cp311`, `cp312`, `cp313`, `cp314` (20 to 28 MB each, bytecode only, portable across Linux / Windows) |
+| `dist/toutpanel-0.9.12-cp3XY-none-any.whl` | the panel, **one wheel per CPython version**: `cp39`, `cp310`, `cp311`, `cp312`, `cp313`, `cp314` (20 to 28 MB each, bytecode only, portable across Linux / Windows) |
 | `dist/manifest.json` | version, build date, supported Python versions, size and SHA-256 of each wheel |
 | `dist/SHA256SUMS` | wheel checksums (verified automatically by the installer and by `toutpanel update`) |
 | `version.json` | published version and date, minimum Python, available wheels: read by the Updates page |

@@ -44,7 +44,7 @@ param(
   [switch]$Postgres,
   [switch]$RandomPort, [switch]$Node, [string]$Master = "", [string]$Channel = "", [switch]$DryRun, [switch]$SkipSystemUpdate,
   [string]$PythonVersion = "3.12.10",
-  [string]$NginxVersion = "1.30.7",
+  [string]$NginxVersion = "1.30.9",
   [string]$MariaDBVersion = "11.4.14",
   [string]$PhpVersion = "8.5",
   [switch]$PhpFallback,
@@ -55,6 +55,11 @@ param(
 )
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$script:EditorRepoHost = 'repo.qu3ntin.com'
+$script:EditorFallbackHost = 'github.com'
+$script:EditorFallbackRawHost = 'raw.githubusercontent.com'
+$script:EditorFallbackAccount = 'qu3ntin01'
 
 $InstallerLang = ""
 
@@ -615,7 +620,7 @@ $script:Catalog = @{
     'whatif_src_upstream_fb' = 'official vendor source, the ToutPanel repository has no usable copy'
     'whatif_src_none' = 'no source available'
     'whatif_php' = 'PHP {0}: installed by the panel (toutpanel php install), which receives the repository setting through TOUTPANEL_PKG_REPO; official source windows.php.net otherwise.'
-    'h_pkg_repo_win' = 'ToutPanel package repository, tried first for Python, Nginx, MariaDB and the Visual C++ runtime (default https://repo.qu3ntin.com/include/Toutpanel/Windows; variable TOUTPANEL_PKG_REPO; none: official vendor sources only)'
+    'h_pkg_repo_win' = 'ToutPanel package repository, tried first for Python, Nginx, MariaDB and the Visual C++ runtime (default https://{{repo_host}}/include/Toutpanel/Windows; variable TOUTPANEL_PKG_REPO; none: official vendor sources only)'
     'h_whatif_win' = 'simulation: nothing is installed or modified (no administrator rights needed); shows where each item would come from'
     'asset_base_invalid' = 'TOUTPANEL_PKG_REPO must be an https:// address (or "none"): ignored, official sources only.'
     'asset_manifest_absent' = 'ToutPanel dependency repository: no manifest published yet ({0}). Official sources are used.'
@@ -1276,7 +1281,7 @@ $script:Catalog = @{
     'whatif_src_upstream_fb' = 'source officielle de l''\u00e9diteur, le d\u00e9p\u00f4t ToutPanel n''a pas de copie utilisable'
     'whatif_src_none' = 'aucune source disponible'
     'whatif_php' = 'PHP {0} : install\u00e9 par le panel (toutpanel php install), qui re\u00e7oit le r\u00e9glage du d\u00e9p\u00f4t par TOUTPANEL_PKG_REPO ; sinon source officielle windows.php.net.'
-    'h_pkg_repo_win' = 'd\u00e9p\u00f4t de d\u00e9pendances ToutPanel, essay\u00e9 en premier pour Python, Nginx, MariaDB et le runtime Visual C++ (d\u00e9faut https://repo.qu3ntin.com/include/Toutpanel/Windows ; variable TOUTPANEL_PKG_REPO ; none : sources officielles des \u00e9diteurs seules)'
+    'h_pkg_repo_win' = 'd\u00e9p\u00f4t de d\u00e9pendances ToutPanel, essay\u00e9 en premier pour Python, Nginx, MariaDB et le runtime Visual C++ (d\u00e9faut https://{{repo_host}}/include/Toutpanel/Windows ; variable TOUTPANEL_PKG_REPO ; none : sources officielles des \u00e9diteurs seules)'
     'h_whatif_win' = 'simulation : rien n''est install\u00e9 ni modifi\u00e9 (aucun droit administrateur requis) ; affiche d''o\u00f9 viendrait chaque \u00e9l\u00e9ment'
     'asset_base_invalid' = 'TOUTPANEL_PKG_REPO doit \u00eatre une adresse https:// (ou \u00ab none \u00bb) : ignor\u00e9e, sources officielles seules.'
     'asset_manifest_absent' = 'D\u00e9p\u00f4t de d\u00e9pendances ToutPanel : aucun manifeste publi\u00e9 pour l''instant ({0}). Les sources officielles sont utilis\u00e9es.'
@@ -1937,7 +1942,7 @@ $script:Catalog = @{
     'whatif_src_upstream_fb' = 'offizielle Herstellerquelle, das ToutPanel-Depot hat keine nutzbare Kopie'
     'whatif_src_none' = 'keine Quelle verf\u00fcgbar'
     'whatif_php' = 'PHP {0}: vom Panel installiert (toutpanel php install), das die Depot-Einstellung \u00fcber TOUTPANEL_PKG_REPO erh\u00e4lt; sonst offizielle Quelle windows.php.net.'
-    'h_pkg_repo_win' = 'ToutPanel-Paketdepot, zuerst genutzt f\u00fcr Python, Nginx, MariaDB und die Visual-C++-Laufzeit (Standard https://repo.qu3ntin.com/include/Toutpanel/Windows; Variable TOUTPANEL_PKG_REPO; none: nur offizielle Herstellerquellen)'
+    'h_pkg_repo_win' = 'ToutPanel-Paketdepot, zuerst genutzt f\u00fcr Python, Nginx, MariaDB und die Visual-C++-Laufzeit (Standard https://{{repo_host}}/include/Toutpanel/Windows; Variable TOUTPANEL_PKG_REPO; none: nur offizielle Herstellerquellen)'
     'h_whatif_win' = 'Simulation: nichts wird installiert oder ge\u00e4ndert (keine Administratorrechte n\u00f6tig); zeigt, woher jedes Element k\u00e4me'
     'asset_base_invalid' = 'TOUTPANEL_PKG_REPO muss eine https://-Adresse (oder "none") sein: ignoriert, nur offizielle Quellen.'
     'asset_manifest_absent' = 'ToutPanel-Abh\u00e4ngigkeitsdepot: noch kein Manifest ver\u00f6ffentlicht ({0}). Offizielle Quellen werden verwendet.'
@@ -2598,7 +2603,7 @@ $script:Catalog = @{
     'whatif_src_upstream_fb' = 'fuente oficial del fabricante, el repositorio de ToutPanel no tiene una copia utilizable'
     'whatif_src_none' = 'ninguna fuente disponible'
     'whatif_php' = 'PHP {0}: instalado por el panel (toutpanel php install), que recibe el ajuste del repositorio mediante TOUTPANEL_PKG_REPO; si no, fuente oficial windows.php.net.'
-    'h_pkg_repo_win' = 'repositorio de paquetes de ToutPanel, probado primero para Python, Nginx, MariaDB y el runtime de Visual C++ (por defecto https://repo.qu3ntin.com/include/Toutpanel/Windows; variable TOUTPANEL_PKG_REPO; none: solo fuentes oficiales de los fabricantes)'
+    'h_pkg_repo_win' = 'repositorio de paquetes de ToutPanel, probado primero para Python, Nginx, MariaDB y el runtime de Visual C++ (por defecto https://{{repo_host}}/include/Toutpanel/Windows; variable TOUTPANEL_PKG_REPO; none: solo fuentes oficiales de los fabricantes)'
     'h_whatif_win' = 'simulaci\u00f3n: no se instala ni modifica nada (sin derechos de administrador); muestra de d\u00f3nde vendr\u00eda cada elemento'
     'asset_base_invalid' = 'TOUTPANEL_PKG_REPO debe ser una direcci\u00f3n https:// (o "none"): se ignora, solo fuentes oficiales.'
     'asset_manifest_absent' = 'Repositorio de dependencias de ToutPanel: a\u00fan no hay manifiesto publicado ({0}). Se usan las fuentes oficiales.'
@@ -3259,7 +3264,7 @@ $script:Catalog = @{
     'whatif_src_upstream_fb' = 'fonte ufficiale del fornitore, il repository ToutPanel non ha una copia utilizzabile'
     'whatif_src_none' = 'nessuna fonte disponibile'
     'whatif_php' = 'PHP {0}: installato dal pannello (toutpanel php install), che riceve l''impostazione del repository tramite TOUTPANEL_PKG_REPO; altrimenti fonte ufficiale windows.php.net.'
-    'h_pkg_repo_win' = 'repository di pacchetti ToutPanel, provato per primo per Python, Nginx, MariaDB e il runtime di Visual C++ (predefinito https://repo.qu3ntin.com/include/Toutpanel/Windows; variabile TOUTPANEL_PKG_REPO; none: solo fonti ufficiali dei fornitori)'
+    'h_pkg_repo_win' = 'repository di pacchetti ToutPanel, provato per primo per Python, Nginx, MariaDB e il runtime di Visual C++ (predefinito https://{{repo_host}}/include/Toutpanel/Windows; variabile TOUTPANEL_PKG_REPO; none: solo fonti ufficiali dei fornitori)'
     'h_whatif_win' = 'simulazione: nulla viene installato o modificato (nessun diritto di amministratore); mostra da dove verrebbe ogni elemento'
     'asset_base_invalid' = 'TOUTPANEL_PKG_REPO deve essere un indirizzo https:// (o "none"): ignorato, solo fonti ufficiali.'
     'asset_manifest_absent' = 'Repository di dipendenze ToutPanel: nessun manifesto ancora pubblicato ({0}). Vengono usate le fonti ufficiali.'
@@ -3920,7 +3925,7 @@ $script:Catalog = @{
     'whatif_src_upstream_fb' = 'fonte oficial do fornecedor, o reposit\u00f3rio da ToutPanel n\u00e3o tem uma c\u00f3pia utiliz\u00e1vel'
     'whatif_src_none' = 'nenhuma fonte dispon\u00edvel'
     'whatif_php' = 'PHP {0}: instalado pelo painel (toutpanel php install), que recebe a configura\u00e7\u00e3o do reposit\u00f3rio por TOUTPANEL_PKG_REPO; caso contr\u00e1rio, fonte oficial windows.php.net.'
-    'h_pkg_repo_win' = 'reposit\u00f3rio de pacotes da ToutPanel, tentado primeiro para Python, Nginx, MariaDB e o runtime do Visual C++ (padr\u00e3o https://repo.qu3ntin.com/include/Toutpanel/Windows; vari\u00e1vel TOUTPANEL_PKG_REPO; none: apenas fontes oficiais dos fornecedores)'
+    'h_pkg_repo_win' = 'reposit\u00f3rio de pacotes da ToutPanel, tentado primeiro para Python, Nginx, MariaDB e o runtime do Visual C++ (padr\u00e3o https://{{repo_host}}/include/Toutpanel/Windows; vari\u00e1vel TOUTPANEL_PKG_REPO; none: apenas fontes oficiais dos fornecedores)'
     'h_whatif_win' = 'simula\u00e7\u00e3o: nada \u00e9 instalado ou modificado (sem direitos de administrador); mostra de onde viria cada item'
     'asset_base_invalid' = 'TOUTPANEL_PKG_REPO deve ser um endere\u00e7o https:// (ou "none"): ignorado, apenas fontes oficiais.'
     'asset_manifest_absent' = 'Reposit\u00f3rio de depend\u00eancias do ToutPanel: nenhum manifesto publicado ainda ({0}). As fontes oficiais s\u00e3o usadas.'
@@ -4581,7 +4586,7 @@ $script:Catalog = @{
     'whatif_src_upstream_fb' = 'offici\u00eble bron van de leverancier, de ToutPanel-repository heeft geen bruikbare kopie'
     'whatif_src_none' = 'geen bron beschikbaar'
     'whatif_php' = 'PHP {0}: ge\u00efnstalleerd door het paneel (toutpanel php install), dat de repository-instelling via TOUTPANEL_PKG_REPO ontvangt; anders offici\u00eble bron windows.php.net.'
-    'h_pkg_repo_win' = 'ToutPanel-pakketrepository, eerst geprobeerd voor Python, Nginx, MariaDB en de Visual C++-runtime (standaard https://repo.qu3ntin.com/include/Toutpanel/Windows; variabele TOUTPANEL_PKG_REPO; none: alleen offici\u00eble bronnen van de leveranciers)'
+    'h_pkg_repo_win' = 'ToutPanel-pakketrepository, eerst geprobeerd voor Python, Nginx, MariaDB en de Visual C++-runtime (standaard https://{{repo_host}}/include/Toutpanel/Windows; variabele TOUTPANEL_PKG_REPO; none: alleen offici\u00eble bronnen van de leveranciers)'
     'h_whatif_win' = 'simulatie: er wordt niets ge\u00efnstalleerd of gewijzigd (geen beheerdersrechten nodig); toont waar elk item vandaan zou komen'
     'asset_base_invalid' = 'TOUTPANEL_PKG_REPO moet een https://-adres (of "none") zijn: genegeerd, alleen offici\u00eble bronnen.'
     'asset_manifest_absent' = 'ToutPanel-afhankelijkhedenrepository: nog geen manifest gepubliceerd ({0}). Offici\u00eble bronnen worden gebruikt.'
@@ -5242,7 +5247,7 @@ $script:Catalog = @{
     'whatif_src_upstream_fb' = '\u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f, \u0432 \u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u0438\u0438 ToutPanel \u043d\u0435\u0442 \u043f\u0440\u0438\u0433\u043e\u0434\u043d\u043e\u0439 \u043a\u043e\u043f\u0438\u0438'
     'whatif_src_none' = '\u043d\u0435\u0442 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0433\u043e \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430'
     'whatif_php' = 'PHP {0}: \u0443\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0435\u0442\u0441\u044f \u043f\u0430\u043d\u0435\u043b\u044c\u044e (toutpanel php install), \u043a\u043e\u0442\u043e\u0440\u0430\u044f \u043f\u043e\u043b\u0443\u0447\u0430\u0435\u0442 \u043d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0443 \u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u0438\u044f \u0447\u0435\u0440\u0435\u0437 TOUTPANEL_PKG_REPO; \u0438\u043d\u0430\u0447\u0435 \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0439 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a windows.php.net.'
-    'h_pkg_repo_win' = '\u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u0438\u0439 \u043f\u0430\u043a\u0435\u0442\u043e\u0432 ToutPanel, \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f \u043f\u0435\u0440\u0432\u044b\u043c \u0434\u043b\u044f Python, Nginx, MariaDB \u0438 \u0441\u0440\u0435\u0434\u044b \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f Visual C++ (\u043f\u043e \u0443\u043c\u043e\u043b\u0447\u0430\u043d\u0438\u044e https://repo.qu3ntin.com/include/Toutpanel/Windows; \u043f\u0435\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f TOUTPANEL_PKG_REPO; none: \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438 \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u0435\u0439)'
+    'h_pkg_repo_win' = '\u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u0438\u0439 \u043f\u0430\u043a\u0435\u0442\u043e\u0432 ToutPanel, \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0441\u044f \u043f\u0435\u0440\u0432\u044b\u043c \u0434\u043b\u044f Python, Nginx, MariaDB \u0438 \u0441\u0440\u0435\u0434\u044b \u0432\u044b\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u044f Visual C++ (\u043f\u043e \u0443\u043c\u043e\u043b\u0447\u0430\u043d\u0438\u044e https://{{repo_host}}/include/Toutpanel/Windows; \u043f\u0435\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f TOUTPANEL_PKG_REPO; none: \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438 \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u0435\u0439)'
     'h_whatif_win' = '\u0438\u043c\u0438\u0442\u0430\u0446\u0438\u044f: \u043d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u0443\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0435\u0442\u0441\u044f \u0438 \u043d\u0435 \u0438\u0437\u043c\u0435\u043d\u044f\u0435\u0442\u0441\u044f (\u043f\u0440\u0430\u0432\u0430 \u0430\u0434\u043c\u0438\u043d\u0438\u0441\u0442\u0440\u0430\u0442\u043e\u0440\u0430 \u043d\u0435 \u043d\u0443\u0436\u043d\u044b); \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442, \u043e\u0442\u043a\u0443\u0434\u0430 \u0431\u044b\u043b \u0431\u044b \u043f\u043e\u043b\u0443\u0447\u0435\u043d \u043a\u0430\u0436\u0434\u044b\u0439 \u044d\u043b\u0435\u043c\u0435\u043d\u0442'
     'asset_base_invalid' = 'TOUTPANEL_PKG_REPO \u0434\u043e\u043b\u0436\u0435\u043d \u0431\u044b\u0442\u044c \u0430\u0434\u0440\u0435\u0441\u043e\u043c https:// (\u0438\u043b\u0438 "none"): \u0438\u0433\u043d\u043e\u0440\u0438\u0440\u0443\u0435\u0442\u0441\u044f, \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438.'
     'asset_manifest_absent' = '\u0420\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u0438\u0439 \u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0441\u0442\u0435\u0439 ToutPanel: \u043c\u0430\u043d\u0438\u0444\u0435\u0441\u0442 \u0435\u0449\u0451 \u043d\u0435 \u043e\u043f\u0443\u0431\u043b\u0438\u043a\u043e\u0432\u0430\u043d ({0}). \u0418\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u044e\u0442\u0441\u044f \u043e\u0444\u0438\u0446\u0438\u0430\u043b\u044c\u043d\u044b\u0435 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438.'
@@ -5903,7 +5908,7 @@ $script:Catalog = @{
     'whatif_src_upstream_fb' = '\u5382\u5546\u5b98\u65b9\u6765\u6e90\uff0cToutPanel \u4ed3\u5e93\u6ca1\u6709\u53ef\u7528\u526f\u672c'
     'whatif_src_none' = '\u6ca1\u6709\u53ef\u7528\u6765\u6e90'
     'whatif_php' = 'PHP {0}\uff1a\u7531\u9762\u677f\u5b89\u88c5\uff08toutpanel php install\uff09\uff0c\u9762\u677f\u901a\u8fc7 TOUTPANEL_PKG_REPO \u63a5\u6536\u4ed3\u5e93\u8bbe\u7f6e\uff1b\u5426\u5219\u4f7f\u7528\u5b98\u65b9\u6765\u6e90 windows.php.net\u3002'
-    'h_pkg_repo_win' = 'ToutPanel \u8f6f\u4ef6\u5305\u4ed3\u5e93\uff0cPython\u3001Nginx\u3001MariaDB \u548c Visual C++ \u8fd0\u884c\u5e93\u4f18\u5148\u4ece\u6b64\u83b7\u53d6\uff08\u9ed8\u8ba4 https://repo.qu3ntin.com/include/Toutpanel/Windows\uff1b\u53d8\u91cf TOUTPANEL_PKG_REPO\uff1bnone\uff1a\u4ec5\u4f7f\u7528\u5382\u5546\u5b98\u65b9\u6765\u6e90\uff09'
+    'h_pkg_repo_win' = 'ToutPanel \u8f6f\u4ef6\u5305\u4ed3\u5e93\uff0cPython\u3001Nginx\u3001MariaDB \u548c Visual C++ \u8fd0\u884c\u5e93\u4f18\u5148\u4ece\u6b64\u83b7\u53d6\uff08\u9ed8\u8ba4 https://{{repo_host}}/include/Toutpanel/Windows\uff1b\u53d8\u91cf TOUTPANEL_PKG_REPO\uff1bnone\uff1a\u4ec5\u4f7f\u7528\u5382\u5546\u5b98\u65b9\u6765\u6e90\uff09'
     'h_whatif_win' = '\u6a21\u62df\uff1a\u4e0d\u5b89\u88c5\u6216\u4fee\u6539\u4efb\u4f55\u5185\u5bb9\uff08\u65e0\u9700\u7ba1\u7406\u5458\u6743\u9650\uff09\uff1b\u663e\u793a\u5404\u9879\u5185\u5bb9\u7684\u6765\u6e90'
     'asset_base_invalid' = 'TOUTPANEL_PKG_REPO \u5fc5\u987b\u662f https:// \u5730\u5740\uff08\u6216 "none"\uff09\uff1a\u5df2\u5ffd\u7565\uff0c\u4ec5\u4f7f\u7528\u5b98\u65b9\u6765\u6e90\u3002'
     'asset_manifest_absent' = 'ToutPanel \u4f9d\u8d56\u4ed3\u5e93\uff1a\u5c1a\u672a\u53d1\u5e03\u6e05\u5355\uff08{0}\uff09\u3002\u5c06\u4f7f\u7528\u5b98\u65b9\u6765\u6e90\u3002'
@@ -6564,7 +6569,7 @@ $script:Catalog = @{
     'whatif_src_upstream_fb' = '\u0627\u0644\u0645\u0635\u062f\u0631 \u0627\u0644\u0631\u0633\u0645\u064a \u0644\u0644\u062c\u0647\u0629 \u0627\u0644\u0645\u0635\u0646\u0650\u0651\u0639\u0629\u060c \u0644\u064a\u0633 \u0644\u062f\u0649 \u0645\u0633\u062a\u0648\u062f\u0639 ToutPanel \u0646\u0633\u062e\u0629 \u0635\u0627\u0644\u062d\u0629'
     'whatif_src_none' = '\u0644\u0627 \u064a\u0648\u062c\u062f \u0645\u0635\u062f\u0631 \u0645\u062a\u0627\u062d'
     'whatif_php' = 'PHP {0}: \u062a\u062b\u0628\u0651\u062a\u0647 \u0627\u0644\u0644\u0648\u062d\u0629 (toutpanel php install) \u0648\u062a\u062a\u0644\u0642\u0649 \u0625\u0639\u062f\u0627\u062f \u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639 \u0639\u0628\u0631 TOUTPANEL_PKG_REPO\u061b \u0648\u0625\u0644\u0627 \u0641\u0627\u0644\u0645\u0635\u062f\u0631 \u0627\u0644\u0631\u0633\u0645\u064a windows.php.net.'
-    'h_pkg_repo_win' = '\u0645\u0633\u062a\u0648\u062f\u0639 \u062d\u0632\u0645 ToutPanel\u060c \u064a\u064f\u062c\u0631\u064e\u0651\u0628 \u0623\u0648\u0644\u064b\u0627 \u0644\u0640 Python \u0648Nginx \u0648MariaDB \u0648\u0645\u0643\u062a\u0628\u0629 \u062a\u0634\u063a\u064a\u0644 Visual C++ (\u0627\u0644\u0627\u0641\u062a\u0631\u0627\u0636\u064a https://repo.qu3ntin.com/include/Toutpanel/Windows\u061b \u0627\u0644\u0645\u062a\u063a\u064a\u0631 TOUTPANEL_PKG_REPO\u061b none: \u0627\u0644\u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u0631\u0633\u0645\u064a\u0629 \u0644\u0644\u062c\u0647\u0627\u062a \u0627\u0644\u0645\u0635\u0646\u0650\u0651\u0639\u0629 \u0641\u0642\u0637)'
+    'h_pkg_repo_win' = '\u0645\u0633\u062a\u0648\u062f\u0639 \u062d\u0632\u0645 ToutPanel\u060c \u064a\u064f\u062c\u0631\u064e\u0651\u0628 \u0623\u0648\u0644\u064b\u0627 \u0644\u0640 Python \u0648Nginx \u0648MariaDB \u0648\u0645\u0643\u062a\u0628\u0629 \u062a\u0634\u063a\u064a\u0644 Visual C++ (\u0627\u0644\u0627\u0641\u062a\u0631\u0627\u0636\u064a https://{{repo_host}}/include/Toutpanel/Windows\u061b \u0627\u0644\u0645\u062a\u063a\u064a\u0631 TOUTPANEL_PKG_REPO\u061b none: \u0627\u0644\u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u0631\u0633\u0645\u064a\u0629 \u0644\u0644\u062c\u0647\u0627\u062a \u0627\u0644\u0645\u0635\u0646\u0650\u0651\u0639\u0629 \u0641\u0642\u0637)'
     'h_whatif_win' = '\u0645\u062d\u0627\u0643\u0627\u0629: \u0644\u0627 \u064a\u062a\u0645 \u062a\u062b\u0628\u064a\u062a \u0623\u0648 \u062a\u0639\u062f\u064a\u0644 \u0623\u064a \u0634\u064a\u0621 (\u0644\u0627 \u062d\u0627\u062c\u0629 \u0644\u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0627\u0644\u0645\u0633\u0624\u0648\u0644)\u061b \u062a\u064f\u0638\u0647\u0631 \u0645\u0635\u062f\u0631 \u0643\u0644 \u0639\u0646\u0635\u0631'
     'asset_base_invalid' = '\u064a\u062c\u0628 \u0623\u0646 \u064a\u0643\u0648\u0646 TOUTPANEL_PKG_REPO \u0639\u0646\u0648\u0627\u0646 https:// (\u0623\u0648 "none"): \u062a\u0645 \u062a\u062c\u0627\u0647\u0644\u0647\u060c \u0627\u0644\u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u0631\u0633\u0645\u064a\u0629 \u0641\u0642\u0637.'
     'asset_manifest_absent' = '\u0645\u0633\u062a\u0648\u062f\u0639 \u062a\u0628\u0639\u064a\u0627\u062a ToutPanel: \u0644\u0645 \u064a\u064f\u0646\u0634\u0631 \u0623\u064a \u0628\u064a\u0627\u0646 \u0628\u0639\u062f ({0}). \u062a\u064f\u0633\u062a\u062e\u062f\u0645 \u0627\u0644\u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u0631\u0633\u0645\u064a\u0629.'
@@ -6676,7 +6681,7 @@ function M([string]$Key) {
   if ($c -and $c.ContainsKey($Key)) { $s = $c[$Key] }
   elseif ($script:Catalog['en'].ContainsKey($Key)) { $s = $script:Catalog['en'][$Key] }
   else { return $Key }
-  return ([regex]::Unescape($s) -f [object[]]$args)
+  return (([regex]::Unescape($s) -f [object[]]$args).Replace('{repo_host}', $script:EditorRepoHost))
 }
 
 $SupportedLangs = @('en', 'fr', 'de', 'es', 'it', 'pt', 'nl', 'ru', 'zh', 'ar')
@@ -6764,7 +6769,7 @@ function MW([string]$Key) {
 
 if ($LangBad) { Warn (M 'lang_unknown' $LangBad ($SupportedLangs -join ' ')) }
 
-$script:PkgRepoDefault = "https://repo.qu3ntin.com/include/Toutpanel/Windows"
+$script:PkgRepoDefault = "https://$($script:EditorRepoHost)/include/Toutpanel/Windows"
 $script:PkgRepoBase = $script:PkgRepoDefault
 $script:PkgRepoFingerprint = "2BE27EE7D03EF629F5B244138E97E154EF68F474"
 $script:PkgManifest = $null
@@ -7104,10 +7109,10 @@ function Get-UpstreamUrl([string]$Name, [string]$Version) {
 if (-not $Version -and $env:TOUTPANEL_VERSION) { $Version = $env:TOUTPANEL_VERSION }
 if (-not $ListVersions -and $env:TOUTPANEL_LIST_VERSIONS) { $ListVersions = $true }
 function ConvertTo-RepoUrl([string]$u) { return ($u.Trim().TrimEnd("/") -replace "\.git$", "") }
-$script:RepoDefault = "https://repo.qu3ntin.com/toutpanel/toutpanel"
+$script:RepoDefault = "https://$($script:EditorRepoHost)/toutpanel/toutpanel"
 $script:RepoUrl = if ($env:TOUTPANEL_REPO) { ConvertTo-RepoUrl $env:TOUTPANEL_REPO } else { $script:RepoDefault }
 $script:RepoPrimary = $script:RepoUrl
-$script:RepoFallback = if ($env:TOUTPANEL_REPO_FALLBACK) { ConvertTo-RepoUrl $env:TOUTPANEL_REPO_FALLBACK } elseif ($script:RepoUrl -eq $script:RepoDefault) { "https://github.com/qu3ntin01/toutpanel" } else { "" }
+$script:RepoFallback = if ($env:TOUTPANEL_REPO_FALLBACK) { ConvertTo-RepoUrl $env:TOUTPANEL_REPO_FALLBACK } elseif ($script:RepoUrl -eq $script:RepoDefault) { "https://$($script:EditorFallbackHost)/$($script:EditorFallbackAccount)/toutpanel" } else { "" }
 if ($script:RepoFallback -eq "none" -or $script:RepoFallback -eq $script:RepoPrimary) { $script:RepoFallback = "" }
 $script:NormVersion = ""
 $script:Resolved = $null
@@ -7304,8 +7309,8 @@ function Show-Usage {
   Write-Host "ToutPanel - install.ps1"
   Write-Host ""
   Write-Host (M 'usage_title')
-  Write-Host "  iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | iex"
-  Write-Host "  `$env:TOUTPANEL_LANG = 'fr'; iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | iex"
+  Write-Host "  iwr -useb https://$($script:EditorRepoHost)/toutpanel/toutpanel/-/raw/main/install.ps1 | iex"
+  Write-Host "  `$env:TOUTPANEL_LANG = 'fr'; iwr -useb https://$($script:EditorRepoHost)/toutpanel/toutpanel/-/raw/main/install.ps1 | iex"
   Write-Host "  .\install.ps1 [options]"
   Write-Host ""
   Write-Host (M 'options_title')
@@ -7743,7 +7748,7 @@ function Banner {
     Write-Host $line -ForegroundColor $(if ($i -lt 3) { "Blue" } else { "Cyan" }); $i++
   }
   Write-Host ("  " + (M 'tagline')) -ForegroundColor White
-  Write-Host ("  https://toutpanel.com " + [char]0x00B7 + " https://repo.qu3ntin.com/toutpanel/toutpanel") -ForegroundColor DarkGray
+  Write-Host ("  https://toutpanel.com " + [char]0x00B7 + " https://" + $script:EditorRepoHost + "/toutpanel/toutpanel") -ForegroundColor DarkGray
   Write-Host ("  " + (M 'lang_line' (M 'lang_name') (M "lang_src_$($script:LangSrc)") '-Lang')) -ForegroundColor DarkGray
   Write-Host ("  " + (M 'license_notice' 'https://toutpanel.com/licence.php')) -ForegroundColor DarkGray
   Write-Host ""
@@ -8026,9 +8031,16 @@ if (-not $Source) {
 if (-not (Test-Path "$PanelHome\venv\Scripts\python.exe")) { & cmd /c "$py -m venv `"$PanelHome\venv`"" }
 $venvPy = "$PanelHome\venv\Scripts\python.exe"
 & $venvPy -m pip install --quiet --upgrade pip wheel
+$pipConstraint = @()
+$pyNum = (& $venvPy -c "import sys;print('%d%d' % sys.version_info[:2])" 2>$null)
+if ($pyNum) {
+  foreach ($c in @((Join-Path $Source "dist\constraints\py$($pyNum.Trim()).txt"), (Join-Path $Source "constraints\py$($pyNum.Trim()).txt"))) {
+    if (Test-Path $c) { $pipConstraint = @('-c', $c); break }
+  }
+}
 if (Test-Path (Join-Path $Source "pyproject.toml")) {
   Log (M 'installing_source' $Source)
-  & $venvPy -m pip install --quiet --upgrade "$Source"
+  & $venvPy -m pip install --quiet --upgrade @pipConstraint "$Source"
   if ($LASTEXITCODE -ne 0) { Write-Error (M 'pip_failed' $LASTEXITCODE); exit 1 }
 } elseif (Test-Path (Join-Path $Source "dist")) {
   $pyTag = (& $venvPy -c "import sys;print('cp%d%d' % sys.version_info[:2])").Trim()
@@ -8046,7 +8058,7 @@ if (Test-Path (Join-Path $Source "pyproject.toml")) {
     if ($expected -and $expected.ToLower() -ne $actual) { Write-Error (M 'checksum_bad' $wheel.Name); exit 1 }
   }
   Log (M 'installing_wheel' $wheel.Name $pyVer)
-  & $venvPy -m pip install --quiet --upgrade $wheel.FullName
+  & $venvPy -m pip install --quiet --upgrade @pipConstraint $wheel.FullName
   if ($LASTEXITCODE -ne 0) { Write-Error (M 'pip_failed' $LASTEXITCODE); exit 1 }
   & $venvPy -m pip install --quiet --upgrade --no-deps --force-reinstall $wheel.FullName
   if ($LASTEXITCODE -ne 0) { Write-Error (M 'pip_reinstall_failed' $LASTEXITCODE); exit 1 }

@@ -6,7 +6,7 @@
 
 Nginx · Apache · Caddy · OpenLiteSpeed · LiteSpeed Enterprise · IIS · PHP 5.6 → 8.5 · MariaDB · MySQL · PostgreSQL · MongoDB · Postfix / Dovecot · BIND / PowerDNS / Knot · Let's Encrypt · WAF / ToutWAF · firewall · Docker · multi-tenant · multi-server
 
-![Versie](https://img.shields.io/badge/version-0.9.10-2b5fd9?style=flat-square)
+![Versie](https://img.shields.io/badge/version-0.9.12-2b5fd9?style=flat-square)
 ![Kanaal](https://img.shields.io/badge/canal-stable-16a34a?style=flat-square)
 ![Systemen](https://img.shields.io/badge/syst%C3%A8mes-Linux%20%7C%20Windows-0f172a?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.9%20%E2%86%92%203.14-3776ab?style=flat-square)
@@ -17,7 +17,7 @@ Nginx · Apache · Caddy · OpenLiteSpeed · LiteSpeed Enterprise · IIS · PHP 
 
 [Installeren](#volledige-installatie) · [Nieuw in 0.5](#nieuw-in-05) · [Functies](#functies) · [Wat is getest](#wat-echt-getest-gesimuleerd-of-niet-getest-is) · [CMS](#cms) · [Schermafbeeldingen](#schermafbeeldingen) · [Thema's](#themas) · [Edities](#edities) · [Architectuur](#architectuur) · [Eerste start](#eerste-start) · [Probleemoplossing](#probleemoplossing) · [Bekende beperkingen](#bekende-beperkingen)
 
-**Version 0.9.10** · kanaal **stabiel** · 2026-12-13
+**Version 0.9.12** · kanaal **stabiel** · 2026-12-18
 
 </div>
 
@@ -29,7 +29,7 @@ Nginx · Apache · Caddy · OpenLiteSpeed · LiteSpeed Enterprise · IIS · PHP 
 
 ToutPanel verandert een vers geïnstalleerde server in een **complete webhostingplatform**, bediend vanuit de browser. Eén opdracht installeert het paneel en de bijbehorende service; de stack (bijvoorbeeld Nginx, PHP-FPM, MariaDB, Redis of Valkey, Certbot, Fail2ban, of de stack die u zelf samenstelt: profielen, versies, webserver, FTP, mail, DNS, versnellers) kiest u daarna in de configuratieassistent of met `toutpanel stack`. Vervolgens maakt u met een paar klikken uw sites, databases, mailboxen, DNS-zones en certificaten aan, zonder één configuratiebestand te bewerken.
 
-Het is bedoeld voor wie **zijn eigen sites** host (gratis Persoonlijke editie, zonder sleutel of registratie) en voor **bureaus en hostingproviders** die hosting doorverkopen: reseller- en klantaccounts, plannen en quota, facturatie, white label, multi-server en hoge beschikbaarheid (edities Professioneel en Enterprise).
+Het is bedoeld voor wie **zijn eigen sites** host (gratis Persoonlijke editie, zonder sleutel of registratie) en voor **bureaus en hostingproviders** die hosting doorverkopen: reseller- en klantaccounts, plannen en quota, facturatie, white label, multi-server en hoge beschikbaarheid (bèta) (edities Professioneel en Enterprise).
 
 Uw gegevens blijven **op uw server**: geen externe lettertypen of CDN in de interface, geen enkele aanroep naar de licentieserver zolang er geen licentie is geactiveerd.
 
@@ -76,7 +76,7 @@ Aan het einde toont het script de URL van het paneel (met de **geheime ingang**)
 
 ## Nieuw in 0.5
 
-**0.5.0** is de **stabiele** versie (branch [`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main)); ze neemt de pre-releases **0.5.0b1** (sectie **Analytics**) en **0.5.0b2** (**ToutWAF-integratie**, SSL aangestuurd vanuit ToutWAF) over en voegt de **sectie "Webserver" van ToutWAF** en **beveiligingsfixes** na een onafhankelijke review toe. Elke regel zegt wat echt is en wat niet: "nieuw in 0.5" betekent echt en getest, maar minder beproefd dan de functies van 0.4.
+**0.5.0** was de **stabiele** versie (branch [`main`](https://repo.qu3ntin.com/toutpanel/toutpanel/-/tree/main)) (vóór de huidige stabiele **0.9.11**); ze neemt de pre-releases **0.5.0b1** (sectie **Analytics**) en **0.5.0b2** (**ToutWAF-integratie**, SSL aangestuurd vanuit ToutWAF) over en voegt de **sectie "Webserver" van ToutWAF** en **beveiligingsfixes** na een onafhankelijke review toe. Elke regel zegt wat echt is en wat niet: "nieuw in 0.5" betekent echt en getest, maar minder beproefd dan de functies van 0.4.
 
 | Nieuw | Volwassenheid en voorbehouden |
 |---|---|
@@ -109,7 +109,7 @@ Aan het einde toont het script de URL van het paneel (met de **geheime ingang**)
 | **Back-ups**: AES-256-GCM-versleuteling, native incrementele back-ups, bestemmingen **rsync** en **Borg**, profiel "volledige server", gedeeltelijke back-up / strikte modus, herstelproef | rsync en Borg 1.2.8 echt getest; restic, S3, B2 en rclone **gesimuleerd**; rsync / Borg en restic: **Pro** |
 | **Berichtenverkeer**: verzendlimiet van PHP-`mail()`, **DMARC per domein**, **BIMI**, **DANE**, MTA-STS / TLS-RPT, **SpamAssassin**, **SOGo**, wachtrij en CalDAV / CardDAV getest | SOGo **experimenteel** (`sogod` nooit uitgevoerd); VMC-keten van BIMI en DNSSEC-ondertekening niet geverifieerd |
 | **Migratie**: volledige **ISPConfig**-import (SSH, archief, SQL-dump), overdracht van een site of domein tussen klanten, **uitgebreide migratie van accounts tussen servers** (mail, FTP, cron, SSL, plan) | **Pro**; cPanel / Plesk / DirectAdmin getest op **nagemaakte** archieven; nooit getest op twee fysieke servers |
-| **Hoge beschikbaarheid**: zwevend IP keepalived / VRRP, gedeelde opslag NFS / GlusterFS, Dovecot-replicatie, geschiedenis per node, Zabbix-sjabloon, **uitgebreide automatische reparatie** | **Pro**; configuraties gevalideerd door de echte tools, **geen enkele failover tussen twee machines getest** |
+| **Hoge beschikbaarheid**: zwevend IP keepalived / VRRP, gedeelde opslag NFS / GlusterFS, Dovecot-replicatie, geschiedenis per node, Zabbix-sjabloon, **uitgebreide automatische reparatie** | **Pro** · **bèta**; configuraties gevalideerd door de echte tools, **geen enkele failover tussen twee machines getest** |
 | **Authenticatie**: SSO SAML / OIDC / LDAP getest tegen testproviders, WebAuthn getest met een virtuele authenticator, **verhard TLS**, **waarschuwingen bij ongebruikelijke aanmelding** aan de accounthouder | SSO: **Pro**; geen enkele productie-identiteitsprovider of fysieke sleutel getest |
 | **Diagnose** (Systeem › Diagnose): **844 controles**, **90 automatische reparaties** met voorbeeldweergave, **16 begeleide** configuratieassistenten met echte test | planning van de Diagnose: **Pro**; een deel van de controles is getest met gesimuleerde services |
 | **Servermeldingen vertaald** in alle 10 talen; **externe ToutWAF**; uitgebreide compatibiliteit met distributies; **meertalig installatieprogramma** met stackopties | stabiel; enkele dynamisch samengestelde berichten blijven in het Frans |
@@ -322,6 +322,8 @@ Het plan volgt de **20 secties** van een referentiekader voor een compleet hosti
 
 ### 15. Hoge beschikbaarheid en schaalbaarheid *(Pro)*
 
+> **Bèta**: hoge beschikbaarheid en multi-server zijn alleen in een simulator beproefd (nodes, VRRP, NFS, GlusterFS en replicatie gesimuleerd); er is geen failover tussen twee echte machines geprobeerd. Het is geen beschikbaarheidsgarantie voor productie.
+
 - **Load balancing** tussen webnodes: webgroepen (site aangemaakt op elk lid, frontend als proxysite, gewichten, standby, gezondheidscontrole en waarschuwing).
 - **Zwevend IP keepalived / VRRP**: instanties, prioriteiten, `track_script`, virtueel adres, bewaking van de houder en waarschuwing bij failover.
 - **Gedeelde opslag**: door het paneel aangemaakte **NFS**-export, client-assistent NFS / **GlusterFS** (gerepliceerd volume, verplichte bevestiging), **CephFS** (alleen mounten); periodieke rsync- of realtime lsyncd-**bestandssynchronisatie**.
@@ -353,6 +355,8 @@ Het plan volgt de **20 secties** van een referentiekader voor een compleet hosti
 <a id="section-18"></a>
 
 ### 18. Commercieel, facturatie en doorverkoop *(Pro)*
+
+> **Bèta**: betalingen via Stripe en PayPal (nooit tegen de echte diensten geprobeerd, geen echte betaling) en de modules WHMCS, Blesta en HostBill (simulator of nepklassen, nooit in de echte software). De native facturatie (facturen, btw, herinneringen) is getest.
 
 - **Native facturatie**: plannen, facturen (btw, pro rata, nummering, herinneringen, PDF), betalingen via **Stripe, PayPal, overschrijving**, onbetaalde facturen en **automatische opschorting**, **gebruiksrapporten** en verbruiksgebaseerde facturatie (CSV, overschrijdingsregels op de factuur).
 - **Automatische provisioning bij bestelling** (`POST /api/billing/provision` en ondertekende bestelwebhook): account, site, DNS-zone, maildomein en database in één bewerking; rechtstreekse aanmelding (SSO) vanuit het klantenportaal.
@@ -545,11 +549,14 @@ Het thema, de modus, de **hoofdkleur** en de **dichtheid** worden ook al in de *
 
 Het programma is voor alle edities hetzelfde: een **licentiesleutel** activeert de geavanceerde functies op een bepaalde server. Een nieuwe installatie werkt in de Persoonlijke editie, zonder registratie of internetverbinding.
 
-| Editie | Prijs | Sleutel | Voor wie |
+| Aanbod (sinds 1 november 2026) | Prijs | Sleutel | Capaciteit |
 |---|---|---|---|
-| **Persoonlijk** | gratis, zonder tijdslimiet | geen | persoonlijk gebruik: uw eigen sites, **maximaal 3** |
-| **Professioneel** | betaald | verplicht | hostingproviders, bureaus, zakelijk gebruik: alles inbegrepen, onbeperkt aantal sites (of volgens het licentieplan) |
-| **Enterprise** | betaald | verplicht | Professioneel + onbeperkt multi-server + prioritaire support |
+| **Free** | gratis, zonder tijdslimiet | geen | 3 sites, 1 server; zakelijk gebruik toegestaan |
+| **Free+** | gratis | account + gratis sleutel | 5 sites, 1 server |
+| **Essentiel / Pro / Agency** | betaald (prijzen excl. btw op [toutpanel.com/tarifs](https://toutpanel.com/tarifs)) | verplicht | 20 sites / onbeperkt / onbeperkt en 5 servers; **dezelfde premiumfuncties** |
+| **Enterprise** | op offerte | verplicht | limieten en support volgens contract |
+
+Prijzen, quota en voorwaarden van elk aanbod zijn die op [toutpanel.com/tarifs](https://toutpanel.com/tarifs); bij verschil geldt de website. De vroegere edities (Persoonlijk, Professioneel, Enterprise) blijven gelden met hun limieten.
 
 De Persoonlijke editie is **compleet**: sites, PHP met meerdere versies, databases, mail, DNS, SSL, ingebouwde WAF, lokale back-ups (**AES-256-GCM-versleuteling en incrementele back-ups inbegrepen**), monitoring, handmatige Diagnose, begeleide assistenten (stappen die een Pro-functie raken blijven voorbehouden), klantaccounts en subgebruikers, WebAuthn, AVG-tools, API en CLI. Voorbehouden aan de betaalde edities zijn:
 
@@ -558,15 +565,15 @@ De Persoonlijke editie is **compleet**: sites, PHP met meerdere versies, databas
 
 | Functie | Persoonlijk | Professioneel |
 |---|---|---|
-| Sites | maximaal 5 | onbeperkt (of volgens de licentie) |
+| Sites | 3 (Free) / 5 (Free+) | onbeperkt (of volgens de licentie) |
 | Uptime-probes | 3 | onbeperkt |
 | Uitgaande webhooks | 2 | onbeperkt |
 | Keuze van de WAF-engine (ToutWAF, BunkerWeb, SafeLine) | ingebouwde WAF | ✓ |
 | ModSecurity + OWASP CRS | — | ✓ |
-| Multi-server: nodes, hoge beschikbaarheid, live migratie | — | ✓ |
+| Multi-server: nodes, hoge beschikbaarheid, live migratie | — | ✓ (bèta) |
 | Webgroepen en DNS-cluster | — | ✓ |
 | Databasereplicatie | — | ✓ |
-| Facturatie, gateways, WHMCS, provisioning | — | ✓ |
+| Facturatie, gateways, WHMCS, provisioning | — | ✓ (WHMCS, gateways: bèta) |
 | White label voor resellers | — | ✓ |
 | Aangepast domein van het paneel | — | ✓ |
 | Support (tickets) | — | ✓ |
@@ -951,7 +958,7 @@ python3 -m venv /var/toutpanel/venv
 TAG=$(python -c 'import sys;print(f"cp{sys.version_info[0]}{sys.version_info[1]}")')
 (cd /var/toutpanel/src/dist && sha256sum -c --ignore-missing SHA256SUMS)
 pip install /var/toutpanel/src/dist/toutpanel-*-$TAG-none-any.whl
-# of, voor Python 3.12: pip install dist/toutpanel-0.9.10-cp312-none-any.whl
+# of, voor Python 3.12: pip install dist/toutpanel-0.9.12-cp312-none-any.whl
 export TOUTPANEL_HOME=/var/toutpanel         # Windows: $env:TOUTPANEL_HOME="C:\toutpanel"
 toutpanel setup --username admin --password 'MijnWachtwoord' --entrance /mijn-toegang
 toutpanel run
@@ -1095,7 +1102,7 @@ Om transparant te zijn over wat minder goed gedekt is. De details per functie st
 | Bestand | Inhoud |
 |---|---|
 | `install.sh`, `install.ps1` | installatieprogramma's voor Linux en Windows |
-| `dist/toutpanel-0.9.10-cp3XY-none-any.whl` | het paneel, **één wheel per CPython-versie**: `cp39`, `cp310`, `cp311`, `cp312`, `cp313`, `cp314` (elk 20 tot 28 MB, alleen bytecode, portabel tussen Linux / Windows) |
+| `dist/toutpanel-0.9.12-cp3XY-none-any.whl` | het paneel, **één wheel per CPython-versie**: `cp39`, `cp310`, `cp311`, `cp312`, `cp313`, `cp314` (elk 20 tot 28 MB, alleen bytecode, portabel tussen Linux / Windows) |
 | `dist/manifest.json` | versie, bouwdatum, ondersteunde Python-versies, grootte en SHA-256 van elke wheel |
 | `dist/SHA256SUMS` | controlesommen van de wheels (automatisch geverifieerd door het installatieprogramma en door `toutpanel update`) |
 | `version.json` | gepubliceerde versie en datum, minimale Python, beschikbare wheels: gelezen door de pagina Updates |

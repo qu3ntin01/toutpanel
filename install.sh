@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+EDITOR_REPO_HOST="repo.qu3ntin.com"
+EDITOR_FALLBACK_HOST="github.com"
+EDITOR_FALLBACK_RAW_HOST="raw.githubusercontent.com"
+EDITOR_FALLBACK_ACCOUNT="qu3ntin01"
+
 if [ -z "${BASH_VERSION:-}" ]; then
   if [ "$(uname -s 2>/dev/null)" = "FreeBSD" ]; then
     _TP_BASH=$(command -v bash 2>/dev/null || true)
@@ -49,13 +54,14 @@ SUPPORTED_LANGS="en fr de es it pt nl ru zh ar"
 declare -A _MSG=()
 UI_LANG="en"
 _load_catalog() {
-  local line l rest k
+  local line l rest k v
   _MSG=()
   while IFS= read -r line; do
     case "$line" in "#"*|"") continue;; esac
     l="${line%%|*}"; rest="${line#*|}"; k="${rest%%|*}"
-    if [[ "$l" == "$UI_LANG" ]]; then _MSG[$k]="${rest#*|}"
-    elif [[ "$l" == "en" && -z "${_MSG[$k]+x}" ]]; then _MSG[$k]="${rest#*|}"; fi
+    v="${rest#*|}"; v="${v//\{repo_host\}/$EDITOR_REPO_HOST}"
+    if [[ "$l" == "$UI_LANG" ]]; then _MSG[$k]="$v"
+    elif [[ "$l" == "en" && -z "${_MSG[$k]+x}" ]]; then _MSG[$k]="$v"; fi
   done <<'TP_CATALOG'
 en|lang_name|English
 fr|lang_name|français
@@ -5607,16 +5613,16 @@ nl|whatif_php|PHP %s: geïnstalleerd door het paneel (toutpanel php install), da
 ru|whatif_php|PHP %s: устанавливается панелью (toutpanel php install), которая получает настройку репозитория через TOUTPANEL_PKG_REPO; иначе официальный источник windows.php.net.
 zh|whatif_php|PHP %s：由面板安装（toutpanel php install），面板通过 TOUTPANEL_PKG_REPO 接收仓库设置；否则使用官方来源 windows.php.net。
 ar|whatif_php|PHP %s: تثبّته اللوحة (toutpanel php install) وتتلقى إعداد المستودع عبر TOUTPANEL_PKG_REPO؛ وإلا فالمصدر الرسمي windows.php.net.
-en|h_pkg_repo_win|ToutPanel package repository, tried first for Python, Nginx, MariaDB and the Visual C++ runtime (default https://repo.qu3ntin.com/include/Toutpanel/Windows; variable TOUTPANEL_PKG_REPO; none: official vendor sources only)
-fr|h_pkg_repo_win|dépôt de dépendances ToutPanel, essayé en premier pour Python, Nginx, MariaDB et le runtime Visual C++ (défaut https://repo.qu3ntin.com/include/Toutpanel/Windows ; variable TOUTPANEL_PKG_REPO ; none : sources officielles des éditeurs seules)
-de|h_pkg_repo_win|ToutPanel-Paketdepot, zuerst genutzt für Python, Nginx, MariaDB und die Visual-C++-Laufzeit (Standard https://repo.qu3ntin.com/include/Toutpanel/Windows; Variable TOUTPANEL_PKG_REPO; none: nur offizielle Herstellerquellen)
-es|h_pkg_repo_win|repositorio de paquetes de ToutPanel, probado primero para Python, Nginx, MariaDB y el runtime de Visual C++ (por defecto https://repo.qu3ntin.com/include/Toutpanel/Windows; variable TOUTPANEL_PKG_REPO; none: solo fuentes oficiales de los fabricantes)
-it|h_pkg_repo_win|repository di pacchetti ToutPanel, provato per primo per Python, Nginx, MariaDB e il runtime di Visual C++ (predefinito https://repo.qu3ntin.com/include/Toutpanel/Windows; variabile TOUTPANEL_PKG_REPO; none: solo fonti ufficiali dei fornitori)
-pt|h_pkg_repo_win|repositório de pacotes da ToutPanel, tentado primeiro para Python, Nginx, MariaDB e o runtime do Visual C++ (padrão https://repo.qu3ntin.com/include/Toutpanel/Windows; variável TOUTPANEL_PKG_REPO; none: apenas fontes oficiais dos fornecedores)
-nl|h_pkg_repo_win|ToutPanel-pakketrepository, eerst geprobeerd voor Python, Nginx, MariaDB en de Visual C++-runtime (standaard https://repo.qu3ntin.com/include/Toutpanel/Windows; variabele TOUTPANEL_PKG_REPO; none: alleen officiële bronnen van de leveranciers)
-ru|h_pkg_repo_win|репозиторий пакетов ToutPanel, используется первым для Python, Nginx, MariaDB и среды выполнения Visual C++ (по умолчанию https://repo.qu3ntin.com/include/Toutpanel/Windows; переменная TOUTPANEL_PKG_REPO; none: только официальные источники производителей)
-zh|h_pkg_repo_win|ToutPanel 软件包仓库，Python、Nginx、MariaDB 和 Visual C++ 运行库优先从此获取（默认 https://repo.qu3ntin.com/include/Toutpanel/Windows；变量 TOUTPANEL_PKG_REPO；none：仅使用厂商官方来源）
-ar|h_pkg_repo_win|مستودع حزم ToutPanel، يُجرَّب أولًا لـ Python وNginx وMariaDB ومكتبة تشغيل Visual C++ (الافتراضي https://repo.qu3ntin.com/include/Toutpanel/Windows؛ المتغير TOUTPANEL_PKG_REPO؛ none: المصادر الرسمية للجهات المصنِّعة فقط)
+en|h_pkg_repo_win|ToutPanel package repository, tried first for Python, Nginx, MariaDB and the Visual C++ runtime (default https://{repo_host}/include/Toutpanel/Windows; variable TOUTPANEL_PKG_REPO; none: official vendor sources only)
+fr|h_pkg_repo_win|dépôt de dépendances ToutPanel, essayé en premier pour Python, Nginx, MariaDB et le runtime Visual C++ (défaut https://{repo_host}/include/Toutpanel/Windows ; variable TOUTPANEL_PKG_REPO ; none : sources officielles des éditeurs seules)
+de|h_pkg_repo_win|ToutPanel-Paketdepot, zuerst genutzt für Python, Nginx, MariaDB und die Visual-C++-Laufzeit (Standard https://{repo_host}/include/Toutpanel/Windows; Variable TOUTPANEL_PKG_REPO; none: nur offizielle Herstellerquellen)
+es|h_pkg_repo_win|repositorio de paquetes de ToutPanel, probado primero para Python, Nginx, MariaDB y el runtime de Visual C++ (por defecto https://{repo_host}/include/Toutpanel/Windows; variable TOUTPANEL_PKG_REPO; none: solo fuentes oficiales de los fabricantes)
+it|h_pkg_repo_win|repository di pacchetti ToutPanel, provato per primo per Python, Nginx, MariaDB e il runtime di Visual C++ (predefinito https://{repo_host}/include/Toutpanel/Windows; variabile TOUTPANEL_PKG_REPO; none: solo fonti ufficiali dei fornitori)
+pt|h_pkg_repo_win|repositório de pacotes da ToutPanel, tentado primeiro para Python, Nginx, MariaDB e o runtime do Visual C++ (padrão https://{repo_host}/include/Toutpanel/Windows; variável TOUTPANEL_PKG_REPO; none: apenas fontes oficiais dos fornecedores)
+nl|h_pkg_repo_win|ToutPanel-pakketrepository, eerst geprobeerd voor Python, Nginx, MariaDB en de Visual C++-runtime (standaard https://{repo_host}/include/Toutpanel/Windows; variabele TOUTPANEL_PKG_REPO; none: alleen officiële bronnen van de leveranciers)
+ru|h_pkg_repo_win|репозиторий пакетов ToutPanel, используется первым для Python, Nginx, MariaDB и среды выполнения Visual C++ (по умолчанию https://{repo_host}/include/Toutpanel/Windows; переменная TOUTPANEL_PKG_REPO; none: только официальные источники производителей)
+zh|h_pkg_repo_win|ToutPanel 软件包仓库，Python、Nginx、MariaDB 和 Visual C++ 运行库优先从此获取（默认 https://{repo_host}/include/Toutpanel/Windows；变量 TOUTPANEL_PKG_REPO；none：仅使用厂商官方来源）
+ar|h_pkg_repo_win|مستودع حزم ToutPanel، يُجرَّب أولًا لـ Python وNginx وMariaDB ومكتبة تشغيل Visual C++ (الافتراضي https://{repo_host}/include/Toutpanel/Windows؛ المتغير TOUTPANEL_PKG_REPO؛ none: المصادر الرسمية للجهات المصنِّعة فقط)
 en|h_whatif_win|simulation: nothing is installed or modified (no administrator rights needed); shows where each item would come from
 fr|h_whatif_win|simulation : rien n'est installé ni modifié (aucun droit administrateur requis) ; affiche d'où viendrait chaque élément
 de|h_whatif_win|Simulation: nichts wird installiert oder geändert (keine Administratorrechte nötig); zeigt, woher jedes Element käme
@@ -6698,8 +6704,8 @@ usage() {
   local o='  %-28s %s\n'
   printf 'ToutPanel — install.sh\n\n'
   say usage_title
-  printf '  curl -sSL https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.sh | sudo bash\n'
-  printf '  curl -sSL https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.sh | sudo bash -s -- --lang fr\n'
+  printf '  curl -sSL https://%s/toutpanel/toutpanel/-/raw/main/install.sh | sudo bash\n' "$EDITOR_REPO_HOST"
+  printf '  curl -sSL https://%s/toutpanel/toutpanel/-/raw/main/install.sh | sudo bash -s -- --lang fr\n' "$EDITOR_REPO_HOST"
   printf '  sudo bash install.sh [options]\n\n'
   say options_title
   printf '\n  %s\n' "$(msg hs_account)"
@@ -6895,11 +6901,11 @@ ENTRANCE=""
 SRC=""
 OFFLINE=0; OFFLINE_DIR=""; OFFLINE_DRY=0; OFFLINE_STATE=""
 DNF_OFFLINE_ARGS=(); PIP_OFFLINE_ARGS=()
-REPO_DEFAULT="https://repo.qu3ntin.com/toutpanel/toutpanel.git"
+REPO_DEFAULT="https://${EDITOR_REPO_HOST}/toutpanel/toutpanel.git"
 REPO="${TOUTPANEL_REPO:-$REPO_DEFAULT}"
 REPO_PRIMARY="$REPO"
 if [[ -n "${TOUTPANEL_REPO_FALLBACK+x}" ]]; then REPO_FALLBACK="$TOUTPANEL_REPO_FALLBACK"
-elif [[ "$REPO" == "$REPO_DEFAULT" ]]; then REPO_FALLBACK="https://github.com/qu3ntin01/toutpanel.git"
+elif [[ "$REPO" == "$REPO_DEFAULT" ]]; then REPO_FALLBACK="https://${EDITOR_FALLBACK_HOST}/${EDITOR_FALLBACK_ACCOUNT}/toutpanel.git"
 else REPO_FALLBACK=""; fi
 if [[ "$REPO_FALLBACK" == "none" || "$REPO_FALLBACK" == "$REPO" ]]; then REPO_FALLBACK=""; fi
 BRANCH="${TOUTPANEL_BRANCH:-main}"
@@ -8141,7 +8147,7 @@ build_fw_enable_args() {
 }
 _cmdline() { local out="" a; for a in "$@"; do out+="$(printf '%q' "$a") "; done; printf '%s' "${out% }"; }
 
-PKG_BASE_DEFAULT="https://repo.qu3ntin.com/include/Toutpanel/linux/-/raw/main"
+PKG_BASE_DEFAULT="https://${EDITOR_REPO_HOST}/include/Toutpanel/linux/-/raw/main"
 PKG_BASE="${TOUTPANEL_PKG_REPO:-$PKG_BASE_DEFAULT}"
 PKG_BASE_EXPLICIT=0; [[ -n "${TOUTPANEL_PKG_REPO:-}" ]] && PKG_BASE_EXPLICIT=1
 PKG_BASE="${PKG_BASE%/}"
@@ -8543,7 +8549,7 @@ banner() {
   printf "${CC}     ██║   ╚██████╔╝╚██████╔╝   ██║   ██║     ██║  ██║██║ ╚████║███████╗███████╗${C0}\n"
   printf "${CC}     ╚═╝    ╚═════╝  ╚═════╝    ╚═╝   ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═══╝╚══════╝╚══════╝${C0}\n"
   printf "${CW}  %s${C0}\n" "$(msg tagline)"
-  printf "${CD}  https://toutpanel.com · https://repo.qu3ntin.com/toutpanel/toutpanel${C0}\n"
+  printf "${CD}  https://toutpanel.com · https://${EDITOR_REPO_HOST}/toutpanel/toutpanel${C0}\n"
   printf "${CD}  %s${C0}\n" "$(msg lang_line "$(msg lang_name)" "$(msg "lang_src_$LANG_SRC")" "--lang")"
   printf "${CD}  %s${C0}\n\n" "$(msg license_notice "https://toutpanel.com/licence.php")"
 }
@@ -10002,6 +10008,13 @@ if [[ ! -x "$HOME_DIR/venv/bin/python" ]]; then
   if [[ "$FAMILY" == "freebsd" && ! -x "$HOME_DIR/venv/bin/pip" ]]; then "$HOME_DIR/venv/bin/python" -m ensurepip --default-pip >/dev/null 2>&1 || true; fi
 fi
 "$HOME_DIR/venv/bin/pip" install --quiet "${PIP_OFFLINE_ARGS[@]+"${PIP_OFFLINE_ARGS[@]}"}" --upgrade pip wheel setuptools || { [[ $OFFLINE -eq 1 ]] || exit 1; }
+PIP_CONSTRAINT_ARGS=()
+if [[ $OFFLINE -ne 1 && "$FAMILY" != "freebsd" ]]; then
+  PY_NUM=$("$HOME_DIR/venv/bin/python" -c 'import sys;print(f"{sys.version_info[0]}{sys.version_info[1]}")' 2>/dev/null || true)
+  for _c in "$SRC/dist/constraints/py$PY_NUM.txt" "$SRC/constraints/py$PY_NUM.txt"; do
+    if [[ -n "$PY_NUM" && -f "$_c" ]]; then PIP_CONSTRAINT_ARGS=(-c "$_c"); break; fi
+  done
+fi
 if [[ "$INSTALL_MODE" == "wheel" ]]; then
   PY_TAG=$("$HOME_DIR/venv/bin/python" -c 'import sys;print(f"cp{sys.version_info[0]}{sys.version_info[1]}")')
   PY_VER=$("$HOME_DIR/venv/bin/python" -c 'import sys;print(f"{sys.version_info[0]}.{sys.version_info[1]}")')
@@ -10020,7 +10033,7 @@ if [[ "$INSTALL_MODE" == "wheel" ]]; then
   if [[ "$FAMILY" == "freebsd" ]]; then
     fb_pip_panel "$WHEEL" || exit 1
   else
-  if ! "$HOME_DIR/venv/bin/pip" install --quiet "${PIP_OFFLINE_ARGS[@]+"${PIP_OFFLINE_ARGS[@]}"}" --upgrade "$WHEEL"; then
+  if ! "$HOME_DIR/venv/bin/pip" install --quiet "${PIP_OFFLINE_ARGS[@]+"${PIP_OFFLINE_ARGS[@]}"}" "${PIP_CONSTRAINT_ARGS[@]+"${PIP_CONSTRAINT_ARGS[@]}"}" --upgrade "$WHEEL"; then
     if [[ $OFFLINE -eq 1 ]]; then say offline_python_failed "$OFFLINE_DIR/python" "${OFFLINE_PYTHON:-?}"; fi
     exit 1
   fi
@@ -10028,7 +10041,7 @@ if [[ "$INSTALL_MODE" == "wheel" ]]; then
   fi
 else
   log installing_source "$SRC"
-  if [[ "$FAMILY" == "freebsd" ]]; then fb_pip_panel "$SRC" || exit 1; else "$HOME_DIR/venv/bin/pip" install --quiet --upgrade "$SRC"; fi
+  if [[ "$FAMILY" == "freebsd" ]]; then fb_pip_panel "$SRC" || exit 1; else "$HOME_DIR/venv/bin/pip" install --quiet "${PIP_CONSTRAINT_ARGS[@]+"${PIP_CONSTRAINT_ARGS[@]}"}" --upgrade "$SRC"; fi
 fi
 ln -sf "$HOME_DIR/venv/bin/toutpanel" /usr/local/bin/toutpanel
 if [[ "$FAMILY" != "freebsd" ]] && { [ ! -e /usr/bin/toutpanel ] || [ -L /usr/bin/toutpanel ]; }; then ln -sf "$HOME_DIR/venv/bin/toutpanel" /usr/bin/toutpanel 2>/dev/null || true; fi

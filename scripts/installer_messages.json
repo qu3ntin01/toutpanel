@@ -6660,16 +6660,16 @@
   "ar": "PHP %s: تثبّته اللوحة (toutpanel php install) وتتلقى إعداد المستودع عبر TOUTPANEL_PKG_REPO؛ وإلا فالمصدر الرسمي windows.php.net."
  },
  "h_pkg_repo_win": {
-  "en": "ToutPanel package repository, tried first for Python, Nginx, MariaDB and the Visual C++ runtime (default https://repo.qu3ntin.com/include/Toutpanel/Windows; variable TOUTPANEL_PKG_REPO; none: official vendor sources only)",
-  "fr": "dépôt de dépendances ToutPanel, essayé en premier pour Python, Nginx, MariaDB et le runtime Visual C++ (défaut https://repo.qu3ntin.com/include/Toutpanel/Windows ; variable TOUTPANEL_PKG_REPO ; none : sources officielles des éditeurs seules)",
-  "de": "ToutPanel-Paketdepot, zuerst genutzt für Python, Nginx, MariaDB und die Visual-C++-Laufzeit (Standard https://repo.qu3ntin.com/include/Toutpanel/Windows; Variable TOUTPANEL_PKG_REPO; none: nur offizielle Herstellerquellen)",
-  "es": "repositorio de paquetes de ToutPanel, probado primero para Python, Nginx, MariaDB y el runtime de Visual C++ (por defecto https://repo.qu3ntin.com/include/Toutpanel/Windows; variable TOUTPANEL_PKG_REPO; none: solo fuentes oficiales de los fabricantes)",
-  "it": "repository di pacchetti ToutPanel, provato per primo per Python, Nginx, MariaDB e il runtime di Visual C++ (predefinito https://repo.qu3ntin.com/include/Toutpanel/Windows; variabile TOUTPANEL_PKG_REPO; none: solo fonti ufficiali dei fornitori)",
-  "pt": "repositório de pacotes da ToutPanel, tentado primeiro para Python, Nginx, MariaDB e o runtime do Visual C++ (padrão https://repo.qu3ntin.com/include/Toutpanel/Windows; variável TOUTPANEL_PKG_REPO; none: apenas fontes oficiais dos fornecedores)",
-  "nl": "ToutPanel-pakketrepository, eerst geprobeerd voor Python, Nginx, MariaDB en de Visual C++-runtime (standaard https://repo.qu3ntin.com/include/Toutpanel/Windows; variabele TOUTPANEL_PKG_REPO; none: alleen officiële bronnen van de leveranciers)",
-  "ru": "репозиторий пакетов ToutPanel, используется первым для Python, Nginx, MariaDB и среды выполнения Visual C++ (по умолчанию https://repo.qu3ntin.com/include/Toutpanel/Windows; переменная TOUTPANEL_PKG_REPO; none: только официальные источники производителей)",
-  "zh": "ToutPanel 软件包仓库，Python、Nginx、MariaDB 和 Visual C++ 运行库优先从此获取（默认 https://repo.qu3ntin.com/include/Toutpanel/Windows；变量 TOUTPANEL_PKG_REPO；none：仅使用厂商官方来源）",
-  "ar": "مستودع حزم ToutPanel، يُجرَّب أولًا لـ Python وNginx وMariaDB ومكتبة تشغيل Visual C++ (الافتراضي https://repo.qu3ntin.com/include/Toutpanel/Windows؛ المتغير TOUTPANEL_PKG_REPO؛ none: المصادر الرسمية للجهات المصنِّعة فقط)"
+  "en": "ToutPanel package repository, tried first for Python, Nginx, MariaDB and the Visual C++ runtime (default https://{repo_host}/include/Toutpanel/Windows; variable TOUTPANEL_PKG_REPO; none: official vendor sources only)",
+  "fr": "dépôt de dépendances ToutPanel, essayé en premier pour Python, Nginx, MariaDB et le runtime Visual C++ (défaut https://{repo_host}/include/Toutpanel/Windows ; variable TOUTPANEL_PKG_REPO ; none : sources officielles des éditeurs seules)",
+  "de": "ToutPanel-Paketdepot, zuerst genutzt für Python, Nginx, MariaDB und die Visual-C++-Laufzeit (Standard https://{repo_host}/include/Toutpanel/Windows; Variable TOUTPANEL_PKG_REPO; none: nur offizielle Herstellerquellen)",
+  "es": "repositorio de paquetes de ToutPanel, probado primero para Python, Nginx, MariaDB y el runtime de Visual C++ (por defecto https://{repo_host}/include/Toutpanel/Windows; variable TOUTPANEL_PKG_REPO; none: solo fuentes oficiales de los fabricantes)",
+  "it": "repository di pacchetti ToutPanel, provato per primo per Python, Nginx, MariaDB e il runtime di Visual C++ (predefinito https://{repo_host}/include/Toutpanel/Windows; variabile TOUTPANEL_PKG_REPO; none: solo fonti ufficiali dei fornitori)",
+  "pt": "repositório de pacotes da ToutPanel, tentado primeiro para Python, Nginx, MariaDB e o runtime do Visual C++ (padrão https://{repo_host}/include/Toutpanel/Windows; variável TOUTPANEL_PKG_REPO; none: apenas fontes oficiais dos fornecedores)",
+  "nl": "ToutPanel-pakketrepository, eerst geprobeerd voor Python, Nginx, MariaDB en de Visual C++-runtime (standaard https://{repo_host}/include/Toutpanel/Windows; variabele TOUTPANEL_PKG_REPO; none: alleen officiële bronnen van de leveranciers)",
+  "ru": "репозиторий пакетов ToutPanel, используется первым для Python, Nginx, MariaDB и среды выполнения Visual C++ (по умолчанию https://{repo_host}/include/Toutpanel/Windows; переменная TOUTPANEL_PKG_REPO; none: только официальные источники производителей)",
+  "zh": "ToutPanel 软件包仓库，Python、Nginx、MariaDB 和 Visual C++ 运行库优先从此获取（默认 https://{repo_host}/include/Toutpanel/Windows；变量 TOUTPANEL_PKG_REPO；none：仅使用厂商官方来源）",
+  "ar": "مستودع حزم ToutPanel، يُجرَّب أولًا لـ Python وNginx وMariaDB ومكتبة تشغيل Visual C++ (الافتراضي https://{repo_host}/include/Toutpanel/Windows؛ المتغير TOUTPANEL_PKG_REPO؛ none: المصادر الرسمية للجهات المصنِّعة فقط)"
  },
  "h_whatif_win": {
   "en": "simulation: nothing is installed or modified (no administrator rights needed); shows where each item would come from",

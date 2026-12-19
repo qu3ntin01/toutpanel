@@ -1,0 +1,98 @@
+ToutPanel
+Copyright (c) 2026 quentin-creations.fr. Tous droits réservés / All rights reserved.
+Licence : voir LICENSE (CLUF ToutPanel, LicenseRef-ToutPanel-EULA).
+
+Composants tiers distribués avec ToutPanel / Third-party components shipped with ToutPanel
+-----------------------------------------------------------------------------------------
+- xterm.js (@xterm/xterm 5.5.0) et @xterm/addon-fit : Copyright (c) The xterm.js authors, licence MIT.
+  toutpanel/web/static/vendor/xterm.min.js, xterm.min.css, addon-fit.min.js
+- CodeMirror : licence MIT, texte complet dans toutpanel/web/static/vendor/codemirror/LICENSE.
+- IP Geolocation by DB-IP (https://db-ip.com), base « IP to Country Lite » : licence Creative Commons Attribution 4.0 (CC BY 4.0),
+  toutpanel/data/geoip/dbip-country-lite.mmdb.gz.
+
+# BEGIN dépendances Python (généré par scripts/gen_notice.py depuis constraints/ : ne pas modifier à la main)
+Dépendances Python installées par pip à côté de la roue (non incluses dans la roue) / Python dependencies installed by pip next to the wheel
+------------------------------------------------------------------------------------------------------------------------------------
+Versions exactes : constraints/py3X.txt (une liste par version de Python, 3.9 à 3.14 ; Linux et Windows). Chaque paquet reste sous sa propre licence,
+dont le texte complet est installé avec lui (dossier <paquet>.dist-info du venv du panel).
+
+- annotated-doc       0.0.5, 0.0.6, 0.0.7        MIT
+- annotated-types     0.7.0, 0.8.0               MIT
+- anyio               4.12.1, 4.16.0             MIT
+- apscheduler         3.11.3                     MIT
+- authlib             1.6.12, 1.9.11             BSD-3-Clause
+- bcrypt              5.1.0                      Apache-2.0
+- cbor2               5.9.0, 6.3.0               MIT
+- certifi             2026.11.20                 MPL-2.0
+- cffi                2.0.0, 2.1.1               MIT-0
+- click               8.1.8, 8.5.1               BSD-3-Clause
+- colorama            0.4.6                      BSD
+- cryptography        47.0.0, 51.0.1             Apache-2.0 OR BSD-3-Clause
+- dnspython           2.7.0, 2.8.0, 2.9.2        ISC
+- eval-type-backport  0.4.0                      MIT
+- exceptiongroup      1.3.2                      MIT
+- fastapi             0.128.8, 0.162.5, 0.168.0  MIT
+- greenlet            3.2.5, 3.5.6               MIT AND PSF-2.0
+- h11                 0.16.0                     MIT
+- httpcore            1.0.9                      BSD-3-Clause
+- httptools           0.9.0                      MIT
+- httpx               0.28.1, 0.29.0             BSD-3-Clause
+- idna                3.20, 3.22                 BSD-3-Clause
+- importlib-metadata  8.7.1                      Apache-2.0
+- itsdangerous        2.2.0                      BSD
+- jinja2              3.1.6                      BSD
+- joserfc             1.6.8, 1.7.7, 1.8.0        BSD-3-Clause
+- ldap3               2.9.1                      LGPL-3.0
+- markdown            3.9, 3.10.3, 3.11.4        BSD-3-Clause
+- markupsafe          3.0.4                      BSD-3-Clause
+- opentelemetry-api   1.46.1                     Apache-2.0
+- psutil              7.2.2                      BSD-3-Clause
+- psycopg             3.2.13, 3.3.10             LGPL-3.0-only
+- psycopg-binary      3.2.13, 3.3.10             LGPL-3.0-only
+- pyasn1              0.6.5                      BSD-2-Clause
+- pyasn1-modules      0.4.2                      BSD
+- pyasynchat          1.0.5                      PSF-2.0
+- pyasyncore          1.0.5                      PSF-2.0
+- pycparser           2.23, 3.11, 3.12           BSD-3-Clause
+- pydantic            2.13.5, 2.14.4             MIT
+- pydantic-core       2.46.5, 2.50.5             MIT
+- pyftpdlib           2.2.0                      MIT
+- pymysql             1.2.4                      MIT
+- pyopenssl           26.2.0, 26.5.1             Apache-2.0
+- pyotp               2.11.2, 2.12.5             MIT
+- python-dotenv       1.2.1, 1.2.4               BSD-3-Clause
+- python-multipart    0.0.20, 0.0.32, 0.0.34     Apache-2.0
+- pywin32             312                        PSF-2.0
+- pywinpty            3.0.3, 3.1.2               MIT
+- pyyaml              6.0.3, 6.0.4               MIT
+- qrcode              8.2                        BSD
+- sqlalchemy          2.0.59, 2.1.10             MIT
+- starlette           0.49.3, 1.7.0, 1.10.0      BSD-3-Clause
+- typing-extensions   4.16.0                     PSF-2.0
+- typing-inspection   0.4.2, 0.4.5               MIT
+- tzdata              2026.6                     Apache-2.0
+- tzlocal             5.3.1, 5.4.5               MIT
+- uvicorn             0.39.0, 0.54.0, 0.56.0     BSD-3-Clause
+- uvloop              0.24.0                     MIT OR Apache-2.0
+- watchfiles          1.1.1, 1.3.0               MIT
+- webauthn            2.7.1, 3.0.1               BSD-3-Clause
+- websockets          15.0.1, 16.1.1, 17.4       BSD-3-Clause
+- zipp                3.23.1                     MIT
+
+Obligations LGPL (psycopg, psycopg-binary, ldap3 : GNU LGPL v3) / LGPL obligations
+--------------------------------------------------------------------------------
+- Ces bibliothèques ne sont ni modifiées ni incluses dans la roue de ToutPanel : pip les installe à part, depuis PyPI, dans l'environnement
+  virtuel du panel (<home>/venv), et ToutPanel les importe à l'exécution (liaison dynamique au sens de la LGPL).
+- L'utilisateur peut les remplacer par toute version compatible, modifiée ou non, sans rien changer à ToutPanel :
+  <home>/venv/bin/pip install --upgrade <paquet>==<version> (ou une roue / un dossier source local), puis redémarrer le panel.
+  Les fichiers constraints/py3X.txt bornent seulement les installations et mises à jour faites par les scripts de ToutPanel ; ils
+  n'empêchent pas ce remplacement.
+- Le texte de la LGPL v3 (et de la GPL v3 à laquelle elle renvoie) est fourni avec chaque paquet (<paquet>.dist-info) et sur
+  https://www.gnu.org/licenses/lgpl-3.0.html ; les sources correspondantes : https://github.com/psycopg/psycopg et
+  https://github.com/cannatag/ldap3 (versions listées ci-dessus).
+- Les clauses du CLUF de ToutPanel qui limitent l'ingénierie inverse ne s'appliquent pas à ces bibliothèques, ni au débogage de
+  modifications que l'utilisateur leur apporte.
+# END dépendances Python
+
+Marques / Trademarks : WHMCS, Blesta, HostBill, FOSSBilling, WordPress, WooCommerce, PrestaShop, Stripe, PayPal et les autres noms cités
+appartiennent à leurs propriétaires respectifs ; ToutPanel n'est ni affilié à eux ni approuvé par eux, et ne contient aucun de leurs logiciels.
