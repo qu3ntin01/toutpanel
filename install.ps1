@@ -724,6 +724,18 @@ $script:Catalog = @{
     'restore_pass_note' = 'the one of the restored panel'
     'restore_next' = 'To do by hand: DNS to the new IP, certificates, ToutWAF link, licence, SSH keys. See: toutpanel reprise report'
     'restore_exit_note' = 'Exit code 5: the recovery is not complete.'
+    'dl_retry' = 'Download of {0} failed ({1}). New attempt in {2} s ({3} of {4}).'
+    'dl_fail' = 'Cannot download {0}: {1} (after {2} attempt(s)).'
+    'dl_hint_notfound' = 'What to do: the file is not published at this address. Check the requested version and TOUTPANEL_PKG_REPO, or retry later; the installer then tries the next source.'
+    'dl_hint_denied' = 'What to do: access refused or rate-limited (HTTP 403/429) by the server or a firewall. Wait a few minutes and retry, or allow outbound HTTPS to {0}.'
+    'dl_hint_server' = 'What to do: the server answered with an error or is overloaded. Retry in a few minutes; the installer then tries the next source.'
+    'dl_hint_net' = 'What to do: network problem (DNS, proxy, firewall or timeout). Test with: curl -I {0} ; set https_proxy if you use a proxy. The installer then tries the next source.'
+    'dl_hint_tls' = 'What to do: TLS or certificate error. Check the system date and the ca-certificates package, then test: curl -I {0}'
+    'dl_mirror' = 'Trying the backup mirror {0}.'
+    'dl_git_retry' = 'Git access to {0} failed. New attempt in {1} s ({2} of {3}).'
+    'dl_git_fail' = 'Cannot read the panel source from {0} (network, proxy or server problem). Test with: git ls-remote {1} ; then relaunch the installer, which resumes where it stopped.'
+    'pip_retry' = 'pip could not download the Python packages. New attempt in {0} s ({1} of {2}).'
+    'pip_fail' = 'pip could not download the Python packages (PyPI unreachable or blocked?). Check the network and the proxy (https_proxy), or set PIP_INDEX_URL to a mirror, then relaunch the installer.'
   }
   'fr' = @{
     'lang_name' = 'fran\u00e7ais'
@@ -1385,6 +1397,18 @@ $script:Catalog = @{
     'restore_pass_note' = 'celui du panel restaur\u00e9'
     'restore_next' = '\u00c0 faire \u00e0 la main : DNS vers la nouvelle IP, certificats, liaison ToutWAF, licence, cl\u00e9s SSH. Voir : toutpanel reprise report'
     'restore_exit_note' = 'Code de sortie 5 : la reprise n''est pas compl\u00e8te.'
+    'dl_retry' = '\u00c9chec du t\u00e9l\u00e9chargement de {0} ({1}). Nouvel essai dans {2} s ({3} sur {4}).'
+    'dl_fail' = 'Impossible de t\u00e9l\u00e9charger {0} : {1} (apr\u00e8s {2} essai(s)).'
+    'dl_hint_notfound' = '\u00c0 faire : le fichier n''est pas publi\u00e9 \u00e0 cette adresse. V\u00e9rifiez la version demand\u00e9e et TOUTPANEL_PKG_REPO, ou r\u00e9essayez plus tard ; l''installateur essaie ensuite la source suivante.'
+    'dl_hint_denied' = '\u00c0 faire : acc\u00e8s refus\u00e9 ou limit\u00e9 (HTTP 403/429) par le serveur ou un pare-feu. Patientez quelques minutes et r\u00e9essayez, ou autorisez le HTTPS sortant vers {0}.'
+    'dl_hint_server' = '\u00c0 faire : le serveur a r\u00e9pondu par une erreur ou est surcharg\u00e9. R\u00e9essayez dans quelques minutes ; l''installateur essaie ensuite la source suivante.'
+    'dl_hint_net' = '\u00c0 faire : probl\u00e8me r\u00e9seau (DNS, proxy, pare-feu ou d\u00e9lai d\u00e9pass\u00e9). Testez avec : curl -I {0} ; d\u00e9finissez https_proxy si vous utilisez un proxy. L''installateur essaie ensuite la source suivante.'
+    'dl_hint_tls' = '\u00c0 faire : erreur TLS ou de certificat. V\u00e9rifiez la date du syst\u00e8me et le paquet ca-certificates, puis testez : curl -I {0}'
+    'dl_mirror' = 'Essai du miroir de secours {0}.'
+    'dl_git_retry' = 'L''acc\u00e8s Git \u00e0 {0} a \u00e9chou\u00e9. Nouvel essai dans {1} s ({2} sur {3}).'
+    'dl_git_fail' = 'Impossible de lire les sources du panel depuis {0} (probl\u00e8me de r\u00e9seau, de proxy ou de serveur). Testez avec : git ls-remote {1} ; relancez ensuite l''installateur, qui reprend o\u00f9 il s''est arr\u00eat\u00e9.'
+    'pip_retry' = 'pip n''a pas pu t\u00e9l\u00e9charger les paquets Python. Nouvel essai dans {0} s ({1} sur {2}).'
+    'pip_fail' = 'pip n''a pas pu t\u00e9l\u00e9charger les paquets Python (PyPI injoignable ou bloqu\u00e9 ?). V\u00e9rifiez le r\u00e9seau et le proxy (https_proxy), ou d\u00e9finissez PIP_INDEX_URL vers un miroir, puis relancez l''installateur.'
   }
   'de' = @{
     'lang_name' = 'Deutsch'
@@ -2046,6 +2070,18 @@ $script:Catalog = @{
     'restore_pass_note' = 'das des wiederhergestellten Panels'
     'restore_next' = 'Von Hand zu erledigen: DNS auf die neue IP, Zertifikate, ToutWAF-Anbindung, Lizenz, SSH-Schl\u00fcssel. Siehe: toutpanel reprise report'
     'restore_exit_note' = 'Exit-Code 5: Die Wiederherstellung ist nicht vollst\u00e4ndig.'
+    'dl_retry' = 'Download von {0} fehlgeschlagen ({1}). Neuer Versuch in {2} s ({3} von {4}).'
+    'dl_fail' = '{0} kann nicht heruntergeladen werden: {1} (nach {2} Versuch(en)).'
+    'dl_hint_notfound' = 'Was zu tun ist: Die Datei ist unter dieser Adresse nicht ver\u00f6ffentlicht. Pr\u00fcfen Sie die gew\u00fcnschte Version und TOUTPANEL_PKG_REPO oder versuchen Sie es sp\u00e4ter erneut; der Installer probiert danach die n\u00e4chste Quelle.'
+    'dl_hint_denied' = 'Was zu tun ist: Zugriff vom Server oder einer Firewall verweigert bzw. begrenzt (HTTP 403/429). Warten Sie einige Minuten und versuchen Sie es erneut oder erlauben Sie ausgehendes HTTPS zu {0}.'
+    'dl_hint_server' = 'Was zu tun ist: Der Server hat mit einem Fehler geantwortet oder ist \u00fcberlastet. Versuchen Sie es in einigen Minuten erneut; der Installer probiert danach die n\u00e4chste Quelle.'
+    'dl_hint_net' = 'Was zu tun ist: Netzwerkproblem (DNS, Proxy, Firewall oder Zeit\u00fcberschreitung). Testen mit: curl -I {0} ; setzen Sie https_proxy, falls Sie einen Proxy nutzen. Der Installer probiert danach die n\u00e4chste Quelle.'
+    'dl_hint_tls' = 'Was zu tun ist: TLS- oder Zertifikatsfehler. Pr\u00fcfen Sie das Systemdatum und das Paket ca-certificates und testen Sie dann: curl -I {0}'
+    'dl_mirror' = 'Das Ausweichspiegel {0} wird versucht.'
+    'dl_git_retry' = 'Git-Zugriff auf {0} fehlgeschlagen. Neuer Versuch in {1} s ({2} von {3}).'
+    'dl_git_fail' = 'Der Panel-Quellcode kann von {0} nicht gelesen werden (Netzwerk-, Proxy- oder Serverproblem). Testen mit: git ls-remote {1} ; starten Sie danach den Installer neu, er setzt dort fort, wo er gestoppt hat.'
+    'pip_retry' = 'pip konnte die Python-Pakete nicht herunterladen. Neuer Versuch in {0} s ({1} von {2}).'
+    'pip_fail' = 'pip konnte die Python-Pakete nicht herunterladen (PyPI nicht erreichbar oder blockiert?). Pr\u00fcfen Sie Netzwerk und Proxy (https_proxy) oder setzen Sie PIP_INDEX_URL auf einen Spiegel und starten Sie den Installer neu.'
   }
   'es' = @{
     'lang_name' = 'espa\u00f1ol'
@@ -2707,6 +2743,18 @@ $script:Catalog = @{
     'restore_pass_note' = 'el del panel restaurado'
     'restore_next' = 'A hacer a mano: DNS hacia la nueva IP, certificados, enlace con ToutWAF, licencia, claves SSH. V\u00e9ase: toutpanel reprise report'
     'restore_exit_note' = 'C\u00f3digo de salida 5: la recuperaci\u00f3n no est\u00e1 completa.'
+    'dl_retry' = 'Fallo al descargar {0} ({1}). Nuevo intento en {2} s ({3} de {4}).'
+    'dl_fail' = 'No se puede descargar {0}: {1} (tras {2} intento(s)).'
+    'dl_hint_notfound' = 'Qu\u00e9 hacer: el archivo no est\u00e1 publicado en esta direcci\u00f3n. Compruebe la versi\u00f3n pedida y TOUTPANEL_PKG_REPO, o reintente m\u00e1s tarde; el instalador probar\u00e1 despu\u00e9s la fuente siguiente.'
+    'dl_hint_denied' = 'Qu\u00e9 hacer: acceso denegado o limitado (HTTP 403/429) por el servidor o un cortafuegos. Espere unos minutos y reintente, o permita HTTPS saliente hacia {0}.'
+    'dl_hint_server' = 'Qu\u00e9 hacer: el servidor respondi\u00f3 con un error o est\u00e1 sobrecargado. Reintente en unos minutos; el instalador probar\u00e1 despu\u00e9s la fuente siguiente.'
+    'dl_hint_net' = 'Qu\u00e9 hacer: problema de red (DNS, proxy, cortafuegos o tiempo agotado). Pruebe con: curl -I {0} ; defina https_proxy si usa un proxy. El instalador probar\u00e1 despu\u00e9s la fuente siguiente.'
+    'dl_hint_tls' = 'Qu\u00e9 hacer: error de TLS o de certificado. Compruebe la fecha del sistema y el paquete ca-certificates, y pruebe: curl -I {0}'
+    'dl_mirror' = 'Se prueba el espejo de respaldo {0}.'
+    'dl_git_retry' = 'Fall\u00f3 el acceso Git a {0}. Nuevo intento en {1} s ({2} de {3}).'
+    'dl_git_fail' = 'No se pueden leer las fuentes del panel desde {0} (problema de red, de proxy o de servidor). Pruebe con: git ls-remote {1} ; luego vuelva a lanzar el instalador, que contin\u00faa donde se detuvo.'
+    'pip_retry' = 'pip no pudo descargar los paquetes de Python. Nuevo intento en {0} s ({1} de {2}).'
+    'pip_fail' = 'pip no pudo descargar los paquetes de Python (\u00bfPyPI inaccesible o bloqueado?). Compruebe la red y el proxy (https_proxy), o defina PIP_INDEX_URL hacia un espejo, y vuelva a lanzar el instalador.'
   }
   'it' = @{
     'lang_name' = 'italiano'
@@ -3368,6 +3416,18 @@ $script:Catalog = @{
     'restore_pass_note' = 'quella del pannello ripristinato'
     'restore_next' = 'Da fare a mano: DNS verso il nuovo IP, certificati, collegamento a ToutWAF, licenza, chiavi SSH. Vedere: toutpanel reprise report'
     'restore_exit_note' = 'Codice di uscita 5: il ripristino non \u00e8 completo.'
+    'dl_retry' = 'Download di {0} non riuscito ({1}). Nuovo tentativo tra {2} s ({3} di {4}).'
+    'dl_fail' = 'Impossibile scaricare {0}: {1} (dopo {2} tentativo/i).'
+    'dl_hint_notfound' = 'Cosa fare: il file non \u00e8 pubblicato a questo indirizzo. Verificare la versione richiesta e TOUTPANEL_PKG_REPO, oppure riprovare pi\u00f9 tardi; l''installer prova poi la fonte successiva.'
+    'dl_hint_denied' = 'Cosa fare: accesso rifiutato o limitato (HTTP 403/429) dal server o da un firewall. Attendere qualche minuto e riprovare, oppure consentire l''HTTPS in uscita verso {0}.'
+    'dl_hint_server' = 'Cosa fare: il server ha risposto con un errore o \u00e8 sovraccarico. Riprovare tra qualche minuto; l''installer prova poi la fonte successiva.'
+    'dl_hint_net' = 'Cosa fare: problema di rete (DNS, proxy, firewall o timeout). Provare con: curl -I {0} ; impostare https_proxy se si usa un proxy. L''installer prova poi la fonte successiva.'
+    'dl_hint_tls' = 'Cosa fare: errore TLS o di certificato. Verificare la data di sistema e il pacchetto ca-certificates, poi provare: curl -I {0}'
+    'dl_mirror' = 'Provo il mirror di riserva {0}.'
+    'dl_git_retry' = 'Accesso Git a {0} non riuscito. Nuovo tentativo tra {1} s ({2} di {3}).'
+    'dl_git_fail' = 'Impossibile leggere i sorgenti del pannello da {0} (problema di rete, di proxy o di server). Provare con: git ls-remote {1} ; rilanciare poi l''installer, che riprende da dove si era fermato.'
+    'pip_retry' = 'pip non \u00e8 riuscito a scaricare i pacchetti Python. Nuovo tentativo tra {0} s ({1} di {2}).'
+    'pip_fail' = 'pip non \u00e8 riuscito a scaricare i pacchetti Python (PyPI irraggiungibile o bloccato?). Verificare rete e proxy (https_proxy), oppure impostare PIP_INDEX_URL su un mirror, quindi rilanciare l''installer.'
   }
   'pt' = @{
     'lang_name' = 'portugu\u00eas'
@@ -4029,6 +4089,18 @@ $script:Catalog = @{
     'restore_pass_note' = 'a do painel restaurado'
     'restore_next' = 'A fazer \u00e0 m\u00e3o: DNS para o novo IP, certificados, liga\u00e7\u00e3o ao ToutWAF, licen\u00e7a, chaves SSH. Ver: toutpanel reprise report'
     'restore_exit_note' = 'C\u00f3digo de sa\u00edda 5: a recupera\u00e7\u00e3o n\u00e3o est\u00e1 completa.'
+    'dl_retry' = 'Falha ao transferir {0} ({1}). Nova tentativa em {2} s ({3} de {4}).'
+    'dl_fail' = 'N\u00e3o foi poss\u00edvel transferir {0}: {1} (ap\u00f3s {2} tentativa(s)).'
+    'dl_hint_notfound' = 'O que fazer: o arquivo n\u00e3o est\u00e1 publicado neste endere\u00e7o. Verifique a vers\u00e3o pedida e TOUTPANEL_PKG_REPO, ou tente mais tarde; o instalador tenta depois a fonte seguinte.'
+    'dl_hint_denied' = 'O que fazer: acesso recusado ou limitado (HTTP 403/429) pelo servidor ou por uma firewall. Aguarde alguns minutos e tente novamente, ou permita HTTPS de sa\u00edda para {0}.'
+    'dl_hint_server' = 'O que fazer: o servidor respondeu com um erro ou est\u00e1 sobrecarregado. Tente novamente dentro de alguns minutos; o instalador tenta depois a fonte seguinte.'
+    'dl_hint_net' = 'O que fazer: problema de rede (DNS, proxy, firewall ou tempo esgotado). Teste com: curl -I {0} ; defina https_proxy se usar um proxy. O instalador tenta depois a fonte seguinte.'
+    'dl_hint_tls' = 'O que fazer: erro de TLS ou de certificado. Verifique a data do sistema e o pacote ca-certificates e teste: curl -I {0}'
+    'dl_mirror' = 'A tentar o espelho de reserva {0}.'
+    'dl_git_retry' = 'Falha no acesso Git a {0}. Nova tentativa em {1} s ({2} de {3}).'
+    'dl_git_fail' = 'N\u00e3o foi poss\u00edvel ler as fontes do painel a partir de {0} (problema de rede, de proxy ou de servidor). Teste com: git ls-remote {1} ; volte a executar o instalador, que continua onde parou.'
+    'pip_retry' = 'o pip n\u00e3o conseguiu transferir os pacotes Python. Nova tentativa em {0} s ({1} de {2}).'
+    'pip_fail' = 'o pip n\u00e3o conseguiu transferir os pacotes Python (PyPI inacess\u00edvel ou bloqueado?). Verifique a rede e o proxy (https_proxy), ou defina PIP_INDEX_URL para um espelho, e volte a executar o instalador.'
   }
   'nl' = @{
     'lang_name' = 'Nederlands'
@@ -4690,6 +4762,18 @@ $script:Catalog = @{
     'restore_pass_note' = 'dat van het herstelde paneel'
     'restore_next' = 'Handmatig te doen: DNS naar het nieuwe IP, certificaten, ToutWAF-koppeling, licentie, SSH-sleutels. Zie: toutpanel reprise report'
     'restore_exit_note' = 'Afsluitcode 5: het herstel is niet volledig.'
+    'dl_retry' = 'Downloaden van {0} mislukt ({1}). Nieuwe poging over {2} s ({3} van {4}).'
+    'dl_fail' = 'Kan {0} niet downloaden: {1} (na {2} poging(en)).'
+    'dl_hint_notfound' = 'Wat te doen: het bestand is niet gepubliceerd op dit adres. Controleer de gevraagde versie en TOUTPANEL_PKG_REPO, of probeer het later opnieuw; het installatieprogramma probeert daarna de volgende bron.'
+    'dl_hint_denied' = 'Wat te doen: toegang geweigerd of beperkt (HTTP 403/429) door de server of een firewall. Wacht enkele minuten en probeer opnieuw, of sta uitgaand HTTPS naar {0} toe.'
+    'dl_hint_server' = 'Wat te doen: de server antwoordde met een fout of is overbelast. Probeer het over enkele minuten opnieuw; het installatieprogramma probeert daarna de volgende bron.'
+    'dl_hint_net' = 'Wat te doen: netwerkprobleem (DNS, proxy, firewall of time-out). Test met: curl -I {0} ; stel https_proxy in als u een proxy gebruikt. Het installatieprogramma probeert daarna de volgende bron.'
+    'dl_hint_tls' = 'Wat te doen: TLS- of certificaatfout. Controleer de systeemdatum en het pakket ca-certificates en test dan: curl -I {0}'
+    'dl_mirror' = 'Reservespiegel {0} wordt geprobeerd.'
+    'dl_git_retry' = 'Git-toegang tot {0} mislukt. Nieuwe poging over {1} s ({2} van {3}).'
+    'dl_git_fail' = 'Kan de bronnen van het paneel niet lezen van {0} (netwerk-, proxy- of serverprobleem). Test met: git ls-remote {1} ; start het installatieprogramma daarna opnieuw, het gaat verder waar het stopte.'
+    'pip_retry' = 'pip kon de Python-pakketten niet downloaden. Nieuwe poging over {0} s ({1} van {2}).'
+    'pip_fail' = 'pip kon de Python-pakketten niet downloaden (PyPI onbereikbaar of geblokkeerd?). Controleer netwerk en proxy (https_proxy), of stel PIP_INDEX_URL in op een mirror, en start het installatieprogramma opnieuw.'
   }
   'ru' = @{
     'lang_name' = '\u0440\u0443\u0441\u0441\u043a\u0438\u0439'
@@ -5351,6 +5435,18 @@ $script:Catalog = @{
     'restore_pass_note' = '\u043f\u0430\u0440\u043e\u043b\u044c \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043d\u043e\u0439 \u043f\u0430\u043d\u0435\u043b\u0438'
     'restore_next' = '\u0412\u0440\u0443\u0447\u043d\u0443\u044e: DNS \u043d\u0430 \u043d\u043e\u0432\u044b\u0439 IP, \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u044b, \u0441\u0432\u044f\u0437\u044c \u0441 ToutWAF, \u043b\u0438\u0446\u0435\u043d\u0437\u0438\u044f, \u043a\u043b\u044e\u0447\u0438 SSH. \u0421\u043c.: toutpanel reprise report'
     'restore_exit_note' = '\u041a\u043e\u0434 \u0432\u044b\u0445\u043e\u0434\u0430 5: \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 \u043d\u0435 \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u043e \u043f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e.'
+    'dl_retry' = '\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043a\u0430\u0447\u0430\u0442\u044c {0} ({1}). \u041d\u043e\u0432\u0430\u044f \u043f\u043e\u043f\u044b\u0442\u043a\u0430 \u0447\u0435\u0440\u0435\u0437 {2} \u0441 ({3} \u0438\u0437 {4}).'
+    'dl_fail' = '\u041d\u0435 \u0443\u0434\u0430\u0451\u0442\u0441\u044f \u0441\u043a\u0430\u0447\u0430\u0442\u044c {0}: {1} (\u043f\u043e\u0441\u043b\u0435 \u043f\u043e\u043f\u044b\u0442\u043e\u043a: {2}).'
+    'dl_hint_notfound' = '\u0427\u0442\u043e \u0434\u0435\u043b\u0430\u0442\u044c: \u0444\u0430\u0439\u043b \u043d\u0435 \u043e\u043f\u0443\u0431\u043b\u0438\u043a\u043e\u0432\u0430\u043d \u043f\u043e \u044d\u0442\u043e\u043c\u0443 \u0430\u0434\u0440\u0435\u0441\u0443. \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u0437\u0430\u043f\u0440\u043e\u0448\u0435\u043d\u043d\u0443\u044e \u0432\u0435\u0440\u0441\u0438\u044e \u0438 TOUTPANEL_PKG_REPO \u0438\u043b\u0438 \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043f\u043e\u0437\u0436\u0435; \u0437\u0430\u0442\u0435\u043c \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0449\u0438\u043a \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u0435\u0442 \u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0438\u0439 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a.'
+    'dl_hint_denied' = '\u0427\u0442\u043e \u0434\u0435\u043b\u0430\u0442\u044c: \u0441\u0435\u0440\u0432\u0435\u0440 \u0438\u043b\u0438 \u043c\u0435\u0436\u0441\u0435\u0442\u0435\u0432\u043e\u0439 \u044d\u043a\u0440\u0430\u043d \u043e\u0442\u043a\u0430\u0437\u0430\u043b \u0432 \u0434\u043e\u0441\u0442\u0443\u043f\u0435 \u0438\u043b\u0438 \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0438\u043b \u0435\u0433\u043e (HTTP 403/429). \u041f\u043e\u0434\u043e\u0436\u0434\u0438\u0442\u0435 \u043d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u043c\u0438\u043d\u0443\u0442 \u0438 \u043f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u043b\u0438\u0431\u043e \u0440\u0430\u0437\u0440\u0435\u0448\u0438\u0442\u0435 \u0438\u0441\u0445\u043e\u0434\u044f\u0449\u0438\u0439 HTTPS \u043a {0}.'
+    'dl_hint_server' = '\u0427\u0442\u043e \u0434\u0435\u043b\u0430\u0442\u044c: \u0441\u0435\u0440\u0432\u0435\u0440 \u0432\u0435\u0440\u043d\u0443\u043b \u043e\u0448\u0438\u0431\u043a\u0443 \u0438\u043b\u0438 \u043f\u0435\u0440\u0435\u0433\u0440\u0443\u0436\u0435\u043d. \u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0435 \u0447\u0435\u0440\u0435\u0437 \u043d\u0435\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u043c\u0438\u043d\u0443\u0442; \u0437\u0430\u0442\u0435\u043c \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0449\u0438\u043a \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u0435\u0442 \u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0438\u0439 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a.'
+    'dl_hint_net' = '\u0427\u0442\u043e \u0434\u0435\u043b\u0430\u0442\u044c: \u043f\u0440\u043e\u0431\u043b\u0435\u043c\u0430 \u0441\u0435\u0442\u0438 (DNS, \u043f\u0440\u043e\u043a\u0441\u0438, \u043c\u0435\u0436\u0441\u0435\u0442\u0435\u0432\u043e\u0439 \u044d\u043a\u0440\u0430\u043d \u0438\u043b\u0438 \u0442\u0430\u0439\u043c-\u0430\u0443\u0442). \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435: curl -I {0} ; \u0437\u0430\u0434\u0430\u0439\u0442\u0435 https_proxy, \u0435\u0441\u043b\u0438 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u0442\u0435 \u043f\u0440\u043e\u043a\u0441\u0438. \u0417\u0430\u0442\u0435\u043c \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0449\u0438\u043a \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u0435\u0442 \u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0438\u0439 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a.'
+    'dl_hint_tls' = '\u0427\u0442\u043e \u0434\u0435\u043b\u0430\u0442\u044c: \u043e\u0448\u0438\u0431\u043a\u0430 TLS \u0438\u043b\u0438 \u0441\u0435\u0440\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u0430. \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u0441\u0438\u0441\u0442\u0435\u043c\u043d\u0443\u044e \u0434\u0430\u0442\u0443 \u0438 \u043f\u0430\u043a\u0435\u0442 ca-certificates, \u0437\u0430\u0442\u0435\u043c \u0432\u044b\u043f\u043e\u043b\u043d\u0438\u0442\u0435: curl -I {0}'
+    'dl_mirror' = '\u041f\u0440\u043e\u0431\u0443\u0435\u043c \u0440\u0435\u0437\u0435\u0440\u0432\u043d\u043e\u0435 \u0437\u0435\u0440\u043a\u0430\u043b\u043e {0}.'
+    'dl_git_retry' = '\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u0434\u043e\u0441\u0442\u0443\u043f \u043a {0} \u0447\u0435\u0440\u0435\u0437 Git. \u041d\u043e\u0432\u0430\u044f \u043f\u043e\u043f\u044b\u0442\u043a\u0430 \u0447\u0435\u0440\u0435\u0437 {1} \u0441 ({2} \u0438\u0437 {3}).'
+    'dl_git_fail' = '\u041d\u0435 \u0443\u0434\u0430\u0451\u0442\u0441\u044f \u043f\u0440\u043e\u0447\u0438\u0442\u0430\u0442\u044c \u0438\u0441\u0445\u043e\u0434\u043d\u0438\u043a\u0438 \u043f\u0430\u043d\u0435\u043b\u0438 \u0438\u0437 {0} (\u043f\u0440\u043e\u0431\u043b\u0435\u043c\u0430 \u0441\u0435\u0442\u0438, \u043f\u0440\u043e\u043a\u0441\u0438 \u0438\u043b\u0438 \u0441\u0435\u0440\u0432\u0435\u0440\u0430). \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435: git ls-remote {1} ; \u0437\u0430\u0442\u0435\u043c \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0449\u0438\u043a \u0441\u043d\u043e\u0432\u0430 \u2014 \u043e\u043d \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442 \u0441 \u043c\u0435\u0441\u0442\u0430 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0438.'
+    'pip_retry' = 'pip \u043d\u0435 \u0441\u043c\u043e\u0433 \u0441\u043a\u0430\u0447\u0430\u0442\u044c \u043f\u0430\u043a\u0435\u0442\u044b Python. \u041d\u043e\u0432\u0430\u044f \u043f\u043e\u043f\u044b\u0442\u043a\u0430 \u0447\u0435\u0440\u0435\u0437 {0} \u0441 ({1} \u0438\u0437 {2}).'
+    'pip_fail' = 'pip \u043d\u0435 \u0441\u043c\u043e\u0433 \u0441\u043a\u0430\u0447\u0430\u0442\u044c \u043f\u0430\u043a\u0435\u0442\u044b Python (PyPI \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u0435\u043d \u0438\u043b\u0438 \u0437\u0430\u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u043d?). \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u0441\u0435\u0442\u044c \u0438 \u043f\u0440\u043e\u043a\u0441\u0438 (https_proxy) \u0438\u043b\u0438 \u0437\u0430\u0434\u0430\u0439\u0442\u0435 PIP_INDEX_URL \u043d\u0430 \u0437\u0435\u0440\u043a\u0430\u043b\u043e, \u0437\u0430\u0442\u0435\u043c \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0449\u0438\u043a \u0441\u043d\u043e\u0432\u0430.'
   }
   'zh' = @{
     'lang_name' = '\u4e2d\u6587'
@@ -6012,6 +6108,18 @@ $script:Catalog = @{
     'restore_pass_note' = '\u5df2\u8fd8\u539f\u9762\u677f\u7684\u5bc6\u7801'
     'restore_next' = '\u9700\u624b\u52a8\u5b8c\u6210\uff1aDNS \u6307\u5411\u65b0 IP\u3001\u8bc1\u4e66\u3001ToutWAF \u5173\u8054\u3001\u8bb8\u53ef\u8bc1\u3001SSH \u5bc6\u94a5\u3002\u89c1\uff1atoutpanel reprise report'
     'restore_exit_note' = '\u9000\u51fa\u7801 5\uff1a\u6062\u590d\u672a\u5b8c\u6574\u5b8c\u6210\u3002'
+    'dl_retry' = '\u4e0b\u8f7d {0} \u5931\u8d25\uff08{1}\uff09\u3002{2} \u79d2\u540e\u91cd\u8bd5\uff08\u7b2c {3} \u6b21\uff0c\u5171 {4} \u6b21\uff09\u3002'
+    'dl_fail' = '\u65e0\u6cd5\u4e0b\u8f7d {0}\uff1a{1}\uff08\u5df2\u5c1d\u8bd5 {2} \u6b21\uff09\u3002'
+    'dl_hint_notfound' = '\u5904\u7406\u529e\u6cd5\uff1a\u8be5\u5730\u5740\u4e0a\u6ca1\u6709\u53d1\u5e03\u6b64\u6587\u4ef6\u3002\u8bf7\u68c0\u67e5\u6240\u8bf7\u6c42\u7684\u7248\u672c\u548c TOUTPANEL_PKG_REPO\uff0c\u6216\u7a0d\u540e\u91cd\u8bd5\uff1b\u5b89\u88c5\u7a0b\u5e8f\u968f\u540e\u4f1a\u5c1d\u8bd5\u4e0b\u4e00\u4e2a\u6765\u6e90\u3002'
+    'dl_hint_denied' = '\u5904\u7406\u529e\u6cd5\uff1a\u670d\u52a1\u5668\u6216\u9632\u706b\u5899\u62d2\u7edd\u6216\u9650\u5236\u4e86\u8bbf\u95ee\uff08HTTP 403/429\uff09\u3002\u8bf7\u7b49\u5f85\u51e0\u5206\u949f\u540e\u91cd\u8bd5\uff0c\u6216\u5141\u8bb8\u5411 {0} \u7684\u51fa\u7ad9 HTTPS\u3002'
+    'dl_hint_server' = '\u5904\u7406\u529e\u6cd5\uff1a\u670d\u52a1\u5668\u8fd4\u56de\u9519\u8bef\u6216\u8d1f\u8f7d\u8fc7\u9ad8\u3002\u8bf7\u51e0\u5206\u949f\u540e\u91cd\u8bd5\uff1b\u5b89\u88c5\u7a0b\u5e8f\u968f\u540e\u4f1a\u5c1d\u8bd5\u4e0b\u4e00\u4e2a\u6765\u6e90\u3002'
+    'dl_hint_net' = '\u5904\u7406\u529e\u6cd5\uff1a\u7f51\u7edc\u95ee\u9898\uff08DNS\u3001\u4ee3\u7406\u3001\u9632\u706b\u5899\u6216\u8d85\u65f6\uff09\u3002\u8bf7\u7528\u4ee5\u4e0b\u547d\u4ee4\u6d4b\u8bd5\uff1acurl -I {0} \uff1b\u5982\u4f7f\u7528\u4ee3\u7406\uff0c\u8bf7\u8bbe\u7f6e https_proxy\u3002\u5b89\u88c5\u7a0b\u5e8f\u968f\u540e\u4f1a\u5c1d\u8bd5\u4e0b\u4e00\u4e2a\u6765\u6e90\u3002'
+    'dl_hint_tls' = '\u5904\u7406\u529e\u6cd5\uff1aTLS \u6216\u8bc1\u4e66\u9519\u8bef\u3002\u8bf7\u68c0\u67e5\u7cfb\u7edf\u65e5\u671f\u548c ca-certificates \u8f6f\u4ef6\u5305\uff0c\u7136\u540e\u6d4b\u8bd5\uff1acurl -I {0}'
+    'dl_mirror' = '\u5c1d\u8bd5\u5907\u7528\u955c\u50cf {0}\u3002'
+    'dl_git_retry' = '\u901a\u8fc7 Git \u8bbf\u95ee {0} \u5931\u8d25\u3002{1} \u79d2\u540e\u91cd\u8bd5\uff08\u7b2c {2} \u6b21\uff0c\u5171 {3} \u6b21\uff09\u3002'
+    'dl_git_fail' = '\u65e0\u6cd5\u4ece {0} \u8bfb\u53d6\u9762\u677f\u6e90\u4ee3\u7801\uff08\u7f51\u7edc\u3001\u4ee3\u7406\u6216\u670d\u52a1\u5668\u95ee\u9898\uff09\u3002\u8bf7\u6d4b\u8bd5\uff1agit ls-remote {1} \uff1b\u7136\u540e\u91cd\u65b0\u8fd0\u884c\u5b89\u88c5\u7a0b\u5e8f\uff0c\u5b83\u4f1a\u4ece\u4e2d\u65ad\u5904\u7ee7\u7eed\u3002'
+    'pip_retry' = 'pip \u65e0\u6cd5\u4e0b\u8f7d Python \u8f6f\u4ef6\u5305\u3002{0} \u79d2\u540e\u91cd\u8bd5\uff08\u7b2c {1} \u6b21\uff0c\u5171 {2} \u6b21\uff09\u3002'
+    'pip_fail' = 'pip \u65e0\u6cd5\u4e0b\u8f7d Python \u8f6f\u4ef6\u5305\uff08PyPI \u65e0\u6cd5\u8bbf\u95ee\u6216\u88ab\u5c4f\u853d\uff1f\uff09\u3002\u8bf7\u68c0\u67e5\u7f51\u7edc\u548c\u4ee3\u7406\uff08https_proxy\uff09\uff0c\u6216\u5c06 PIP_INDEX_URL \u8bbe\u4e3a\u955c\u50cf\uff0c\u7136\u540e\u91cd\u65b0\u8fd0\u884c\u5b89\u88c5\u7a0b\u5e8f\u3002'
   }
   'ar' = @{
     'lang_name' = '\u0627\u0644\u0639\u0631\u0628\u064a\u0629'
@@ -6673,6 +6781,18 @@ $script:Catalog = @{
     'restore_pass_note' = '\u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631 \u0627\u0644\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0633\u062a\u0639\u0627\u062f\u0629'
     'restore_next' = '\u064a\u062f\u0648\u064a\u064b\u0627: DNS \u0625\u0644\u0649 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u062c\u062f\u064a\u062f\u060c \u0627\u0644\u0634\u0647\u0627\u062f\u0627\u062a\u060c \u0631\u0628\u0637 ToutWAF\u060c \u0627\u0644\u062a\u0631\u062e\u064a\u0635\u060c \u0645\u0641\u0627\u062a\u064a\u062d SSH. \u0631\u0627\u062c\u0639: toutpanel reprise report'
     'restore_exit_note' = '\u0631\u0645\u0632 \u0627\u0644\u062e\u0631\u0648\u062c 5: \u0627\u0644\u0627\u0633\u062a\u0631\u062f\u0627\u062f \u063a\u064a\u0631 \u0645\u0643\u062a\u0645\u0644.'
+    'dl_retry' = '\u0641\u0634\u0644 \u062a\u0646\u0632\u064a\u0644 {0} ({1}). \u0645\u062d\u0627\u0648\u0644\u0629 \u062c\u062f\u064a\u062f\u0629 \u0628\u0639\u062f {2} \u062b\u0627\u0646\u064a\u0629 ({3} \u0645\u0646 {4}).'
+    'dl_fail' = '\u062a\u0639\u0630\u0651\u0631 \u062a\u0646\u0632\u064a\u0644 {0}: {1} (\u0628\u0639\u062f {2} \u0645\u062d\u0627\u0648\u0644\u0629).'
+    'dl_hint_notfound' = '\u0645\u0627 \u064a\u062c\u0628 \u0641\u0639\u0644\u0647: \u0627\u0644\u0645\u0644\u0641 \u063a\u064a\u0631 \u0645\u0646\u0634\u0648\u0631 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0639\u0646\u0648\u0627\u0646. \u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0625\u0635\u062f\u0627\u0631 \u0627\u0644\u0645\u0637\u0644\u0648\u0628 \u0648\u0645\u0646 TOUTPANEL_PKG_REPO \u0623\u0648 \u0623\u0639\u062f \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0644\u0627\u062d\u0642\u064b\u0627\u061b \u062b\u0645 \u064a\u062c\u0631\u0651\u0628 \u0627\u0644\u0645\u062b\u0628\u0651\u062a \u0627\u0644\u0645\u0635\u062f\u0631 \u0627\u0644\u062a\u0627\u0644\u064a.'
+    'dl_hint_denied' = '\u0645\u0627 \u064a\u062c\u0628 \u0641\u0639\u0644\u0647: \u0631\u0641\u0636 \u0627\u0644\u062e\u0627\u062f\u0645 \u0623\u0648 \u062c\u062f\u0627\u0631 \u0627\u0644\u062d\u0645\u0627\u064a\u0629 \u0627\u0644\u0648\u0635\u0648\u0644 \u0623\u0648 \u0642\u064a\u0651\u062f\u0647 (HTTP 403/429). \u0627\u0646\u062a\u0638\u0631 \u0628\u0636\u0639 \u062f\u0642\u0627\u0626\u0642 \u062b\u0645 \u0623\u0639\u062f \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629\u060c \u0623\u0648 \u0627\u0633\u0645\u062d \u0628\u0640 HTTPS \u0627\u0644\u0635\u0627\u062f\u0631 \u0625\u0644\u0649 {0}.'
+    'dl_hint_server' = '\u0645\u0627 \u064a\u062c\u0628 \u0641\u0639\u0644\u0647: \u0631\u062f\u0651 \u0627\u0644\u062e\u0627\u062f\u0645 \u0628\u062e\u0637\u0623 \u0623\u0648 \u0623\u0646\u0647 \u0645\u062b\u0642\u0644. \u0623\u0639\u062f \u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0628\u0639\u062f \u0628\u0636\u0639 \u062f\u0642\u0627\u0626\u0642\u061b \u062b\u0645 \u064a\u062c\u0631\u0651\u0628 \u0627\u0644\u0645\u062b\u0628\u0651\u062a \u0627\u0644\u0645\u0635\u062f\u0631 \u0627\u0644\u062a\u0627\u0644\u064a.'
+    'dl_hint_net' = '\u0645\u0627 \u064a\u062c\u0628 \u0641\u0639\u0644\u0647: \u0645\u0634\u0643\u0644\u0629 \u0641\u064a \u0627\u0644\u0634\u0628\u0643\u0629 (DNS \u0623\u0648 \u0648\u0643\u064a\u0644 \u0623\u0648 \u062c\u062f\u0627\u0631 \u062d\u0645\u0627\u064a\u0629 \u0623\u0648 \u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u0645\u0647\u0644\u0629). \u0627\u062e\u062a\u0628\u0631 \u0628\u0627\u0644\u0623\u0645\u0631: curl -I {0} \u061b \u0639\u064a\u0651\u0646 https_proxy \u0625\u0630\u0627 \u0643\u0646\u062a \u062a\u0633\u062a\u062e\u062f\u0645 \u0648\u0643\u064a\u0644\u064b\u0627. \u062b\u0645 \u064a\u062c\u0631\u0651\u0628 \u0627\u0644\u0645\u062b\u0628\u0651\u062a \u0627\u0644\u0645\u0635\u062f\u0631 \u0627\u0644\u062a\u0627\u0644\u064a.'
+    'dl_hint_tls' = '\u0645\u0627 \u064a\u062c\u0628 \u0641\u0639\u0644\u0647: \u062e\u0637\u0623 \u0641\u064a TLS \u0623\u0648 \u0627\u0644\u0634\u0647\u0627\u062f\u0629. \u062a\u062d\u0642\u0642 \u0645\u0646 \u062a\u0627\u0631\u064a\u062e \u0627\u0644\u0646\u0638\u0627\u0645 \u0648\u0645\u0646 \u062d\u0632\u0645\u0629 ca-certificates \u062b\u0645 \u0627\u062e\u062a\u0628\u0631: curl -I {0}'
+    'dl_mirror' = '\u062a\u062c\u0631\u0628\u0629 \u0627\u0644\u0645\u0631\u0622\u0629 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629 {0}.'
+    'dl_git_retry' = '\u0641\u0634\u0644 \u0648\u0635\u0648\u0644 Git \u0625\u0644\u0649 {0}. \u0645\u062d\u0627\u0648\u0644\u0629 \u062c\u062f\u064a\u062f\u0629 \u0628\u0639\u062f {1} \u062b\u0627\u0646\u064a\u0629 ({2} \u0645\u0646 {3}).'
+    'dl_git_fail' = '\u062a\u0639\u0630\u0651\u0631\u062a \u0642\u0631\u0627\u0621\u0629 \u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u0644\u0648\u062d\u0629 \u0645\u0646 {0} (\u0645\u0634\u0643\u0644\u0629 \u0641\u064a \u0627\u0644\u0634\u0628\u0643\u0629 \u0623\u0648 \u0627\u0644\u0648\u0643\u064a\u0644 \u0623\u0648 \u0627\u0644\u062e\u0627\u062f\u0645). \u0627\u062e\u062a\u0628\u0631: git ls-remote {1} \u061b \u062b\u0645 \u0623\u0639\u062f \u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0645\u062b\u0628\u0651\u062a \u0648\u0633\u064a\u062a\u0627\u0628\u0639 \u0645\u0646 \u062d\u064a\u062b \u062a\u0648\u0642\u0641.'
+    'pip_retry' = '\u062a\u0639\u0630\u0651\u0631 \u0639\u0644\u0649 pip \u062a\u0646\u0632\u064a\u0644 \u062d\u0632\u0645 Python. \u0645\u062d\u0627\u0648\u0644\u0629 \u062c\u062f\u064a\u062f\u0629 \u0628\u0639\u062f {0} \u062b\u0627\u0646\u064a\u0629 ({1} \u0645\u0646 {2}).'
+    'pip_fail' = '\u062a\u0639\u0630\u0651\u0631 \u0639\u0644\u0649 pip \u062a\u0646\u0632\u064a\u0644 \u062d\u0632\u0645 Python (PyPI \u063a\u064a\u0631 \u0645\u062a\u0627\u062d \u0623\u0648 \u0645\u062d\u0638\u0648\u0631\u061f). \u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0634\u0628\u0643\u0629 \u0648\u0627\u0644\u0648\u0643\u064a\u0644 (https_proxy) \u0623\u0648 \u0639\u064a\u0651\u0646 PIP_INDEX_URL \u0625\u0644\u0649 \u0645\u0631\u0622\u0629 \u062b\u0645 \u0623\u0639\u062f \u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0645\u062b\u0628\u0651\u062a.'
   }
 }
 
@@ -6776,6 +6896,10 @@ $script:PkgManifest = $null
 $script:PkgManifestState = ""
 $script:PkgArch = ""
 $script:PkgRetryWait = 2
+if ("$env:TOUTPANEL_ASSET_BACKOFF" -match '^\d+$') { $script:PkgRetryWait = [int]$env:TOUTPANEL_ASSET_BACKOFF }
+$script:PkgRetryTries = 4
+if ("$env:TOUTPANEL_ASSET_RETRIES" -match '^\d+$') { $script:PkgRetryTries = [Math]::Min(8, [Math]::Max(1, [int]$env:TOUTPANEL_ASSET_RETRIES)) }
+$script:LastDlCode = 0; $script:LastDlUrl = ""
 $script:AssetLogFile = ""
 
 function ConvertTo-PkgRepoBase([string]$Value) {
@@ -6989,9 +7113,16 @@ function Get-PkgManifest {
   }
   return $script:PkgManifest
 }
+function Get-DlHint([int]$Code, [string]$Url) {
+  $h = ''; try { $h = ([uri]$Url).Host } catch {}
+  if ($Code -eq 404 -or $Code -eq 410) { return (M 'dl_hint_notfound') }
+  if ($Code -eq 403 -or $Code -eq 429) { return (M 'dl_hint_denied' $h) }
+  if ($Code -ge 500) { return (M 'dl_hint_server') }
+  return (M 'dl_hint_net' $Url)
+}
 function Receive-Verified([string]$Url, [string]$Dest, [string]$Sha256) {
-  $last = ''
-  for ($t = 1; $t -le 2; $t++) {
+  $last = ''; $wait = $script:PkgRetryWait; $t = 0
+  for ($t = 1; $t -le $script:PkgRetryTries; $t++) {
     try {
       Save-Url $Url $Dest
       if ($Sha256) {
@@ -7002,17 +7133,24 @@ function Receive-Verified([string]$Url, [string]$Dest, [string]$Sha256) {
     } catch {
       Remove-Quiet $Dest
       $last = Get-ErrorText $_
+      $script:LastDlCode = Get-ErrorCode $_; $script:LastDlUrl = $Url
       if (-not (Test-Retryable $_ $Url)) { break }
-      Start-Sleep -Seconds $script:PkgRetryWait
+      if ($t -lt $script:PkgRetryTries) {
+        Warn (M 'dl_retry' $Url $last $wait ($t + 1) $script:PkgRetryTries)
+        Start-Sleep -Seconds $wait
+        $wait = [Math]::Min(30, [Math]::Max(1, $wait * 2))
+      }
     }
   }
-  throw $last
+  if ($t -gt $script:PkgRetryTries) { $t = $script:PkgRetryTries }
+  throw ("$last, $t x")
 }
-function Receive-PkgRepoItem($Item, [string]$Dest) {
+function Receive-PkgRepoItem($Item, [string]$Dest, [string]$Base = "") {
   $want = "$($Item.sha256)".ToLower()
+  if (-not $Base) { $Base = $script:PkgRepoBase }
   $parts = @(); if ($Item.parts) { $parts = @($Item.parts | Where-Object { $_ }) }
   if ($parts.Count -eq 0) {
-    $url = Get-PkgRawUrl $script:PkgRepoBase "$($Item.path)"
+    $url = Get-PkgRawUrl $Base "$($Item.path)"
     if (-not $url) { throw "path" }
     Receive-Verified $url $Dest $want
     return
@@ -7023,7 +7161,7 @@ function Receive-PkgRepoItem($Item, [string]$Dest) {
   try {
     foreach ($p in $order) {
       $n++
-      $pu = Get-PkgRawUrl $script:PkgRepoBase "$($p.path)"
+      $pu = Get-PkgRawUrl $Base "$($p.path)"
       if (-not $pu) { throw "path" }
       $pf = "$Dest.p" + $n.ToString('000') + ".tmp"
       $psha = ""; if ("$($p.sha256)" -match '^[0-9A-Fa-f]{64}$') { $psha = "$($p.sha256)".ToLower() }
@@ -7049,9 +7187,11 @@ function Get-ToutAsset {
   if ($item -and $script:PkgRepoBase -and $itemSha) {
     $first = ""; if ($item.parts) { $first = "$(@($item.parts)[0].path)" }
     $rel = "$($item.path)"; if (-not $rel) { $rel = $first }
-    $u = Get-PkgRawUrl $script:PkgRepoBase $rel
-    $probe = $u; if ($first) { $probe = Get-PkgRawUrl $script:PkgRepoBase $first }
-    if ($u -and $probe) { $cands += [pscustomobject]@{ Kind = 'toutpanel'; Url = $u; Probe = $probe; Sha = $itemSha } }
+    foreach ($b in (@($script:PkgRepoBase) + @($script:PkgRepoMirrors))) {
+      $u = Get-PkgRawUrl $b $rel
+      $probe = $u; if ($first) { $probe = Get-PkgRawUrl $b $first }
+      if ($u -and $probe) { $cands += [pscustomobject]@{ Kind = 'toutpanel'; Url = $u; Probe = $probe; Sha = $itemSha; Base = $b } }
+    }
   }
   $upUrl = $UpstreamUrl; $upSha = "$UpstreamSha256".ToLower()
   if ($item) {
@@ -7073,7 +7213,7 @@ function Get-ToutAsset {
   foreach ($c in $cands) {
     Log (M 'downloading' $c.Url)
     try {
-      if ($c.Kind -eq 'toutpanel') { Receive-PkgRepoItem $item $work } else { Receive-Verified $c.Url $work $c.Sha }
+      if ($c.Kind -eq 'toutpanel') { Receive-PkgRepoItem $item $work $c.Base } else { Receive-Verified $c.Url $work $c.Sha }
       Move-Item -LiteralPath $work -Destination $Dest -Force
       $fallback = ($c.Kind -eq 'upstream' -and @($cands | Where-Object { $_.Kind -eq 'toutpanel' }).Count -gt 0)
       if ($c.Kind -eq 'toutpanel') { Log (M 'asset_win_from_repo' $label) } else { Log (M 'asset_win_from_upstream' $label) }
@@ -7090,11 +7230,14 @@ function Get-ToutAsset {
   }
   if ($fails.Count -eq 0) { $fails += (M 'asset_no_source') }
   Write-AssetLog $Name $ver 'error' 'none' '' ($fails -join ' | ')
-  throw (M 'asset_win_failed' $label ($fails -join ' ; '))
+  $hint = ''; if ($script:LastDlUrl) { $hint = "`r`n  " + (Get-DlHint $script:LastDlCode $script:LastDlUrl) }
+  throw ((M 'asset_win_failed' $label ($fails -join ' ; ')) + $hint)
 }
 $pkgIn = $PkgRepo; if (-not $pkgIn) { $pkgIn = $env:TOUTPANEL_PKG_REPO }
 $script:PkgRepoBase = ConvertTo-PkgRepoBase $pkgIn
 if ($null -eq $script:PkgRepoBase) { Write-Host ("  " + (M 'pkg_repo_bad' $pkgIn)) -ForegroundColor Red; exit 1 }
+$script:PkgRepoMirrors = @()
+if ($script:PkgRepoBase) { foreach ($m in ("$env:TOUTPANEL_PKG_REPO_MIRRORS" -split '[,\s]+')) { if ($m) { $mb = ConvertTo-PkgRepoBase $m; if ($mb) { $script:PkgRepoMirrors += $mb } else { Warn (M 'asset_base_invalid') } } } }
 $env:TOUTPANEL_PKG_REPO = $(if ($script:PkgRepoBase) { $script:PkgRepoBase } else { 'none' })
 function Get-UpstreamUrl([string]$Name, [string]$Version) {
   switch ($Name) {
