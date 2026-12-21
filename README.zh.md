@@ -6,7 +6,7 @@
 
 Nginx · Apache · Caddy *（开发者通道）* · OpenLiteSpeed · LiteSpeed Enterprise *（开发者通道）* · IIS · PHP 5.6 → 8.5 · MariaDB · MySQL · PostgreSQL · MongoDB · Postfix / Dovecot · BIND / PowerDNS / Knot · Let's Encrypt · WAF / ToutWAF · 防火墙 · Docker · 多租户 · 多服务器
 
-![版本](https://img.shields.io/badge/version-0.9.13-2b5fd9?style=flat-square)
+![版本](https://img.shields.io/badge/version-0.9.14-2b5fd9?style=flat-square)
 ![渠道](https://img.shields.io/badge/canal-d%C3%A9veloppeur-f59e0b?style=flat-square)
 ![系统](https://img.shields.io/badge/syst%C3%A8mes-Linux%20%7C%20Windows-0f172a?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.9%20%E2%86%92%203.14-3776ab?style=flat-square)
@@ -17,7 +17,7 @@ Nginx · Apache · Caddy *（开发者通道）* · OpenLiteSpeed · LiteSpeed E
 
 [安装](#full-installation) · [0.5 新特性](#05-新特性) · [功能](#features) · [测试情况](#what-is-tested-for-real-simulated-or-untested) · [CMS](#cms) · [截图](#screenshots) · [主题](#themes) · [版本](#editions) · [架构](#architecture) · [首次启动](#first-start) · [故障排查](#troubleshooting) · [已知限制](#known-limitations)
 
-**Version 0.9.13** · 渠道 **稳定版** · 2026-12-19
+**Version 0.9.14** · 渠道 **稳定版** · 2026-12-21
 
 </div>
 
@@ -66,8 +66,8 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | **数据库** | MariaDB、MySQL（发行版自带，或 Oracle 的 8.4 / 9.x）、Percona Server、PostgreSQL、MongoDB、SQLite，按账户提供 Redis / Memcached |
 | **FTP、DNS、邮件** | FTP：内置、Pure-FTPd、ProFTPD、vsftpd、仅 SFTP · DNS：BIND、PowerDNS、Knot · 邮件：Postfix + Dovecot、Exim · 同一时间只用一个引擎，可切换并可回退 · Roundcube、SnappyMail、SOGo 网页邮箱 |
 | **防火墙与安全** | 由面板管理的防火墙（nftables、ufw、firewalld、CSF、iptables）**或由上游管理**，带防锁死保护；Fail2ban；内置 WAF、ModSecurity、ToutWAF；反恶意软件；账户隔离（CageFS 的**部分等价实现**） |
-| **CMS** | 目录中有 <!--c:pub-->1119<!--/c--> 个 CMS 和应用（<!--c:pub_verified-->1119<!--/c--> 个已验证：<!--c:pub_free-->1118<!--/c--> 个免费、<!--c:pub_paid-->1<!--/c--> 个商业），可选版本，安装受跟踪并可更新 |
-| **界面** | **10 种语言的界面**、13 个亮色 / 暗色主题（默认 **Horizon**）、自由选择强调色、**16 个**引导式向导、**包含 844 项检查的诊断**、以 WCAG 2.1 AA 为目标的无障碍设计（**未经审核**） |
+| **CMS** | 目录中有 <!--c:pub-->1134<!--/c--> 个 CMS 和应用（<!--c:pub_verified-->1134<!--/c--> 个已验证：<!--c:pub_free-->1133<!--/c--> 个免费、<!--c:pub_paid-->1<!--/c--> 个商业），可选版本，安装受跟踪并可更新 |
+| **界面** | **10 种语言的界面**、13 个亮色 / 暗色主题（默认 **Horizon**）、自由选择强调色、**16 个**引导式向导、**包含 848 项检查的诊断**、以 WCAG 2.1 AA 为目标的无障碍设计（**未经审核**） |
 | **文档** | 以法语撰写；已翻译为英语、德语、西班牙语、意大利语、荷兰语、葡萄牙语、俄语、中文和阿拉伯语：文档在这 9 种语言中都有；截至 2026 年 11 月 14 日，较新的邮件引擎指南尚未翻译，约二十个页面（主要是自动生成的参考）被标记为“翻译可能已过期”；生成的参考页面将尚未翻译的消息保留为法语 |
 | **安装程序** | `install.sh` 和 `install.ps1` 支持 10 种语言（默认英语，`--lang` / `--fr`……、`TOUTPANEL_LANG`、系统语言），在 Linux 下只安装面板（软件栈随后用配置向导或 `toutpanel stack` 选择），提供防火墙选项、指定版本（`--version`）、可生成命令的[安装向导](https://toutpanel.com/installation-assistant) |
 | **自动化** | REST API（1269 个 OpenAPI 操作）、`toutpanel` 命令行、带签名的 Webhook、操作前 / 后脚本、Ansible 和 Terraform、**包含 2391 个集成模块的 Marketplace**（显示成熟度） |
@@ -112,7 +112,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | **迁移**：完整的 **ISPConfig** 导入（SSH、归档、SQL 转储）、在客户之间转移网站或域名、**扩展的跨服务器账户迁移**（邮件、FTP、cron、SSL、套餐） | **Pro**；cPanel / Plesk / DirectAdmin 已在**人工构造的**归档上测试；从未在两台物理服务器上测试 |
 | **高可用**：keepalived / VRRP 浮动 IP、NFS / GlusterFS 共享存储、Dovecot 复制、按节点的历史、Zabbix 模板、**扩展的自动修复** | **Pro** · **测试版**；配置已由真实工具验证，**两台机器之间的切换从未测试** |
 | **身份验证**：SSO SAML / OIDC / LDAP 已针对测试提供方测试，WebAuthn 已用虚拟认证器测试，**加固的 TLS**，向账户所有者发送**异常登录提醒** | SSO：**Pro**；未测试任何生产环境的身份提供方或物理密钥 |
-| **诊断**（系统 › 诊断）：**844 项检查**、**90 项带预览的自动修复**、**16 个**带真实测试的引导式配置向导 | 诊断计划任务：**Pro**；部分检查是用模拟服务测试的 |
+| **诊断**（系统 › 诊断）：**848 项检查**、**90 项带预览的自动修复**、**16 个**带真实测试的引导式配置向导 | 诊断计划任务：**Pro**；部分检查是用模拟服务测试的 |
 | **服务器消息已翻译**为 10 种语言；**远程 ToutWAF**；更广泛的发行版兼容性；带软件栈选项的**多语言安装程序** | 稳定；少数动态拼接的消息仍为法语 |
 | 包含 2391 个集成模块的 **Marketplace**（计费、支付网关、监控、CI/CD、IaC、SSO、DNS / CDN、备份、主题、API 客户端……） | **1770 个“稳定”**，每个都标明级别：63 个真实、96 个官方、1611 个契约（由官方规范生成的伪服务器，**无真实账户**）；621 个未晋级（测试版或**自动生成**，从未用真实服务试过） |
 | Apache + mod_php | 自 0.7 起稳定（已在 AlmaLinux 10 上试验；没有按用户划分的池：PHP-FPM 仍是隔离性最好的模式） |
@@ -123,7 +123,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 ## 功能
 
-本大纲沿用一个完整托管面板参考规范的 **20 个章节**（从 cPanel / Plesk / ISPConfig / DirectAdmin 的水平到高级功能），然后是生态系统。每个章节中的“**真实情况 / 限制**”一行如实说明哪些内容已被执行、哪些没有。每个页面的详细文档：**[toutpanel.com/docs](https://toutpanel.com/docs/)**（在安装时构建后，也由面板在 `/help/` 下提供，并在每个页面提供上下文帮助）。
+本大纲沿用一个完整托管面板参考规范的 **20 个章节**，然后是生态系统。每个章节中的“**真实情况 / 限制**”一行如实说明哪些内容已被执行、哪些没有。每个页面的详细文档：**[toutpanel.com/docs](https://toutpanel.com/docs/)**（在安装时构建后，也由面板在 `/help/` 下提供，并在每个页面提供上下文帮助）。
 
 <a id="section-1"></a>
 
@@ -245,7 +245,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 ### 9. 应用与部署
 
-- **一键安装程序**：**<!--c:pub-->1119<!--/c--> 个 CMS 和应用**的目录（参见 [CMS](#cms)），包括 WordPress、Joomla、Drupal、PrestaShop、Nextcloud、Laravel、Symfony、Matomo、Dolibarr、Moodle、phpBB、MediaWiki、Ghost。
+- **一键安装程序**：**<!--c:pub-->1134<!--/c--> 个 CMS 和应用**的目录（参见 [CMS](#cms)），包括 WordPress、Joomla、Drupal、PrestaShop、Nextcloud、Laravel、Symfony、Matomo、Dolibarr、Moodle、phpBB、MediaWiki、Ghost。
 - **WP Toolkit**：wp-cli、核心、插件和主题的更新、加固、克隆、**检测存在漏洞的安装**（Wordfence Intelligence 数据源）、严重告警。
 - **Git 部署**：克隆和更新（使用令牌的 HTTPS，或按网站使用部署密钥的 SSH）、分支、标签或提交、**带签名的 GitHub / GitLab Webhook**、**部署后脚本**、计划刷新、**原子部署**（`releases/`、`shared/`、`current` 链接、回退）。
 - 从网站运行 **Composer、npm、pip**（`install` / `ci` / `update` 白名单，以账户用户身份）。
@@ -376,7 +376,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 - **多语言**：**10 种语言的界面**（français、English、español、Deutsch、italiano、português、Nederlands、русский、中文、العربية，含从右到左书写；8 039 条界面文本）；**服务器返回的消息已翻译**为 10 种语言（5 649 个消息模板，按检查工具的结果，在其他 9 种语言中 100% 已翻译），以及**诊断目录**；10 种语言的安装程序；**文档**在除法语以外的 9 种语言（包括英语）中各翻译了 78% 的页面（96 页中的 75 页）。
 - 全局搜索 `Ctrl+K`（网站、域名、区域、邮件域名、邮箱、别名、数据库、FTP、账户、任务、备份、应用），按您的权限过滤；每个页面都有**上下文帮助**。
 - 面向非专业人士的 **16 个分步配置向导**：网站（域名 + SSL + DNS + 数据库 + FTP + 备份，一步完成）、数据库、FTP 账户、用户 / 客户、邮件、自动备份、计划任务、Git 部署、应用安装、PHP、安全加固、告警、防护（WAF）、HTTPS、DNS 区域、防火墙。每个向导都会讲解、实时验证、显示**“将要执行的操作如下”**，执行时若失败则**回退**，然后**真实测试**（连接、投递一封邮件、证书、伪造攻击……），并提供自动修复。
-- **诊断**（系统 › 诊断）：**15 个类别**中共 **844 项检查**（网络、DNS、Web、系统、面板、邮件、备份、数据库、安全、FTP / SFTP、Docker、计划任务、应用、性能、第三方服务），**90 项带预览和确认的自动修复**，**7 个配置档**（“我的网站打不开”、“我的邮件收不到”、“服务器很慢”……），带对比的历史记录，导出 JSON / CSV / Markdown / HTML；**带告警的计划任务：Pro**。
+- **诊断**（系统 › 诊断）：**15 个类别**中共 **848 项检查**（网络、DNS、Web、系统、面板、邮件、备份、数据库、安全、FTP / SFTP、Docker、计划任务、应用、性能、第三方服务），**90 项带预览和确认的自动修复**，**7 个配置档**（“我的网站打不开”、“我的邮件收不到”、“服务器很慢”……），带对比的历史记录，导出 JSON / CSV / Markdown / HTML；**带告警的计划任务：Pro**。
 - **工具**：DNS 检查、HTTP 和标头测试、SSL 证书、ping、traceroute、端口测试、SMTP 测试、WHOIS。
 - **无障碍**：完整的键盘操作、跳转到内容的链接、带焦点陷阱的模态框、ARIA 角色、供屏幕阅读器使用的播报、高对比度、`prefers-reduced-motion`。界面**以** WCAG 2.1 的 AA 级为**目标**。
 
@@ -406,7 +406,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 #### CMS
 
-- **CMS 页面**：**<!--c:pub-->1119<!--/c--> 个 CMS 和 Web 应用**的目录，其中 **<!--c:pub_verified-->1119<!--/c--> 个已验证**（已查询版本来源，已检查下载 URL）：**<!--c:pub_free-->1118<!--/c--> 个免费**和 **<!--c:pub_paid-->1<!--/c--> 个商业**；搜索、按类别、类型（PHP、Node.js、Python、Go、Java、.NET、静态）和发行版过滤，带“就绪”或“缺少先决条件”的标识。
+- **CMS 页面**：**<!--c:pub-->1134<!--/c--> 个 CMS 和 Web 应用**的目录，其中 **<!--c:pub_verified-->1134<!--/c--> 个已验证**（已查询版本来源，已检查下载 URL）：**<!--c:pub_free-->1133<!--/c--> 个免费**和 **<!--c:pub_paid-->1<!--/c--> 个商业**；搜索、按类别、类型（PHP、Node.js、Python、Go、Java、.NET、静态）和发行版过滤，带“就绪”或“缺少先决条件”的标识。
 - **版本选择**：默认为最新稳定版，可选所有已发布的版本（预发布版本需选择启用）；详情页含已核验的先决条件、现有网站或新网站、子目录、自动创建的数据库、管理员账户和语言，并可实时跟踪。
 - **集中化的安装管理**：检测所有网站上的安装（包括面板之外的），显示已安装版本和最新版本，更新横幅；**备份**、带事先备份和回退的**更新**、**全部更新**、**克隆**、重新安装、删除、日志、按安装设置的自动小版本更新。
 - **商业软件**：详情页含厂商、参考价格和购买链接；通过**厂商提供的软件包**（上传、路径或私有 URL）及其许可证密钥进行安装。
@@ -439,7 +439,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | **邮件** | Postfix + Dovecot + OpenDKIM、Exim + Dovecot、Rspamd、ClamAV（EICAR 文件）、Roundcube、SOGo 和 Stalwart，真实发信并通过 IMAP 读取；网页邮件：在 Apache、Ubuntu 24.04 和 AlmaLinux 9 下升级带数据的 Roundcube 1.6（没有丢失任何行，各 37 项检查）；Mox、Mailu、Modoboa 和 iRedMail 由面板使用真实守护进程安装并切换（各通过 52 至 76 项检查） | Stalwart 仅在 Debian 12 上重放；可靠的邮件服务器需要公网 IP、反向 DNS 和开放端口（此处无法验证）；mailcow：试验未完成（试验机器的磁盘和内核限制），仍为“验证中”；每个邮件引擎只在单一系统上试验过（Debian 12 或 Ubuntu 24.04），没有真实的远程服务器 |
 | **数据库** | 真实的 MariaDB、MySQL、Percona Server 和 PostgreSQL；MariaDB 与 PostgreSQL 复制以及 Galera 集群，在网络命名空间中的真实实例之间 | 从未在两台物理机之间；Oracle MySQL 和 Percona 的复制不受支持 |
 | **备份** | restic 备份到文件夹、REST、SFTP、WebDAV、SMB 和 S3（官方 MinIO），rclone（S3、SFTP、WebDAV），Borg 1.2.8 和经真实 `sshd` 的 rsync，ToutPanel Backup（Debian 12 虚拟机）；ToutPanel Backup：通过 SSH 安装（Debian 12 和 AlmaLinux 10：各 71 项检查全部通过，systemd 容器），以及从面板恢复（站点、数据库、选定项、新面板），使用真实服务器、rest-server、restic 和 MariaDB；使用真实 Dovecot 和 Postfix 进行邮件就地恢复，以及真实的 PostgreSQL 和 SQLite | 没有真实的 Amazon S3 或 Backblaze B2 账户（B2：针对模拟器的 S3 API）；rsync 和 Borg 从未发往真实的远程服务器；Borg 2.x 未试验；未在另一台真实机器上试验 ToutPanel Backup、服务器配置的应用、SELinux enforcing、aarch64 和超过 2 GiB 的快照 |
-| **应用（CMS）** | 目录中的 <!--c:panel_total-->1291<!--/c--> 个应用由面板的真实服务安装，然后通过 HTTP 检查：<!--c:val_valide-->944<!--/c--> 个已安装并响应，<!--c:val_assistant-->175<!--/c--> 个已提供安装向导，<!--c:val_echec-->70<!--/c--> 个失败，<!--c:val_nt-->101<!--/c--> 个此处无法测试 | 其余 <!--c:val_other-->347<!--/c--> 个在面板中不带“已验证”徽章（“验证进行中”） |
+| **应用（CMS）** | 目录中的 <!--c:panel_total-->1302<!--/c--> 个应用由面板的真实服务安装，然后通过 HTTP 检查：<!--c:val_valide-->955<!--/c--> 个已安装并响应，<!--c:val_assistant-->179<!--/c--> 个已提供安装向导，<!--c:val_echec-->66<!--/c--> 个失败，<!--c:val_nt-->101<!--/c--> 个此处无法测试 | 其余 <!--c:val_other-->347<!--/c--> 个在面板中不带“已验证”徽章（“验证进行中”） |
 | **Marketplace** | 2391 个模块，其中 1770 个“稳定”：63 个真实（真实面板中的主题）、96 个官方（厂商的官方软件、镜像或模拟器）、1611 个契约（由官方规范生成的伪服务器） | “稳定 · 契约” = 没有真实账户；621 个模块未晋级（测试版，或依据文档生成，从未用真实服务试过） |
 | **支付、SSO、2FA** | Stripe 对接官方 `stripe-mock`；PayPal 对接官方 OpenAPI 模式；SSO 对接 OpenLDAP、SimpleSAMLphp 和 Authelia；WebAuthn 使用 Chromium 虚拟认证器 | 没有真实的 Stripe 或 PayPal 账户，没有生产环境的身份提供商，没有物理安全密钥 |
 | **高可用** | DNS 集群和数据库集群（见上面各行）；使用真实 sshd、rsync、rrsync 和 lsyncd 2.2.3 同步 Web 组（强制命令密钥，防止空源的保护）；使用两个真实 10.11 实例提升 MariaDB 副本；节点组（第 1 和第 2 批）在 Linux 网络命名空间中：负载下 13 次故障，没有丢失任何已确认的写入 | VRRP 浮动 IP、GlusterFS、NFS 和 Dovecot 复制：从未在两台真实机器之间试验；节点组：验证中（仅一台机器，没有独立机器，也没有真实 DNS） |
@@ -484,7 +484,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 | ![DNS](screenshots/dns.webp)<br>**DNS**：BIND 区域或提供商、模板、DNSSEC、集群 | ![SSL 证书](screenshots/certs.webp)<br>**证书**：有效期、颁发者、续期、面板证书 |
 | ![邮件服务器](screenshots/zh/mail.webp)<br>**邮件服务器**：Postfix、Dovecot、OpenDKIM、端口和标签页 | ![网页邮箱](screenshots/webmail.webp)<br>**网页邮箱**：一键安装 Roundcube 或 SnappyMail |
 | ![数据库](screenshots/zh/databases.webp)<br>**数据库**：MariaDB、PostgreSQL、MongoDB、SQLite、Redis | ![文件](screenshots/files.webp)<br>**文件**：编辑器、压缩包、回收站、权限、占用情况 |
-| ![CMS](screenshots/cms.webp)<br>**CMS › 安装**：<!--c:pub_verified-->1119<!--/c--> 个已验证的 CMS 和应用、搜索、过滤、“就绪”标识 | ![安装详情页](screenshots/cms-app.webp)<br>**CMS 详情页**：已核验的先决条件、版本选择、目标网站、数据库 |
+| ![CMS](screenshots/cms.webp)<br>**CMS › 安装**：<!--c:pub_verified-->1134<!--/c--> 个已验证的 CMS 和应用、搜索、过滤、“就绪”标识 | ![安装详情页](screenshots/cms-app.webp)<br>**CMS 详情页**：已核验的先决条件、版本选择、目标网站、数据库 |
 | ![CMS 安装情况](screenshots/cms-installed.webp)<br>**CMS › 已安装**：版本、可用更新、备份、克隆 | ![WAF › 引擎](screenshots/waf-engine.webp)<br>**WAF › 引擎**：推荐 ToutWAF、内置 WAF、BunkerWeb、SafeLine |
 | ![终端](screenshots/terminal.webp)<br>**终端**：浏览器中的交互式 bash / PowerShell shell | ![应用](screenshots/apps.webp)<br>**应用**：WordPress、Joomla、Drupal、PrestaShop、Nextcloud…… |
 | ![应用商店](screenshots/software.webp)<br>**应用商店（Store）**：一键安装服务器软件、模块和主题 | ![安全](screenshots/zh/security.webp)<br>**安全**：建议、防火墙、反 DDoS、Fail2ban |
@@ -511,7 +511,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 | 
 
 | | |
 |---|---|
-| ![诊断](screenshots/zh/diagnostic.webp)<br>**系统 › 诊断**：844 项检查、引导式流程、类别、即时搜索 | ![诊断：带修复的结果](screenshots/diagnostic-run.webp)<br>**诊断结果**：可能的原因、隐藏了机密的技术证据、**自动修复** |
+| ![诊断](screenshots/zh/diagnostic.webp)<br>**系统 › 诊断**：848 项检查、引导式流程、类别、即时搜索 | ![诊断：带修复的结果](screenshots/diagnostic-run.webp)<br>**诊断结果**：可能的原因、隐藏了机密的技术证据、**自动修复** |
 | ![自动修复预览](screenshots/diagnostic-fix.webp)<br>**自动修复**：将被修改内容的精确预览、影响、可撤销 | ![首页：向导](screenshots/assistants.webp)<br>**首页 ›“您想做什么？”**：分步引导式向导 |
 | ![向导窗口](screenshots/zh/assistant.webp)<br>**引导式向导**（此处：用户）：步骤、上下文帮助、简单或高级模式 | ![向导的测试界面](screenshots/assistant-test.webp)<br>**应用后的真实测试**：逐项检查的结果、可能的原因、一键修复 |
 | ![高可用](screenshots/ha.webp)<br>**高可用** *（Pro）*：keepalived 浮动 IP、服务器和优先级、地址持有者 | ![服务器群](screenshots/fleet.webp)<br>**监控 › 服务器群** *（Pro）*：各服务器的可用性、CPU、内存、磁盘和负载 |
@@ -942,7 +942,7 @@ iwr -useb https://repo.qu3ntin.com/toutpanel/toutpanel/-/raw/main/install.ps1 -O
 3. **保护好账户**：双因素认证（TOTP），如果可能，再加一个 WebAuthn 安全密钥；如果您有固定 IP，设置允许的 IP；被认可的 HTTPS 证书（设置 › 访问与界面，如果有域名指向该服务器，则使用 Let's Encrypt），并且如果您愿意，启用 HTTP 到 HTTPS 的重定向。
 4. **创建第一个网站**：网站 › 新建网站（或点击**向导**按钮，一次完成网站 + 数据库 + 证书 + 邮箱），将 DNS 指向服务器，然后点击锁形图标 › Let's Encrypt 并选择“强制 HTTPS”。
 5. **启用防护**：WAF › 应用（或在专业版中使用 WAF › 引擎 › 安装 ToutWAF）、防火墙规则（安全 › 防火墙）、每日计划备份、告警（设置 › 告警）。
-6. **检查服务器**：系统 › 诊断（844 项检查，带预览的自动修复）；并在每个页面上使用**向导**按钮，逐步配置网站、数据库、邮箱、备份或防火墙，最后会进行真实测试。
+6. **检查服务器**：系统 › 诊断（848 项检查，带预览的自动修复）；并在每个页面上使用**向导**按钮，逐步配置网站、数据库、邮箱、备份或防火墙，最后会进行真实测试。
 7. **随时扩展软件栈**：设置 › 软件栈（真实状态，添加组件、PHP 版本、引擎）、加速器页面，以及 FTP、DNS 和邮件服务器页面的“引擎”标签页。
 
 ## 更新
@@ -982,7 +982,7 @@ python3 -m venv /var/toutpanel/venv
 TAG=$(python -c 'import sys;print(f"cp{sys.version_info[0]}{sys.version_info[1]}")')
 (cd /var/toutpanel/src/dist && sha256sum -c --ignore-missing SHA256SUMS)
 pip install /var/toutpanel/src/dist/toutpanel-*-$TAG-none-any.whl
-# 或者，对于 Python 3.12：pip install dist/toutpanel-0.9.13-cp312-none-any.whl
+# 或者，对于 Python 3.12：pip install dist/toutpanel-0.9.14-cp312-none-any.whl
 export TOUTPANEL_HOME=/var/toutpanel         # Windows：$env:TOUTPANEL_HOME="C:\toutpanel"
 toutpanel setup --username admin --password 'MonMotDePasse' --entrance /mon-acces
 toutpanel run
@@ -1125,12 +1125,12 @@ toutpanel site|account|db|mail|dns|ftp|task …   业务命令（--json）
 
 **Version 0.5.0**（2026-10-06）— **Analytics** 板块（在线访客、世界地图、DB-IP 地理定位）、**ToutWAF 集成**（创建网站、在 ToutWAF 中管理的 SSL、“Web 服务器”板块、API 能力、任务进度）、安全修复（API 令牌、日志、TLS 私钥、Analytics）、10 种语言的翻译。
 
-**Version 0.4.0**（2026-10-04）— 同时监听 HTTP 和 HTTPS、安装指定版本、默认 `/var/toutpanel`、由面板管理或由上游管理的**防火墙**、**软件栈组合器**和 9 步配置向导、**FTP、DNS 和邮件**引擎、**OpenLiteSpeed、Caddy 和 LiteSpeed Enterprise** Web 服务器以及**加速器**（其中一部分为实验性）、**远程 ToutWAF**、**账户隔离**（CageFS 的部分等价实现）、**按网站的运行时**、**加密、增量、rsync 和 Borg 备份**、扩展的**邮件系统**（DMARC、BIMI、DANE、受限的 PHP `mail()`、SpamAssassin、SOGo）、扩展的**迁移**、**高可用**（浮动 IP、共享存储、邮件复制）、**包含 844 项检查的诊断**、**16 个引导式向导**、已翻译的服务器消息、**包含 800 个模块的 Marketplace**、更广泛的发行版兼容性、带软件栈选项的多语言安装程序。上一个稳定版本：0.3.1（CMS、ToutWAF、Horizon 主题）。完整的说明见 [CHANGELOG.md](CHANGELOG.md)，面板在更新之前也会显示它们。
+**Version 0.4.0**（2026-10-04）— 同时监听 HTTP 和 HTTPS、安装指定版本、默认 `/var/toutpanel`、由面板管理或由上游管理的**防火墙**、**软件栈组合器**和 9 步配置向导、**FTP、DNS 和邮件**引擎、**OpenLiteSpeed、Caddy 和 LiteSpeed Enterprise** Web 服务器以及**加速器**（其中一部分为实验性）、**远程 ToutWAF**、**账户隔离**（CageFS 的部分等价实现）、**按网站的运行时**、**加密、增量、rsync 和 Borg 备份**、扩展的**邮件系统**（DMARC、BIMI、DANE、受限的 PHP `mail()`、SpamAssassin、SOGo）、扩展的**迁移**、**高可用**（浮动 IP、共享存储、邮件复制）、**包含 848 项检查的诊断**、**16 个引导式向导**、已翻译的服务器消息、**包含 800 个模块的 Marketplace**、更广泛的发行版兼容性、带软件栈选项的多语言安装程序。上一个稳定版本：0.3.1（CMS、ToutWAF、Horizon 主题）。完整的说明见 [CHANGELOG.md](CHANGELOG.md)，面板在更新之前也会显示它们。
 
 | 文件 | 内容 |
 |---|---|
 | `install.sh`、`install.ps1` | Linux 和 Windows 的安装程序 |
-| `dist/toutpanel-0.9.13-cp3XY-none-any.whl` | 面板，**每个 CPython 版本一个 wheel 包**：`cp39`、`cp310`、`cp311`、`cp312`、`cp313`、`cp314`（每个 20 到 28 MB，仅字节码，Linux / Windows 通用） |
+| `dist/toutpanel-0.9.14-cp3XY-none-any.whl` | 面板，**每个 CPython 版本一个 wheel 包**：`cp39`、`cp310`、`cp311`、`cp312`、`cp313`、`cp314`（每个 20 到 28 MB，仅字节码，Linux / Windows 通用） |
 | `dist/manifest.json` | 版本、构建日期、受支持的 Python 版本、每个 wheel 包的大小和 SHA-256 |
 | `dist/SHA256SUMS` | wheel 包的校验和（由安装程序和 `toutpanel update` 自动验证） |
 | `version.json` | 已发布的版本和日期、最低 Python 版本、可用的 wheel 包：由“更新”页面读取 |

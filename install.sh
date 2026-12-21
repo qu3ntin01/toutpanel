@@ -6653,6 +6653,126 @@ nl|restore_exit_note|Afsluitcode 5: het herstel is niet volledig.
 ru|restore_exit_note|Код выхода 5: восстановление не завершено полностью.
 zh|restore_exit_note|退出码 5：恢复未完整完成。
 ar|restore_exit_note|رمز الخروج 5: الاسترداد غير مكتمل.
+en|dl_retry|Download of %s failed (%s). New attempt in %s s (%s of %s).
+fr|dl_retry|Échec du téléchargement de %s (%s). Nouvel essai dans %s s (%s sur %s).
+de|dl_retry|Download von %s fehlgeschlagen (%s). Neuer Versuch in %s s (%s von %s).
+es|dl_retry|Fallo al descargar %s (%s). Nuevo intento en %s s (%s de %s).
+it|dl_retry|Download di %s non riuscito (%s). Nuovo tentativo tra %s s (%s di %s).
+pt|dl_retry|Falha ao transferir %s (%s). Nova tentativa em %s s (%s de %s).
+nl|dl_retry|Downloaden van %s mislukt (%s). Nieuwe poging over %s s (%s van %s).
+ru|dl_retry|Не удалось скачать %s (%s). Новая попытка через %s с (%s из %s).
+zh|dl_retry|下载 %s 失败（%s）。%s 秒后重试（第 %s 次，共 %s 次）。
+ar|dl_retry|فشل تنزيل %s (%s). محاولة جديدة بعد %s ثانية (%s من %s).
+en|dl_fail|Cannot download %s: %s (after %s attempt(s)).
+fr|dl_fail|Impossible de télécharger %s : %s (après %s essai(s)).
+de|dl_fail|%s kann nicht heruntergeladen werden: %s (nach %s Versuch(en)).
+es|dl_fail|No se puede descargar %s: %s (tras %s intento(s)).
+it|dl_fail|Impossibile scaricare %s: %s (dopo %s tentativo/i).
+pt|dl_fail|Não foi possível transferir %s: %s (após %s tentativa(s)).
+nl|dl_fail|Kan %s niet downloaden: %s (na %s poging(en)).
+ru|dl_fail|Не удаётся скачать %s: %s (после попыток: %s).
+zh|dl_fail|无法下载 %s：%s（已尝试 %s 次）。
+ar|dl_fail|تعذّر تنزيل %s: %s (بعد %s محاولة).
+en|dl_hint_notfound|What to do: the file is not published at this address. Check the requested version and TOUTPANEL_PKG_REPO, or retry later; the installer then tries the next source.
+fr|dl_hint_notfound|À faire : le fichier n'est pas publié à cette adresse. Vérifiez la version demandée et TOUTPANEL_PKG_REPO, ou réessayez plus tard ; l'installateur essaie ensuite la source suivante.
+de|dl_hint_notfound|Was zu tun ist: Die Datei ist unter dieser Adresse nicht veröffentlicht. Prüfen Sie die gewünschte Version und TOUTPANEL_PKG_REPO oder versuchen Sie es später erneut; der Installer probiert danach die nächste Quelle.
+es|dl_hint_notfound|Qué hacer: el archivo no está publicado en esta dirección. Compruebe la versión pedida y TOUTPANEL_PKG_REPO, o reintente más tarde; el instalador probará después la fuente siguiente.
+it|dl_hint_notfound|Cosa fare: il file non è pubblicato a questo indirizzo. Verificare la versione richiesta e TOUTPANEL_PKG_REPO, oppure riprovare più tardi; l'installer prova poi la fonte successiva.
+pt|dl_hint_notfound|O que fazer: o arquivo não está publicado neste endereço. Verifique a versão pedida e TOUTPANEL_PKG_REPO, ou tente mais tarde; o instalador tenta depois a fonte seguinte.
+nl|dl_hint_notfound|Wat te doen: het bestand is niet gepubliceerd op dit adres. Controleer de gevraagde versie en TOUTPANEL_PKG_REPO, of probeer het later opnieuw; het installatieprogramma probeert daarna de volgende bron.
+ru|dl_hint_notfound|Что делать: файл не опубликован по этому адресу. Проверьте запрошенную версию и TOUTPANEL_PKG_REPO или повторите позже; затем установщик попробует следующий источник.
+zh|dl_hint_notfound|处理办法：该地址上没有发布此文件。请检查所请求的版本和 TOUTPANEL_PKG_REPO，或稍后重试；安装程序随后会尝试下一个来源。
+ar|dl_hint_notfound|ما يجب فعله: الملف غير منشور على هذا العنوان. تحقق من الإصدار المطلوب ومن TOUTPANEL_PKG_REPO أو أعد المحاولة لاحقًا؛ ثم يجرّب المثبّت المصدر التالي.
+en|dl_hint_denied|What to do: access refused or rate-limited (HTTP 403/429) by the server or a firewall. Wait a few minutes and retry, or allow outbound HTTPS to %s.
+fr|dl_hint_denied|À faire : accès refusé ou limité (HTTP 403/429) par le serveur ou un pare-feu. Patientez quelques minutes et réessayez, ou autorisez le HTTPS sortant vers %s.
+de|dl_hint_denied|Was zu tun ist: Zugriff vom Server oder einer Firewall verweigert bzw. begrenzt (HTTP 403/429). Warten Sie einige Minuten und versuchen Sie es erneut oder erlauben Sie ausgehendes HTTPS zu %s.
+es|dl_hint_denied|Qué hacer: acceso denegado o limitado (HTTP 403/429) por el servidor o un cortafuegos. Espere unos minutos y reintente, o permita HTTPS saliente hacia %s.
+it|dl_hint_denied|Cosa fare: accesso rifiutato o limitato (HTTP 403/429) dal server o da un firewall. Attendere qualche minuto e riprovare, oppure consentire l'HTTPS in uscita verso %s.
+pt|dl_hint_denied|O que fazer: acesso recusado ou limitado (HTTP 403/429) pelo servidor ou por uma firewall. Aguarde alguns minutos e tente novamente, ou permita HTTPS de saída para %s.
+nl|dl_hint_denied|Wat te doen: toegang geweigerd of beperkt (HTTP 403/429) door de server of een firewall. Wacht enkele minuten en probeer opnieuw, of sta uitgaand HTTPS naar %s toe.
+ru|dl_hint_denied|Что делать: сервер или межсетевой экран отказал в доступе или ограничил его (HTTP 403/429). Подождите несколько минут и повторите либо разрешите исходящий HTTPS к %s.
+zh|dl_hint_denied|处理办法：服务器或防火墙拒绝或限制了访问（HTTP 403/429）。请等待几分钟后重试，或允许向 %s 的出站 HTTPS。
+ar|dl_hint_denied|ما يجب فعله: رفض الخادم أو جدار الحماية الوصول أو قيّده (HTTP 403/429). انتظر بضع دقائق ثم أعد المحاولة، أو اسمح بـ HTTPS الصادر إلى %s.
+en|dl_hint_server|What to do: the server answered with an error or is overloaded. Retry in a few minutes; the installer then tries the next source.
+fr|dl_hint_server|À faire : le serveur a répondu par une erreur ou est surchargé. Réessayez dans quelques minutes ; l'installateur essaie ensuite la source suivante.
+de|dl_hint_server|Was zu tun ist: Der Server hat mit einem Fehler geantwortet oder ist überlastet. Versuchen Sie es in einigen Minuten erneut; der Installer probiert danach die nächste Quelle.
+es|dl_hint_server|Qué hacer: el servidor respondió con un error o está sobrecargado. Reintente en unos minutos; el instalador probará después la fuente siguiente.
+it|dl_hint_server|Cosa fare: il server ha risposto con un errore o è sovraccarico. Riprovare tra qualche minuto; l'installer prova poi la fonte successiva.
+pt|dl_hint_server|O que fazer: o servidor respondeu com um erro ou está sobrecarregado. Tente novamente dentro de alguns minutos; o instalador tenta depois a fonte seguinte.
+nl|dl_hint_server|Wat te doen: de server antwoordde met een fout of is overbelast. Probeer het over enkele minuten opnieuw; het installatieprogramma probeert daarna de volgende bron.
+ru|dl_hint_server|Что делать: сервер вернул ошибку или перегружен. Повторите через несколько минут; затем установщик попробует следующий источник.
+zh|dl_hint_server|处理办法：服务器返回错误或负载过高。请几分钟后重试；安装程序随后会尝试下一个来源。
+ar|dl_hint_server|ما يجب فعله: ردّ الخادم بخطأ أو أنه مثقل. أعد المحاولة بعد بضع دقائق؛ ثم يجرّب المثبّت المصدر التالي.
+en|dl_hint_net|What to do: network problem (DNS, proxy, firewall or timeout). Test with: curl -I %s ; set https_proxy if you use a proxy. The installer then tries the next source.
+fr|dl_hint_net|À faire : problème réseau (DNS, proxy, pare-feu ou délai dépassé). Testez avec : curl -I %s ; définissez https_proxy si vous utilisez un proxy. L'installateur essaie ensuite la source suivante.
+de|dl_hint_net|Was zu tun ist: Netzwerkproblem (DNS, Proxy, Firewall oder Zeitüberschreitung). Testen mit: curl -I %s ; setzen Sie https_proxy, falls Sie einen Proxy nutzen. Der Installer probiert danach die nächste Quelle.
+es|dl_hint_net|Qué hacer: problema de red (DNS, proxy, cortafuegos o tiempo agotado). Pruebe con: curl -I %s ; defina https_proxy si usa un proxy. El instalador probará después la fuente siguiente.
+it|dl_hint_net|Cosa fare: problema di rete (DNS, proxy, firewall o timeout). Provare con: curl -I %s ; impostare https_proxy se si usa un proxy. L'installer prova poi la fonte successiva.
+pt|dl_hint_net|O que fazer: problema de rede (DNS, proxy, firewall ou tempo esgotado). Teste com: curl -I %s ; defina https_proxy se usar um proxy. O instalador tenta depois a fonte seguinte.
+nl|dl_hint_net|Wat te doen: netwerkprobleem (DNS, proxy, firewall of time-out). Test met: curl -I %s ; stel https_proxy in als u een proxy gebruikt. Het installatieprogramma probeert daarna de volgende bron.
+ru|dl_hint_net|Что делать: проблема сети (DNS, прокси, межсетевой экран или тайм-аут). Проверьте: curl -I %s ; задайте https_proxy, если используете прокси. Затем установщик попробует следующий источник.
+zh|dl_hint_net|处理办法：网络问题（DNS、代理、防火墙或超时）。请用以下命令测试：curl -I %s ；如使用代理，请设置 https_proxy。安装程序随后会尝试下一个来源。
+ar|dl_hint_net|ما يجب فعله: مشكلة في الشبكة (DNS أو وكيل أو جدار حماية أو انتهاء المهلة). اختبر بالأمر: curl -I %s ؛ عيّن https_proxy إذا كنت تستخدم وكيلًا. ثم يجرّب المثبّت المصدر التالي.
+en|dl_hint_tls|What to do: TLS or certificate error. Check the system date and the ca-certificates package, then test: curl -I %s
+fr|dl_hint_tls|À faire : erreur TLS ou de certificat. Vérifiez la date du système et le paquet ca-certificates, puis testez : curl -I %s
+de|dl_hint_tls|Was zu tun ist: TLS- oder Zertifikatsfehler. Prüfen Sie das Systemdatum und das Paket ca-certificates und testen Sie dann: curl -I %s
+es|dl_hint_tls|Qué hacer: error de TLS o de certificado. Compruebe la fecha del sistema y el paquete ca-certificates, y pruebe: curl -I %s
+it|dl_hint_tls|Cosa fare: errore TLS o di certificato. Verificare la data di sistema e il pacchetto ca-certificates, poi provare: curl -I %s
+pt|dl_hint_tls|O que fazer: erro de TLS ou de certificado. Verifique a data do sistema e o pacote ca-certificates e teste: curl -I %s
+nl|dl_hint_tls|Wat te doen: TLS- of certificaatfout. Controleer de systeemdatum en het pakket ca-certificates en test dan: curl -I %s
+ru|dl_hint_tls|Что делать: ошибка TLS или сертификата. Проверьте системную дату и пакет ca-certificates, затем выполните: curl -I %s
+zh|dl_hint_tls|处理办法：TLS 或证书错误。请检查系统日期和 ca-certificates 软件包，然后测试：curl -I %s
+ar|dl_hint_tls|ما يجب فعله: خطأ في TLS أو الشهادة. تحقق من تاريخ النظام ومن حزمة ca-certificates ثم اختبر: curl -I %s
+en|dl_mirror|Trying the backup mirror %s.
+fr|dl_mirror|Essai du miroir de secours %s.
+de|dl_mirror|Das Ausweichspiegel %s wird versucht.
+es|dl_mirror|Se prueba el espejo de respaldo %s.
+it|dl_mirror|Provo il mirror di riserva %s.
+pt|dl_mirror|A tentar o espelho de reserva %s.
+nl|dl_mirror|Reservespiegel %s wordt geprobeerd.
+ru|dl_mirror|Пробуем резервное зеркало %s.
+zh|dl_mirror|尝试备用镜像 %s。
+ar|dl_mirror|تجربة المرآة الاحتياطية %s.
+en|dl_git_retry|Git access to %s failed. New attempt in %s s (%s of %s).
+fr|dl_git_retry|L'accès Git à %s a échoué. Nouvel essai dans %s s (%s sur %s).
+de|dl_git_retry|Git-Zugriff auf %s fehlgeschlagen. Neuer Versuch in %s s (%s von %s).
+es|dl_git_retry|Falló el acceso Git a %s. Nuevo intento en %s s (%s de %s).
+it|dl_git_retry|Accesso Git a %s non riuscito. Nuovo tentativo tra %s s (%s di %s).
+pt|dl_git_retry|Falha no acesso Git a %s. Nova tentativa em %s s (%s de %s).
+nl|dl_git_retry|Git-toegang tot %s mislukt. Nieuwe poging over %s s (%s van %s).
+ru|dl_git_retry|Не удалось получить доступ к %s через Git. Новая попытка через %s с (%s из %s).
+zh|dl_git_retry|通过 Git 访问 %s 失败。%s 秒后重试（第 %s 次，共 %s 次）。
+ar|dl_git_retry|فشل وصول Git إلى %s. محاولة جديدة بعد %s ثانية (%s من %s).
+en|dl_git_fail|Cannot read the panel source from %s (network, proxy or server problem). Test with: git ls-remote %s ; then relaunch the installer, which resumes where it stopped.
+fr|dl_git_fail|Impossible de lire les sources du panel depuis %s (problème de réseau, de proxy ou de serveur). Testez avec : git ls-remote %s ; relancez ensuite l'installateur, qui reprend où il s'est arrêté.
+de|dl_git_fail|Der Panel-Quellcode kann von %s nicht gelesen werden (Netzwerk-, Proxy- oder Serverproblem). Testen mit: git ls-remote %s ; starten Sie danach den Installer neu, er setzt dort fort, wo er gestoppt hat.
+es|dl_git_fail|No se pueden leer las fuentes del panel desde %s (problema de red, de proxy o de servidor). Pruebe con: git ls-remote %s ; luego vuelva a lanzar el instalador, que continúa donde se detuvo.
+it|dl_git_fail|Impossibile leggere i sorgenti del pannello da %s (problema di rete, di proxy o di server). Provare con: git ls-remote %s ; rilanciare poi l'installer, che riprende da dove si era fermato.
+pt|dl_git_fail|Não foi possível ler as fontes do painel a partir de %s (problema de rede, de proxy ou de servidor). Teste com: git ls-remote %s ; volte a executar o instalador, que continua onde parou.
+nl|dl_git_fail|Kan de bronnen van het paneel niet lezen van %s (netwerk-, proxy- of serverprobleem). Test met: git ls-remote %s ; start het installatieprogramma daarna opnieuw, het gaat verder waar het stopte.
+ru|dl_git_fail|Не удаётся прочитать исходники панели из %s (проблема сети, прокси или сервера). Проверьте: git ls-remote %s ; затем запустите установщик снова — он продолжит с места остановки.
+zh|dl_git_fail|无法从 %s 读取面板源代码（网络、代理或服务器问题）。请测试：git ls-remote %s ；然后重新运行安装程序，它会从中断处继续。
+ar|dl_git_fail|تعذّرت قراءة مصادر اللوحة من %s (مشكلة في الشبكة أو الوكيل أو الخادم). اختبر: git ls-remote %s ؛ ثم أعد تشغيل المثبّت وسيتابع من حيث توقف.
+en|pip_retry|pip could not download the Python packages. New attempt in %s s (%s of %s).
+fr|pip_retry|pip n'a pas pu télécharger les paquets Python. Nouvel essai dans %s s (%s sur %s).
+de|pip_retry|pip konnte die Python-Pakete nicht herunterladen. Neuer Versuch in %s s (%s von %s).
+es|pip_retry|pip no pudo descargar los paquetes de Python. Nuevo intento en %s s (%s de %s).
+it|pip_retry|pip non è riuscito a scaricare i pacchetti Python. Nuovo tentativo tra %s s (%s di %s).
+pt|pip_retry|o pip não conseguiu transferir os pacotes Python. Nova tentativa em %s s (%s de %s).
+nl|pip_retry|pip kon de Python-pakketten niet downloaden. Nieuwe poging over %s s (%s van %s).
+ru|pip_retry|pip не смог скачать пакеты Python. Новая попытка через %s с (%s из %s).
+zh|pip_retry|pip 无法下载 Python 软件包。%s 秒后重试（第 %s 次，共 %s 次）。
+ar|pip_retry|تعذّر على pip تنزيل حزم Python. محاولة جديدة بعد %s ثانية (%s من %s).
+en|pip_fail|pip could not download the Python packages (PyPI unreachable or blocked?). Check the network and the proxy (https_proxy), or set PIP_INDEX_URL to a mirror, then relaunch the installer.
+fr|pip_fail|pip n'a pas pu télécharger les paquets Python (PyPI injoignable ou bloqué ?). Vérifiez le réseau et le proxy (https_proxy), ou définissez PIP_INDEX_URL vers un miroir, puis relancez l'installateur.
+de|pip_fail|pip konnte die Python-Pakete nicht herunterladen (PyPI nicht erreichbar oder blockiert?). Prüfen Sie Netzwerk und Proxy (https_proxy) oder setzen Sie PIP_INDEX_URL auf einen Spiegel und starten Sie den Installer neu.
+es|pip_fail|pip no pudo descargar los paquetes de Python (¿PyPI inaccesible o bloqueado?). Compruebe la red y el proxy (https_proxy), o defina PIP_INDEX_URL hacia un espejo, y vuelva a lanzar el instalador.
+it|pip_fail|pip non è riuscito a scaricare i pacchetti Python (PyPI irraggiungibile o bloccato?). Verificare rete e proxy (https_proxy), oppure impostare PIP_INDEX_URL su un mirror, quindi rilanciare l'installer.
+pt|pip_fail|o pip não conseguiu transferir os pacotes Python (PyPI inacessível ou bloqueado?). Verifique a rede e o proxy (https_proxy), ou defina PIP_INDEX_URL para um espelho, e volte a executar o instalador.
+nl|pip_fail|pip kon de Python-pakketten niet downloaden (PyPI onbereikbaar of geblokkeerd?). Controleer netwerk en proxy (https_proxy), of stel PIP_INDEX_URL in op een mirror, en start het installatieprogramma opnieuw.
+ru|pip_fail|pip не смог скачать пакеты Python (PyPI недоступен или заблокирован?). Проверьте сеть и прокси (https_proxy) или задайте PIP_INDEX_URL на зеркало, затем запустите установщик снова.
+zh|pip_fail|pip 无法下载 Python 软件包（PyPI 无法访问或被屏蔽？）。请检查网络和代理（https_proxy），或将 PIP_INDEX_URL 设为镜像，然后重新运行安装程序。
+ar|pip_fail|تعذّر على pip تنزيل حزم Python (PyPI غير متاح أو محظور؟). تحقق من الشبكة والوكيل (https_proxy) أو عيّن PIP_INDEX_URL إلى مرآة ثم أعد تشغيل المثبّت.
 TP_CATALOG
 }
 msg() {
@@ -7525,10 +7645,25 @@ switch_repo_fallback() {
   warn repo_fallback "$REPO" "$REPO_FALLBACK"
   REPO="$REPO_FALLBACK"
 }
+export GIT_HTTP_LOW_SPEED_LIMIT="${GIT_HTTP_LOW_SPEED_LIMIT:-1000}" GIT_HTTP_LOW_SPEED_TIME="${GIT_HTTP_LOW_SPEED_TIME:-60}"
+retry_net() {
+  local key="$1" arg="$2" tries="${TOUTPANEL_GIT_RETRIES:-3}" n=0 w="${TOUTPANEL_ASSET_BACKOFF:-2}"; shift 2
+  case "$tries" in ''|*[!0-9]*) tries=3;; esac; case "$w" in ''|*[!0-9]*) w=2;; esac
+  [[ $tries -ge 1 ]] || tries=1
+  while :; do
+    "$@" && return 0
+    n=$((n + 1)); [[ $n -lt $tries ]] || return 1
+    if [[ -n "$arg" ]]; then printf '\033[1;33m[ToutPanel]\033[0m %s\n' "$(msg "$key" "$arg" "$w" "$((n + 1))" "$tries")" >&2
+    else printf '\033[1;33m[ToutPanel]\033[0m %s\n' "$(msg "$key" "$w" "$((n + 1))" "$tries")" >&2; fi
+    sleep "$w" 2>/dev/null || true; w=$((w * 2)); [[ $w -gt 30 ]] && w=30
+  done
+}
 with_repo_fallback() {
-  "$@" && return 0
-  switch_repo_fallback || return 1
-  "$@"
+  local first="$REPO"
+  retry_net dl_git_retry "$REPO" "$@" && return 0
+  if switch_repo_fallback; then retry_net dl_git_retry "$REPO" "$@" && return 0; fi
+  printf '\033[1;33m[ToutPanel]\033[0m %s\n' "$(msg dl_git_fail "$first" "$first")" >&2
+  return 1
 }
 probe_repo() {
   git ls-remote --exit-code --heads "$REPO" >/dev/null 2>&1 || switch_repo_fallback || true
@@ -8171,9 +8306,77 @@ elif ! asset_url_ok "$PKG_BASE/"; then
   if [[ -n "$PKG_BASE" ]]; then printf '\033[1;33m[ToutPanel]\033[0m %s\n' "$(msg asset_base_invalid)" >&2; fi
   PKG_BASE=""
 fi
+PKG_MIRRORS=()
+if [[ -n "$PKG_BASE" && -n "${TOUTPANEL_PKG_REPO_MIRRORS:-}" ]]; then
+  for _m in ${TOUTPANEL_PKG_REPO_MIRRORS//,/ }; do
+    _m="${_m%/}"
+    if asset_url_ok "$_m/"; then PKG_MIRRORS+=("$_m"); else printf '\033[1;33m[ToutPanel]\033[0m %s\n' "$(msg asset_base_invalid)" >&2; fi
+  done
+fi
+ASSET_TRIES="${TOUTPANEL_ASSET_RETRIES:-4}"; case "$ASSET_TRIES" in ''|*[!0-9]*) ASSET_TRIES=4;; esac
+if [[ $ASSET_TRIES -lt 1 ]]; then ASSET_TRIES=1; elif [[ $ASSET_TRIES -gt 8 ]]; then ASSET_TRIES=8; fi
+ASSET_BACKOFF="${TOUTPANEL_ASSET_BACKOFF:-2}"; case "$ASSET_BACKOFF" in ''|*[!0-9]*) ASSET_BACKOFF=2;; esac
+ASSET_LAST_URL=""; ASSET_LAST_CODE=""; ASSET_LAST_RC=0; ASSET_LAST_TRIES=0; ASSET_BASE_USED=""
+asset_reason() {
+  local t=""
+  if [[ "$ASSET_LAST_CODE" =~ ^[1-5][0-9][0-9]$ ]]; then printf 'HTTP %s' "$ASSET_LAST_CODE"; return 0; fi
+  case "$ASSET_LAST_RC" in
+    6) t="cannot resolve host";; 7) t="connection refused or unreachable";; 28) t="timeout";; 35|51|58|59|60|77|83) t="TLS / certificate";;
+    52) t="empty reply";; 55|56) t="connection lost";; 18) t="partial transfer";; 23) t="cannot write the file";; 37) t="local file missing";; *) t="";;
+  esac
+  printf 'curl %s%s' "$ASSET_LAST_RC" "${t:+ ($t)}"
+}
+asset_is_tls() { case "$ASSET_LAST_RC" in 35|51|58|59|60|77|83) return 0;; esac; return 1; }
+asset_fail_report() {
+  local url="${1:-$ASSET_LAST_URL}" host hint
+  host="${url#*://}"; host="${host%%/*}"
+  printf '\033[1;33m[ToutPanel]\033[0m %s\n' "$(msg dl_fail "$url" "$(asset_reason)" "${ASSET_LAST_TRIES:-1}")" >&2
+  if [[ "$ASSET_LAST_CODE" == 404 || "$ASSET_LAST_CODE" == 410 || "$ASSET_LAST_RC" == 37 ]]; then hint=$(msg dl_hint_notfound)
+  elif [[ "$ASSET_LAST_CODE" == 403 || "$ASSET_LAST_CODE" == 429 ]]; then hint=$(msg dl_hint_denied "$host")
+  elif [[ "$ASSET_LAST_CODE" =~ ^5[0-9][0-9]$ ]]; then hint=$(msg dl_hint_server)
+  elif asset_is_tls; then hint=$(msg dl_hint_tls "$url")
+  else hint=$(msg dl_hint_net "$url"); fi
+  printf '           %s\n' "$hint" >&2
+}
 asset_get() {
-  curl -fsSL --proto '=https,http,file' --proto-redir '=https' --connect-timeout 15 --max-time "${3:-$ASSET_TIMEOUT}" --retry 2 --retry-delay 2 \
-    -o "$2" "$1" >/dev/null 2>&1
+  local url="$1" dest="$2" max="${3:-$ASSET_TIMEOUT}" tries="${4:-$ASSET_TRIES}" n=0 rc=0 code="" wait="$ASSET_BACKOFF" why retry resume=()
+  ASSET_LAST_URL="$url"; ASSET_LAST_CODE=""; ASSET_LAST_RC=0; ASSET_LAST_TRIES=0
+  while [[ $n -lt $tries ]]; do
+    n=$((n + 1)); rc=0; code=""
+    code=$(curl -fsSL --proto '=https,http,file' --proto-redir '=https' --connect-timeout 15 --max-time "$max" ${resume[@]+"${resume[@]}"} \
+      -w '%{http_code}' -o "$dest" "$url" 2>/dev/null) || rc=$?
+    ASSET_LAST_RC=$rc; ASSET_LAST_CODE="$code"; ASSET_LAST_TRIES=$n
+    if [[ $rc -eq 0 ]]; then return 0; fi
+    retry=1
+    case "$rc" in
+      33) rm -f "$dest"; resume=(); [[ $n -lt $tries ]] && continue;;
+      22) case "$code" in 408|425|429|5[0-9][0-9]) retry=1;; 416) rm -f "$dest"; resume=(); retry=1;; *) retry=0;; esac;;
+      35|51|58|59|60|77|83|37|23) retry=0;;
+    esac
+    [[ $retry -eq 1 && $n -lt $tries ]] || break
+    why=$(asset_reason)
+    [[ "$code" == 429 ]] && wait=$((wait * 2))
+    printf '\033[1;33m[ToutPanel]\033[0m %s\n' "$(msg dl_retry "$url" "$why" "$wait" "$((n + 1))" "$tries")" >&2
+    sleep "$wait" 2>/dev/null || true
+    wait=$((wait * 2)); [[ $wait -gt 30 ]] && wait=30
+    if [[ $rc -ne 22 && -s "$dest" ]]; then resume=(-C -); else rm -f "$dest"; resume=(); fi
+  done
+  return "$ASSET_LAST_RC"
+}
+asset_get_rel() {
+  local rel="$1" dest="$2" t="${3:-}" quiet="${4:-}" b i=0 rc=0 pri_url="" pri_code="" pri_rc=0 pri_tries=0 tries=""
+  if [[ -n "$t" && "$t" -le 10 ]] 2>/dev/null; then tries=1; fi
+  for b in "$PKG_BASE" ${PKG_MIRRORS[@]+"${PKG_MIRRORS[@]}"}; do
+    [[ -n "$b" ]] || continue
+    i=$((i + 1))
+    if [[ $i -gt 1 ]]; then printf '\033[1;33m[ToutPanel]\033[0m %s\n' "$(msg dl_mirror "$b")" >&2; fi
+    rc=0; asset_get "$b/$rel" "$dest" "$t" $tries || rc=$?
+    if [[ $rc -eq 0 ]]; then ASSET_BASE_USED="$b"; return 0; fi
+    if [[ $i -eq 1 ]]; then pri_url="$ASSET_LAST_URL"; pri_code="$ASSET_LAST_CODE"; pri_rc="$ASSET_LAST_RC"; pri_tries="$ASSET_LAST_TRIES"; fi
+  done
+  ASSET_LAST_URL="$pri_url"; ASSET_LAST_CODE="$pri_code"; ASSET_LAST_RC="$pri_rc"; ASSET_LAST_TRIES="$pri_tries"
+  [[ "$quiet" == quiet ]] || asset_fail_report
+  return "${pri_rc:-1}"
 }
 asset_sha() { sha256sum "$1" 2>/dev/null | awk '{ print $1 }' || true; }
 asset_tmpdir() {
@@ -8191,12 +8394,12 @@ asset_manifest_load() {
   asset_tmpdir || { ASSET_MANIFEST_STATE="unreachable"; return 1; }
   url="$PKG_BASE/manifest.json"
   ASSET_MANIFEST="$ASSET_DIR/manifest.json"
-  asset_get "$url" "$ASSET_MANIFEST" "${1:-30}" || rc=$?
+  asset_get_rel manifest.json "$ASSET_MANIFEST" "${1:-30}" quiet || rc=$?
   if [[ $rc -ne 0 ]]; then
     rm -f "$ASSET_MANIFEST"
-    case "$rc" in
-      22|37) ASSET_MANIFEST_STATE="absent"; warn asset_manifest_absent "$url";;
-      *) ASSET_MANIFEST_STATE="unreachable"; warn asset_manifest_down "$url";;
+    case "$ASSET_LAST_CODE:$rc" in
+      404:*|410:*|*:37) ASSET_MANIFEST_STATE="absent"; warn asset_manifest_absent "$url ($(asset_reason))";;
+      *) ASSET_MANIFEST_STATE="unreachable"; warn asset_manifest_down "$url ($(asset_reason), ${ASSET_LAST_TRIES:-1} x)";;
     esac
     return 1
   fi
@@ -8274,19 +8477,19 @@ ASSET_FAIL=""
 asset_from_repo() {
   local dest="$1" part p s got n=0
   : > "$dest" || return 1
-  ASSET_WHY="miss"
+  ASSET_WHY="miss"; ASSET_BASE_USED=""
   if [[ -n "$A_PARTS" ]]; then
     IFS=';' read -r -a _parts <<<"$A_PARTS"
     for part in "${_parts[@]}"; do
       p="${part%%=*}"; s="${part#*=}"
       n=$((n + 1))
-      asset_get "$PKG_BASE/$p" "$dest.p$n" || { rm -f "$dest" "$dest".p*; return 1; }
+      asset_get_rel "$p" "$dest.p$n" "" quiet || { rm -f "$dest" "$dest".p*; return 1; }
       got=$(asset_sha "$dest.p$n")
       if [[ "$got" != "$s" ]]; then ASSET_WHY="sha"; rm -f "$dest" "$dest".p*; return 2; fi
       cat "$dest.p$n" >> "$dest" && rm -f "$dest.p$n"
     done
   else
-    asset_get "$PKG_BASE/$A_PATH" "$dest" || { rm -f "$dest"; return 1; }
+    asset_get_rel "$A_PATH" "$dest" "" quiet || { rm -f "$dest"; return 1; }
   fi
   got=$(asset_sha "$dest")
   if [[ "$got" != "$A_SHA" ]]; then ASSET_WHY="sha"; rm -f "$dest"; return 2; fi
@@ -8305,24 +8508,27 @@ fetch_asset() {
     asset_from_repo "$tmp" || rc=$?
     if [[ $rc -eq 0 ]]; then
       mv -f "$tmp" "$dest" || return 1
-      ASSET_SOURCE="repo"; ASSET_URL="$PKG_BASE/$A_PATH"; ASSET_SHA="$A_SHA"; ASSET_FAIL=""
+      ASSET_SOURCE="repo"; ASSET_URL="${ASSET_BASE_USED:-$PKG_BASE}/$A_PATH"; ASSET_SHA="$A_SHA"; ASSET_FAIL=""
       ASSET_REPORT+=("$name|$ASSET_VERSION|repo|$ASSET_SHA")
       log asset_from_repo "$name" "$ASSET_VERSION"
       return 0
     fi
-    if [[ $rc -eq 2 ]]; then warn asset_sha_mismatch "$name"; else warn asset_repo_miss "$name" "$PKG_BASE/$A_PATH"; fi
+    if [[ $rc -eq 2 ]]; then warn asset_sha_mismatch "$name"; else warn asset_repo_miss "$name" "${ASSET_LAST_URL:-$PKG_BASE/$A_PATH} ($(asset_reason), ${ASSET_LAST_TRIES:-1} x)"; fi
     [[ -n "$A_UP" ]] && up_url="$A_UP"
     want="${A_UPSHA:-$A_SHA}"
     up_sum="$want"
   fi
-  if [[ ${OFFLINE:-0} -eq 1 ]] || [[ -z "$up_url" ]] || ! asset_url_ok "$up_url"; then warn asset_failed "$name" "$ver"; return 1; fi
+  if [[ ${OFFLINE:-0} -eq 1 ]] || [[ -z "$up_url" ]] || ! asset_url_ok "$up_url"; then
+    if [[ $rc -eq 1 && -n "$ASSET_LAST_URL" ]]; then asset_fail_report; fi
+    warn asset_failed "$name" "$ver"; return 1
+  fi
   if [[ "$up_sum" == url:* ]]; then
     sumurl="${up_sum#url:}"; up_sum=""
     asset_url_ok "$sumurl" && asset_get "$sumurl" "$tmp.sum" 120 && up_sum=$(awk 'NR == 1 { print tolower($1) }' "$tmp.sum" 2>/dev/null || true)
     rm -f "$tmp.sum"
   fi
   if [[ -z "$up_sum" ]]; then ASSET_FAIL="sha"; warn asset_nosum "$name"; warn asset_failed "$name" "$ver"; return 1; fi
-  if ! asset_get "$up_url" "$tmp"; then rm -f "$tmp"; warn asset_failed "$name" "$ver"; return 1; fi
+  if ! asset_get "$up_url" "$tmp"; then rm -f "$tmp"; asset_fail_report "$up_url"; warn asset_failed "$name" "$ver"; return 1; fi
   got=$(asset_sha "$tmp")
   if [[ "$up_sum" != "caller" && "$got" != "$up_sum" ]]; then rm -f "$tmp"; ASSET_FAIL="sha"; warn asset_upstream_bad "$name"; warn asset_failed "$name" "$ver"; return 1; fi
   mv -f "$tmp" "$dest" || return 1
@@ -10007,7 +10213,9 @@ if [[ ! -x "$HOME_DIR/venv/bin/python" ]]; then
   if [[ "$FAMILY" == "freebsd" ]]; then "$PY_BIN" -m venv --system-site-packages "$HOME_DIR/venv"; else "$PY_BIN" -m venv "$HOME_DIR/venv"; fi
   if [[ "$FAMILY" == "freebsd" && ! -x "$HOME_DIR/venv/bin/pip" ]]; then "$HOME_DIR/venv/bin/python" -m ensurepip --default-pip >/dev/null 2>&1 || true; fi
 fi
-"$HOME_DIR/venv/bin/pip" install --quiet "${PIP_OFFLINE_ARGS[@]+"${PIP_OFFLINE_ARGS[@]}"}" --upgrade pip wheel setuptools || { [[ $OFFLINE -eq 1 ]] || exit 1; }
+export PIP_RETRIES="${PIP_RETRIES:-5}" PIP_DEFAULT_TIMEOUT="${PIP_DEFAULT_TIMEOUT:-30}"
+pip_net() { if [[ $OFFLINE -eq 1 ]]; then "$@"; else retry_net pip_retry "" "$@"; fi; }
+pip_net "$HOME_DIR/venv/bin/pip" install --quiet "${PIP_OFFLINE_ARGS[@]+"${PIP_OFFLINE_ARGS[@]}"}" --upgrade pip wheel setuptools || { [[ $OFFLINE -eq 1 ]] || { say pip_fail; exit 1; }; }
 PIP_CONSTRAINT_ARGS=()
 if [[ $OFFLINE -ne 1 && "$FAMILY" != "freebsd" ]]; then
   PY_NUM=$("$HOME_DIR/venv/bin/python" -c 'import sys;print(f"{sys.version_info[0]}{sys.version_info[1]}")' 2>/dev/null || true)
@@ -10033,15 +10241,15 @@ if [[ "$INSTALL_MODE" == "wheel" ]]; then
   if [[ "$FAMILY" == "freebsd" ]]; then
     fb_pip_panel "$WHEEL" || exit 1
   else
-  if ! "$HOME_DIR/venv/bin/pip" install --quiet "${PIP_OFFLINE_ARGS[@]+"${PIP_OFFLINE_ARGS[@]}"}" "${PIP_CONSTRAINT_ARGS[@]+"${PIP_CONSTRAINT_ARGS[@]}"}" --upgrade "$WHEEL"; then
-    if [[ $OFFLINE -eq 1 ]]; then say offline_python_failed "$OFFLINE_DIR/python" "${OFFLINE_PYTHON:-?}"; fi
+  if ! pip_net "$HOME_DIR/venv/bin/pip" install --quiet "${PIP_OFFLINE_ARGS[@]+"${PIP_OFFLINE_ARGS[@]}"}" "${PIP_CONSTRAINT_ARGS[@]+"${PIP_CONSTRAINT_ARGS[@]}"}" --upgrade "$WHEEL"; then
+    if [[ $OFFLINE -eq 1 ]]; then say offline_python_failed "$OFFLINE_DIR/python" "${OFFLINE_PYTHON:-?}"; else say pip_fail; fi
     exit 1
   fi
   "$HOME_DIR/venv/bin/pip" install --quiet --upgrade --no-deps --force-reinstall "$WHEEL"
   fi
 else
   log installing_source "$SRC"
-  if [[ "$FAMILY" == "freebsd" ]]; then fb_pip_panel "$SRC" || exit 1; else "$HOME_DIR/venv/bin/pip" install --quiet "${PIP_CONSTRAINT_ARGS[@]+"${PIP_CONSTRAINT_ARGS[@]}"}" --upgrade "$SRC"; fi
+  if [[ "$FAMILY" == "freebsd" ]]; then fb_pip_panel "$SRC" || { say pip_fail; exit 1; }; else pip_net "$HOME_DIR/venv/bin/pip" install --quiet "${PIP_CONSTRAINT_ARGS[@]+"${PIP_CONSTRAINT_ARGS[@]}"}" --upgrade "$SRC" || { say pip_fail; exit 1; }; fi
 fi
 ln -sf "$HOME_DIR/venv/bin/toutpanel" /usr/local/bin/toutpanel
 if [[ "$FAMILY" != "freebsd" ]] && { [ ! -e /usr/bin/toutpanel ] || [ -L /usr/bin/toutpanel ]; }; then ln -sf "$HOME_DIR/venv/bin/toutpanel" /usr/bin/toutpanel 2>/dev/null || true; fi
