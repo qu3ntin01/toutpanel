@@ -8702,7 +8702,7 @@ dry_run_plan() {
     printf 'BASE_ID=%s\nBASE_VERSION=%s\nBASE_CODENAME=%s\nDISTRO_MAJOR=%s\nPY_PROVISION=%s\nPY_STRATEGY=%s\n' "$BASE_ID" "$BASE_VERSION" "$BASE_CODENAME" "$DISTRO_MAJOR" "$PY_PROVISION" "$PY_STRATEGY"
     printf 'PK_DEPS=%s\nPK_BUILD=%s\nNEED_BUILD=%s\n' "${PK_DEPS[*]}" "${PK_BUILD[*]}" "$NEED_BUILD"
     printf 'FIREWALL=%s\nFW_MODE=%s\nFW_ENGINE=%s\nSTACK_MODE=%s\n' "$FIREWALL" "$FW_MODE" "$FIREWALL_ENGINE" "$STACK_MODE"
-    printf 'SYSTEM_UPDATE=%s\nSKIP_SYSTEM_UPDATE=%s\nSYSTEM_UPDATE_CMDS=%s\n' "$(sysupdate_enabled && printf 1 || printf 0)" "$SKIP_SYSTEM_UPDATE" "$(sysupdate_commands | paste -sd '|' -)"
+    printf 'SYSTEM_UPDATE=%s\nSKIP_SYSTEM_UPDATE=%s\nSYSTEM_UPDATE_CMDS=%s\n' "$(sysupdate_enabled && printf 1 || printf 0)" "$SKIP_SYSTEM_UPDATE" "$(sysupdate_commands | awk 'NR>1{printf "|"} {printf "%s", $0}')"
     printf 'SETUP_CMD=%s\n' "$(_cmdline "${sf[@]}")"
     printf 'WAF_CHOICE=%s\nWAF_BUILTIN=%s\n' "$WAF_CHOICE" "$([[ "$WAF_BUILTIN" == "0" ]] && printf 0 || { [[ "$WAF_CHOICE" == modsecurity || "$WAF_CHOICE" == toutwaf ]] && printf 1; })"
     printf 'ADMIN_PASSWORD_SOURCE=%s\n' "$(pass_src_code)"

@@ -10,6 +10,47 @@ Une version suivie de « (canal dev) » dans son titre est publiée sur le canal
 
 Aucun changement en attente.
 
+## [0.9.15] - 2026-12-23
+
+Version de correctifs : elle reprend tout le contenu de la 0.9.14. Aucune migration de schéma.
+
+**Ce qu'il faut savoir avant de mettre à jour**
+
+- **Zone DNS** : posséder un sous-domaine ne donne plus la zone du domaine ; pour un client qui n'a qu'un sous-domaine, c'est l'administrateur qui la crée. La propriété chez le bureau d'enregistrement n'est pas vérifiée : le premier compte qui porte le domaine ou son `www`, sans autre compte dessous, obtient toujours la zone.
+- **Gestionnaire de fichiers** : dans un site, il ne réécrit plus un fichier appartenant à root placé dans un dossier du site, et les opérations sont refusées si un dossier au-dessus du site n'est pas traversable par le compte du site.
+
+### Sécurité
+
+- Sous-utilisateur confiné : liste des boîtes, sauvegardes de courrier, quarantaine et journal du Bouclier limités à ses boîtes ; plus d'alias sur l'adresse d'autrui, de réglage de domaine, ni de sauvegarde ou de tâche des autres.
+- Zone DNS : création d'office, manuelle, import, assistant et provisionnement contrôlés ; contrôle fait avant le relais vers un nœud ; la répartition de charge ne publie que dans les zones de l'appelant.
+- Écritures en root dans les dossiers d'un site (gestionnaire de fichiers, outils d'images, FTP anonyme) : plus de course par lien symbolique.
+- GnuPG : le nom de clé saisi ne peut plus être lu comme une option de `gpg`.
+- ToutPanel DB : SQLite ne peut plus attacher un fichier au nom calculé, lecture seule non contournable, taille décompressée bornée à l'import.
+- Mots de passe d'application inactifs pour une boîte ou un domaine désactivé et révoqués à la suppression du domaine ; clés GnuPG, réglages BoxTrapper, quarantaine et liens signés supprimés avec la boîte ou le domaine.
+- Questions de sécurité : le tirage ne peut plus être recommencé pour choisir les questions.
+- Bouclier : plafond des listes par compte.
+- Diagnostic courrier : un vrai mot de passe de boîte n'est envoyé à une autre adresse que ce serveur que si le certificat est valide.
+- **Sous-utilisateur confiné et DNS** : malgré des droits DNS, il ne modifie plus une zone qui porte du courrier (domaine mail ou enregistrement MX), ni ne crée, importe ou publie de zone : il pouvait sinon détourner les messages des autres boîtes. La consultation et les zones sans courrier restent ouvertes.
+- **Webhooks** : fermés au sous-utilisateur confiné, en lecture comme en écriture (ils sont ceux du titulaire, avec leur secret, et reçoivent les événements de toutes les boîtes).
+- **Journal d'audit du Bouclier** : conservé après la suppression d'une boîte ou d'un domaine, mais ses lignes antérieures ne sont plus visibles que de l'administrateur ; une adresse recréée n'en hérite plus.
+- **Courses par lien symbolique (le panel est root)** : téléchargement de fichiers, WebDAV (désormais sous l'identité du propriétaire du dossier), page d'accueil et pages d'erreur des sites, jeton de validation HTTP-01, export du compte. Une page d'accueil ou d'erreur qui est un lien sortant du site n'est plus ni lue ni écrite.
+- **Dossiers de site, restauration et sauvegarde** : dans un dossier qui n'appartient pas à root, les fichiers sont lus et restaurés sous l'identité de son propriétaire ; une racine de site qui est un lien sortant de son dossier, ou un fichier de base SQLite ainsi détourné, est refusé.
+- **Déploiement Git** : git ne s'exécute plus dans un dossier de site appartenant à un autre compte que root (un crochet ou un réglage de `.git` y tournait en root). Il travaille dans les données du panel, copie les fichiers et le dépôt `.git` dans le site, et ne relit jamais cette copie. Releases, dossiers partagés et bascule `current` sont créés sous l'identité du propriétaire.
+- **Copies CMS, préproduction, clonage, migration et reprise** : écritures et copies faites sous l'identité du propriétaire du dossier (copie interne au lieu de rsync), y compris la configuration des applications, le durcissement et la connexion directe WordPress.
+
+### Corrigé
+
+- Tableau de bord : plus de débordement horizontal (points de montage longs, tableaux Services et Santé automatique, niveau de risque).
+- Bandeau DNS : adresse publique inconnue, « Corriger » est désactivé au lieu de proposer « Marquer comme voulues ».
+- Autorité interne des grappes et groupes et sonde TLS de disponibilité : compatibles avec les contrôles stricts de Python 3.13.
+- Menu de dépannage : la commande d'audit n'importe plus SQLAlchemy à son enregistrement.
+- Installateur : `--dry-run` n'exige plus `paste`.
+- SDK, références et liste des systèmes testés régénérés.
+
+### Documentation
+
+- Documentation mise à jour en anglais, allemand, espagnol, italien, néerlandais, portugais, russe, chinois et arabe (guides et pages de référence) ; les traductions relues à la main des références générées sont conservées à la régénération.
+
 ## [0.9.14] - 2026-12-21
 
 Version de fonctions du panel Python : elle reprend tout le contenu de la 0.9.13.
